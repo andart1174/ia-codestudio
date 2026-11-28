@@ -167,7 +167,7 @@ const SketchExtruder = (() => {
           const curCode = data.current.weather_code;
           const curCond = getConditionText(curCode);
 
-          const h12 = sp.weatherHourTexts.find(x => x.hour === 12);
+          const h12 = Array.isArray(sp.weatherHourTexts) ? sp.weatherHourTexts.find(x => x.hour === 12) : null;
           if (h12) {
               h12.label = "Current Weather / Temps Actuel";
               h12.title = curCond;
@@ -176,7 +176,7 @@ const SketchExtruder = (() => {
 
           const nextHours = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
           nextHours.forEach((h) => {
-              const item = sp.weatherHourTexts.find(x => x.hour === h);
+              const item = Array.isArray(sp.weatherHourTexts) ? sp.weatherHourTexts.find(x => x.hour === h) : null;
               if (item && data.hourly && data.hourly.temperature_2m) {
                   const fTemp = Math.round(data.hourly.temperature_2m[h]);
                   const fCode = data.hourly.weather_code ? data.hourly.weather_code[h] : 0;
@@ -202,7 +202,7 @@ const SketchExtruder = (() => {
       const fallbackFetch = () => {
           const lat = 48.8566;
           const lon = 2.3522;
-          const url = `https://api.open-meteo.com/v1/forecast?latitude=\${lat}&longitude=\${lon}&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code&hourly=temperature_2m,weather_code`;
+          const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code&hourly=temperature_2m,weather_code`;
           fetch(url)
               .then(res => res.json())
               .then(data => processData(lat, lon, data))
@@ -217,7 +217,7 @@ const SketchExtruder = (() => {
               (pos) => {
                   const lat = pos.coords.latitude;
                   const lon = pos.coords.longitude;
-                  const url = `https://api.open-meteo.com/v1/forecast?latitude=\${lat}&longitude=\${lon}&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code&hourly=temperature_2m,weather_code`;
+                  const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code&hourly=temperature_2m,weather_code`;
                   fetch(url)
                       .then(res => res.json())
                       .then(data => processData(lat, lon, data))
@@ -1913,8 +1913,12 @@ const SketchExtruder = (() => {
       
       let isTimeTraveling = false;
       let timeTravelStartX = 0;
+      let cuClickStartX = 0, cuClickStartY = 0, cuClickStartTime = 0;
       
       renderer.domElement.addEventListener('pointerdown', (e) => {
+          cuClickStartX = e.clientX;
+          cuClickStartY = e.clientY;
+          cuClickStartTime = Date.now();
           if(currentMode === 'draw') return;
           if(transformControl.dragging) return;
           const rect = renderer.domElement.getBoundingClientRect();
@@ -2111,7 +2115,7 @@ const SketchExtruder = (() => {
           }
       });
       
-      window.addEventListener('pointerup', () => {
+      window.addEventListener('pointerup', (e) => {
           if (isTimeTraveling) {
               isTimeTraveling = false;
               if (draggedModel) {
@@ -2128,6 +2132,40 @@ const SketchExtruder = (() => {
               draggedHandName = null;
               draggedModel = null;
               controls.enabled = true;
+          }
+          // Live interactive hour-click modal preview inside Studio Editor
+          if (e && e.target === renderer.domElement && (Date.now() - cuClickStartTime < 350) && Math.hypot(e.clientX - cuClickStartX, e.clientY - cuClickStartY) < 8) {
+              const cuModel = models.find(m => m.format === 'clock-ultra');
+              const p0 = cuModel && cuModel.clockParts && cuModel.clockParts[0];
+              if (cuModel && p0 && window.ClockUltra3D && typeof window.ClockUltra3D.handleHourClick === 'function') {
+                  const hasInteractiveMode = p0.happyHourEnabled || p0.socialContactEnabled || p0.teamMembersEnabled ||
+                      p0.historyTimelineEnabled || p0.kpiDashboardEnabled || p0.securityRadarEnabled ||
+                      p0.futureRoadmapEnabled || p0.financialTickerEnabled || p0.celestialTrackerEnabled ||
+                      p0.astrologicalBiorhythmEnabled || p0.worldGlobeEnabled || p0.retroArcadeEnabled ||
+                      p0.campaignRoiEnabled || p0.brandCarouselEnabled || p0.sentimentRadarEnabled ||
+                      p0.weatherDialEnabled || p0.clockToBookEnabled || p0.navigatorMenuEnabled;
+                  if (hasInteractiveMode) {
+                      const rect = renderer.domElement.getBoundingClientRect();
+                      mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+                      mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+                      raycaster.setFromCamera(mouse, camera);
+                      const rootObj = cuModel.importedMesh || cuModel.meshGroup;
+                      const faceMesh = rootObj ? rootObj.getObjectByName('faceMesh') : null;
+                      if (faceMesh) {
+                          const hits = raycaster.intersectObject(faceMesh);
+                          if (hits.length > 0) {
+                              const localPt = faceMesh.worldToLocal(hits[0].point.clone());
+                              let deg = Math.atan2(localPt.x, localPt.y) * (180 / Math.PI);
+                              if (deg < 0) deg += 360;
+                              let hr = Math.round(deg / 30);
+                              if (hr === 0) hr = 12;
+                              window._cuNavTargetHour = hr;
+                              window._cuNavTargetTime = Date.now();
+                              window.ClockUltra3D.handleHourClick(hr);
+                          }
+                      }
+                  }
+              }
           }
       });
 
@@ -2186,7 +2224,7 @@ const SketchExtruder = (() => {
                   }
                   if(m.levitate) {
                       target.position.y = Math.sin(Date.now() * 0.002) * 10;
-                  } else {
+                  } else if (m.format !== 'clock-ultra') {
                       target.position.y = 0;
                   }
                   
@@ -6469,14 +6507,20 @@ const SketchExtruder = (() => {
                       hand_h: m.importedMesh.getObjectByName('hand_h'),
                       hand_m: m.importedMesh.getObjectByName('hand_m'),
                       hand_s: m.importedMesh.getObjectByName('hand_s'),
+                      hand_alarm: m.importedMesh.getObjectByName('hand_alarm'),
                       hand_chrono_min: m.importedMesh.getObjectByName('hand_chrono_min'),
                       hand_chrono_tenth: m.importedMesh.getObjectByName('hand_chrono_tenth'),
                       hand_chrono_sec: m.importedMesh.getObjectByName('hand_chrono_sec'),
+                      pusher_start_stop: m.importedMesh.getObjectByName('pusher_start_stop'),
+                      pusher_reset: m.importedMesh.getObjectByName('pusher_reset'),
+                      aiAgentGroup: m.importedMesh.getObjectByName('aiAgentGroup'),
                       gear_h: m.importedMesh.getObjectByName('gear_h'),
                       gear_m: m.importedMesh.getObjectByName('gear_m'),
                       gear_s: m.importedMesh.getObjectByName('gear_s'),
                       neonBorder: m.importedMesh.getObjectByName('neonBorder'),
                       backlightGlow: m.importedMesh.getObjectByName('backlightGlow'),
+                      glareSweepMesh: m.importedMesh.getObjectByName('glareSweepMesh'),
+                      happyHourGroup: m.importedMesh.getObjectByName('happyHourGroup'),
                       faceMesh: m.importedMesh.getObjectByName('faceMesh'),
                       weatherRain: m.importedMesh.getObjectByName('rainGroup'),
                       weatherSnow: m.importedMesh.getObjectByName('snowGroup'),
@@ -8559,6 +8603,119 @@ const SketchExtruder = (() => {
       if (bezelMesh && mStyle !== 'none') {
           bezelMesh.position.z = 0.5;
           meshGroup.add(bezelMesh);
+      }
+
+      // 3D Luxury Watch Case Body (Barrel + Caseback + Rehaut + Knurled 3D Crown + Lugs)
+      if (p0.watchCase3D !== false && mStyle !== 'none' && (shape === 'circle' || shape === 'square')) {
+          const caseGroup = new THREE.Group();
+          caseGroup.name = 'watchCase3D';
+          const caseBackMat = makeMetalMat(mStyle === 'gold' ? 'brass' : mStyle);
+          const rehautMat = new THREE.MeshStandardMaterial({
+              color: 0x1e293b,
+              metalness: 0.85,
+              roughness: 0.28,
+              side: THREE.DoubleSide
+          });
+
+          if (shape === 'circle') {
+              // Cylindrical metallic mid-case barrel
+              const barrel = new THREE.Mesh(new THREE.CylinderGeometry(37.6, 37.2, 7.6, 64, 1, true), bezelMat);
+              barrel.rotation.x = Math.PI / 2;
+              barrel.position.z = -3.4;
+              caseGroup.add(barrel);
+
+              // Solid metallic caseback cap
+              const caseBack = new THREE.Mesh(new THREE.CylinderGeometry(37.2, 35.8, 1.4, 64), caseBackMat);
+              caseBack.rotation.x = Math.PI / 2;
+              caseBack.position.z = -7.6;
+              caseGroup.add(caseBack);
+
+              // Inner angled rehaut trim ring (adds instant luxury depth around the dial)
+              const rehaut = new THREE.Mesh(new THREE.TorusGeometry(34.6, 0.55, 10, 64), rehautMat);
+              rehaut.position.z = 0.25;
+              caseGroup.add(rehaut);
+
+              // Subtle outer case bevel lip
+              const backLip = new THREE.Mesh(new THREE.TorusGeometry(37.1, 0.85, 10, 64), caseBackMat);
+              backLip.position.z = -6.9;
+              caseGroup.add(backLip);
+
+              // Sculpted 3D Knurled Winding Crown at 3 o'clock
+              const crownGroup = new THREE.Group();
+              crownGroup.position.set(39.4, 0, -1.6);
+              const crownStem = new THREE.Mesh(new THREE.CylinderGeometry(1.4, 1.4, 2.2, 16), bezelMat);
+              crownStem.rotation.z = Math.PI / 2;
+              crownStem.position.x = -1.2;
+              const crownHead = new THREE.Mesh(new THREE.CylinderGeometry(3.1, 3.1, 2.6, 20), bezelMat);
+              crownHead.rotation.z = Math.PI / 2;
+              const crownTip = new THREE.Mesh(new THREE.SphereGeometry(2.8, 16, 12, 0, Math.PI * 2, 0, Math.PI / 2), caseBackMat);
+              crownTip.rotation.z = -Math.PI / 2;
+              crownTip.position.x = 1.25;
+              crownGroup.add(crownStem, crownHead, crownTip);
+              caseGroup.add(crownGroup);
+
+              // Top & Bottom sculpted watch lugs (4 corners)
+              const lugGeo = new THREE.BoxGeometry(5.2, 10.5, 4.4);
+              const lugPositions = [
+                  [-16, 38.5, -3.0, -0.18],
+                  [16, 38.5, -3.0, 0.18],
+                  [-16, -38.5, -3.0, 0.18],
+                  [16, -38.5, -3.0, -0.18]
+              ];
+              lugPositions.forEach(([lx, ly, lz, rz]) => {
+                  const lug = new THREE.Mesh(lugGeo, bezelMat);
+                  lug.position.set(lx, ly, lz);
+                  lug.rotation.z = rz;
+                  caseGroup.add(lug);
+              });
+          } else if (shape === 'square') {
+              const sqBody = new THREE.Mesh(new THREE.BoxGeometry(74.8, 74.8, 7.2), caseBackMat);
+              sqBody.position.z = -4.2;
+              caseGroup.add(sqBody);
+
+              const sqCrown = new THREE.Mesh(new THREE.CylinderGeometry(2.8, 2.8, 2.8, 18), bezelMat);
+              sqCrown.rotation.z = Math.PI / 2;
+              sqCrown.position.set(39.2, 0, -1.6);
+              caseGroup.add(sqCrown);
+          }
+
+          meshGroup.add(caseGroup);
+      }
+
+      // 3D Happy Hour & Scheduled Promo Arcs (Dynamic Time-Slot Advertising)
+      if (p0.happyHourEnabled && Array.isArray(p0.happyHourSlots) && p0.happyHourSlots.length) {
+          const hhGroup = new THREE.Group();
+          hhGroup.name = 'happyHourGroup';
+          const nowDate = new Date();
+          const curHr24 = nowDate.getHours() + nowDate.getMinutes() / 60;
+
+          p0.happyHourSlots.forEach((slot, idx) => {
+              const hs = parseFloat(slot.startHour || 0);
+              const he = parseFloat(slot.endHour || 0);
+              let span = he - hs;
+              if (span <= 0) span += 24;
+              const arcLen = Math.min(Math.PI * 1.98, (span / 12) * Math.PI * 2);
+              const startAng = Math.PI / 2 - (he / 12) * Math.PI * 2;
+              const isNowActive = (he > hs) ? (curHr24 >= hs && curHr24 < he) : (curHr24 >= hs || curHr24 < he);
+              const slotColor = new THREE.Color(slot.color || '#f59e0b');
+              const arcGeo = new THREE.TorusGeometry(39.4 + (idx % 2) * 0.65, isNowActive ? 0.85 : 0.48, 12, 48, arcLen);
+              const arcMat = new THREE.MeshStandardMaterial({
+                  color: slotColor,
+                  emissive: slotColor,
+                  emissiveIntensity: isNowActive ? 2.2 : 0.45,
+                  transparent: true,
+                  opacity: isNowActive ? 0.96 : 0.42,
+                  roughness: 0.25,
+                  metalness: 0.4
+              });
+              const arcMesh = new THREE.Mesh(arcGeo, arcMat);
+              arcMesh.position.z = 1.25;
+              arcMesh.rotation.z = startAng;
+              arcMesh.name = 'happyHourArc_' + idx;
+              arcMesh.userData = { startHour: hs, endHour: he, color: slot.color || '#f59e0b', slotIdx: idx };
+              hhGroup.add(arcMesh);
+          });
+          meshGroup.add(hhGroup);
       }
 
       // 3D Business Hours Ring (Visual program)
@@ -10840,23 +10997,24 @@ const SketchExtruder = (() => {
       handsGroup.add(aiAgentGroup);
 
       if (p0.glassCover && shape !== 'none') {
+          // Crisp optical sapphire watch crystal (zero milky r128 transmission washout)
           const glassMat = new THREE.MeshPhysicalMaterial({
-              color: 0xffffff,
-              transmission: 0.95,
-              opacity: 0.18,
+              color: 0xe0f2fe,
+              opacity: 0.09,
               transparent: true,
-              roughness: 0.05,
-              metalness: 0.1,
+              roughness: 0.04,
+              metalness: 0.12,
               clearcoat: 1.0,
               clearcoatRoughness: 0.02,
+              depthWrite: false,
               side: THREE.DoubleSide
           });
           
           let glassMesh;
           if (shape === 'circle') {
-              glassMesh = new THREE.Mesh(new THREE.SphereGeometry(37, 32, 16, 0, Math.PI * 2, 0, 0.35), glassMat);
-              glassMesh.rotation.x = Math.PI / 2;
-              glassMesh.position.z = 1.0;
+              const crystalGeo = new THREE.CircleGeometry(35.6, 64);
+              glassMesh = new THREE.Mesh(crystalGeo, glassMat);
+              glassMesh.position.z = 3.65;
           } else if (shape === 'silhouette' && silhouetteHull && silhouetteHull.length > 0) {
               const glassShape = new THREE.Shape();
               glassShape.moveTo(silhouetteHull[0].x, silhouetteHull[0].y);
@@ -10865,7 +11023,7 @@ const SketchExtruder = (() => {
               }
               glassShape.closePath();
               glassMesh = new THREE.Mesh(new THREE.ShapeGeometry(glassShape), glassMat);
-              glassMesh.position.z = 3.6;
+              glassMesh.position.z = 3.65;
           } else if (shape === 'custom' && customHull) {
               const glassShape = new THREE.Shape();
               glassShape.moveTo(customHull[0].x, customHull[0].y);
@@ -10874,14 +11032,45 @@ const SketchExtruder = (() => {
               }
               glassShape.closePath();
               glassMesh = new THREE.Mesh(new THREE.ShapeGeometry(glassShape), glassMat);
-              glassMesh.position.z = 3.6;
+              glassMesh.position.z = 3.65;
           } else {
               glassMesh = new THREE.Mesh(new THREE.PlaneGeometry(71, 71), glassMat);
-              glassMesh.position.z = 3.6;
+              glassMesh.position.z = 3.65;
           }
           if (glassMesh) {
               glassMesh.name = 'glassCover';
               meshGroup.add(glassMesh);
+          }
+
+          // Animated diagonal sapphire crystal reflection glare sweep
+          if (p0.glareSweepEnabled) {
+              const gCanvas = document.createElement('canvas');
+              gCanvas.width = 256;
+              gCanvas.height = 256;
+              const gCtx = gCanvas.getContext('2d');
+              const grad = gCtx.createLinearGradient(0, 0, 256, 256);
+              grad.addColorStop(0.0, 'rgba(255,255,255,0)');
+              grad.addColorStop(0.42, 'rgba(255,255,255,0)');
+              grad.addColorStop(0.50, 'rgba(255,255,255,0.28)');
+              grad.addColorStop(0.58, 'rgba(255,255,255,0)');
+              grad.addColorStop(1.0, 'rgba(255,255,255,0)');
+              gCtx.fillStyle = grad;
+              gCtx.fillRect(0, 0, 256, 256);
+              const gTex = new THREE.CanvasTexture(gCanvas);
+              gTex.wrapS = THREE.ClampToEdgeWrapping;
+              gTex.wrapT = THREE.ClampToEdgeWrapping;
+              const gMat = new THREE.MeshBasicMaterial({
+                  map: gTex,
+                  transparent: true,
+                  opacity: 0.75,
+                  blending: THREE.AdditiveBlending,
+                  depthWrite: false
+              });
+              const gGeo = (shape === 'circle') ? new THREE.CircleGeometry(35.4, 64) : new THREE.PlaneGeometry(70.5, 70.5);
+              const glareMesh = new THREE.Mesh(gGeo, gMat);
+              glareMesh.name = 'glareSweepMesh';
+              glareMesh.position.z = 3.72;
+              meshGroup.add(glareMesh);
           }
       }
 
@@ -10920,7 +11109,7 @@ const SketchExtruder = (() => {
               const ang = Math.random() * Math.PI * 2;
               const r = Math.random() * 34;
               p.position.set(Math.cos(ang) * r, Math.sin(ang) * r, faceFrontZ + 0.8 + Math.random() * 0.4);
-              p.userData = { speed: 0.3 + Math.random() * 0.5, drift: -0.1 + Math.random() * 0.2 };
+              p.userData = { speedY: 0.28 + Math.random() * 0.42, speedX: (Math.random() - 0.5) * 0.12, phase: Math.random() * Math.PI * 2 };
               snowGroup.add(p);
           }
           meshGroup.add(snowGroup);
@@ -10938,7 +11127,7 @@ const SketchExtruder = (() => {
           for (let i = 0; i < 4; i++) {
               const p = new THREE.Mesh(mistGeo, mistMat);
               p.position.set(-20 + Math.random() * 40, -20 + Math.random() * 40, faceFrontZ + 0.8 + i * 0.1);
-              p.userData = { speedX: -0.05 + Math.random() * 0.1, speedY: -0.05 + Math.random() * 0.1 };
+              p.userData = { speedX: 0.04 + Math.random() * 0.08, speedY: -0.04 + Math.random() * 0.08, rotSpeed: (Math.random() - 0.5) * 0.004 };
               mistGroup.add(p);
           }
           meshGroup.add(mistGroup);
@@ -10976,13 +11165,21 @@ const SketchExtruder = (() => {
           liquidBeadM: meshGroup.getObjectByName('liquidBeadM'),
           liquidBeadS: meshGroup.getObjectByName('liquidBeadS'),
           steamParticles: meshGroup.getObjectByName('steamParticles'),
+          hudGroup: meshGroup.getObjectByName('holoHudGroup'),
           hudOuterRing: meshGroup.getObjectByName('hudOuterRing'),
           hudInnerRing: meshGroup.getObjectByName('hudInnerRing'),
+          hudLines: meshGroup.getObjectByName('hudLines'),
           dialTextDecal: meshGroup.getObjectByName('dialTextDecal'),
           dialTextDecal_1: meshGroup.getObjectByName('dialTextDecal_1'),
           dialTextDecal_2: meshGroup.getObjectByName('dialTextDecal_2'),
+          kpiGroup: meshGroup.getObjectByName('kpiGroup'),
+          radarGroup: meshGroup.getObjectByName('radarGroup'),
+          avGroup: meshGroup.getObjectByName('avGroup'),
+          rmGroup: meshGroup.getObjectByName('rmGroup'),
           financialGroup: meshGroup.getObjectByName('financialGroup'),
           celestialGroup: meshGroup.getObjectByName('celestialGroup'),
+          happyHourGroup: meshGroup.getObjectByName('happyHourGroup'),
+          glareSweepMesh: meshGroup.getObjectByName('glareSweepMesh'),
           weatherRain: meshGroup.getObjectByName('rainGroup'),
           weatherSnow: meshGroup.getObjectByName('snowGroup'),
           weatherMist: meshGroup.getObjectByName('mistGroup'),
@@ -11516,13 +11713,11 @@ const SketchExtruder = (() => {
       }
 
       m._scUltraAnimCb = (w) => {
-          // Log at the very start of animation callback
-          if (!window._lastLogTime || Date.now() - window._lastLogTime > 2000) {
-              console.log("[Billboard Debug] _scUltraAnimCb running. modelId:", m.id, "p0Exists:", !!(m.clockParts && m.clockParts[0]));
-              window._lastLogTime = Date.now();
-          }
           const now = new Date();
           const p0 = m.clockParts && m.clockParts[0];
+          const rootGroup = m.runtimeGroup || m.importedMesh || (partsMap.hand_s && partsMap.hand_s.parent ? partsMap.hand_s.parent.parent : null);
+          const fShapeCur = (p0 && p0.faceShape) || 'circle';
+          const faceFrontZ = (fShapeCur === 'custom' || fShapeCur === 'silhouette') ? 0.6 : -0.2;
 
           const nowMs = performance.now();
           if (!m._lastTimeMs) m._lastTimeMs = nowMs;
@@ -11616,7 +11811,7 @@ const SketchExtruder = (() => {
           if (partsMap.hand_m) partsMap.hand_m.rotation.z = overrideHands ? angleM_nav : angleM_real;
 
           // Dynamically update Business Hours Ring status color
-          const bhRing = m.runtimeGroup ? m.runtimeGroup.getObjectByName('businessHoursRing') : null;
+          const bhRing = rootGroup ? rootGroup.getObjectByName('businessHoursRing') : null;
           if (bhRing) {
               const hStart = p0.businessHoursStart !== undefined ? p0.businessHoursStart : 9;
               const hEnd = p0.businessHoursEnd !== undefined ? p0.businessHoursEnd : 18;
@@ -11636,8 +11831,63 @@ const SketchExtruder = (() => {
               }
           }
 
+          // Live Happy Hour / Scheduled Promo Arcs & Floating Promo Pill (Editor + Export)
+          const hhGroup = partsMap.happyHourGroup || (rootGroup ? rootGroup.getObjectByName('happyHourGroup') : null);
+          if (p0 && p0.happyHourEnabled && Array.isArray(p0.happyHourSlots) && p0.happyHourSlots.length) {
+              const curHr24 = now.getHours() + now.getMinutes() / 60;
+              let activeSlot = null;
+              let activeIdx = -1;
+              p0.happyHourSlots.forEach((slot, idx) => {
+                  const hs = parseFloat(slot.startHour || 0);
+                  const he = parseFloat(slot.endHour || 0);
+                  const isAct = (he > hs) ? (curHr24 >= hs && curHr24 < he) : (curHr24 >= hs || curHr24 < he);
+                  if (isAct && !activeSlot) { activeSlot = slot; activeIdx = idx; }
+                  if (hhGroup) {
+                      const arc = hhGroup.getObjectByName('happyHourArc_' + idx);
+                      if (arc && arc.material) {
+                          arc.material.emissiveIntensity = isAct ? (1.6 + Math.sin(Date.now() * 0.006) * 0.8) : 0.35;
+                          arc.material.opacity = isAct ? 0.96 : 0.35;
+                      }
+                  }
+              });
+              if (!activeSlot) { activeSlot = p0.happyHourSlots[0]; activeIdx = 0; }
+              const hhKey = activeIdx + '|' + (activeSlot.title || '') + '|' + (activeSlot.promo || '') + '|' + (activeSlot.ctaUrl || '') + '|' + (activeSlot.color || '');
+              if (m._lastHhKey !== hhKey) {
+                  m._lastHhKey = hhKey;
+                  const parentEl = (typeof mainPane !== 'undefined' && mainPane) || document.body;
+                  let pill = document.getElementById('cu-happyhour-pill');
+                  if (!pill) {
+                      pill = document.createElement('div');
+                      pill.id = 'cu-happyhour-pill';
+                      pill.style.cssText = 'position:' + (parentEl === document.body ? 'fixed' : 'absolute') + ';left:50%;bottom:18px;transform:translateX(-50%);z-index:8800;display:flex;align-items:center;gap:12px;padding:10px 16px;border-radius:16px;background:rgba(8,12,28,0.88);backdrop-filter:blur(14px);border:1px solid rgba(245,158,11,0.5);box-shadow:0 12px 32px rgba(0,0,0,0.55);color:#f8fafc;font-family:Inter,sans-serif;max-width:92%;pointer-events:auto;';
+                      parentEl.appendChild(pill);
+                  }
+                  const accent = activeSlot.color || '#f59e0b';
+                  const hsStr = String(activeSlot.startHour).padStart(2, '0') + ':00';
+                  const heStr = String(activeSlot.endHour).padStart(2, '0') + ':00';
+                  const safeTitle = String(activeSlot.title || 'Special Offer').replace(/</g, '&lt;');
+                  const safePromo = String(activeSlot.promo || '').replace(/</g, '&lt;');
+                  const safeUrl = activeSlot.ctaUrl || 'https://ia-codestudio.com';
+                  pill.style.display = 'flex';
+                  pill.style.borderColor = accent;
+                  pill.innerHTML = '<div style="width:10px;height:10px;border-radius:50%;background:' + accent + ';box-shadow:0 0 12px ' + accent + ';flex-shrink:0;"></div>' +
+                      '<div style="min-width:0;"><div style="font-size:10px;font-weight:800;letter-spacing:0.8px;text-transform:uppercase;color:' + accent + ';">LIVE OFFER · ' + hsStr + ' – ' + heStr + '</div>' +
+                      '<div style="font-size:13px;font-weight:800;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + safeTitle + (safePromo ? ' — ' + safePromo : '') + '</div></div>' +
+                      '<a href="' + safeUrl + '" target="_blank" rel="noopener noreferrer" style="padding:7px 14px;border-radius:999px;background:' + accent + ';color:#050815;font-size:11px;font-weight:800;text-decoration:none;white-space:nowrap;">Claim →</a>' +
+                      (typeof QRious !== 'undefined' ? '<canvas id="cu-hh-qr" width="44" height="44" style="width:44px;height:44px;border-radius:6px;background:#fff;padding:2px;flex-shrink:0;"></canvas>' : '');
+                  if (typeof QRious !== 'undefined') {
+                      const qEl = document.getElementById('cu-hh-qr');
+                      if (qEl) { try { new QRious({ element: qEl, value: safeUrl, size: 88, background: '#ffffff', foreground: '#050815' }); } catch(e) {} }
+                  }
+              }
+          } else {
+              const oldPill = document.getElementById('cu-happyhour-pill');
+              if (oldPill) oldPill.style.display = 'none';
+              m._lastHhKey = '';
+          }
+
           // Team Presence Ring updates
-          if (p0 && p0.teamPresenceRingEnabled && m.runtimeGroup) {
+          if (p0 && p0.teamPresenceRingEnabled && rootGroup) {
               const worldClockMap = {
                   12: { city: 'Paris', tz: 'Europe/Paris', flag: '🇫🇷' },
                   1:  { city: 'Dubai', tz: 'Asia/Dubai', flag: '🇦🇪' },
@@ -11663,7 +11913,7 @@ const SketchExtruder = (() => {
               }
 
               for (let i = 1; i <= 12; i++) {
-                  const dot = m.runtimeGroup.getObjectByName('presenceDot_' + i);
+                  const dot = rootGroup.getObjectByName('presenceDot_' + i);
                   if (dot && dot.material) {
                       const cityInfo = worldClockMap[i];
                       if (cityInfo) {
@@ -11882,7 +12132,19 @@ const SketchExtruder = (() => {
               const blendedY = targetY * (1 - strength) + cursorY * strength;
               finalAngleS = -Math.atan2(blendedX, blendedY);
           }
-          if (partsMap.hand_s) partsMap.hand_s.rotation.z = finalAngleS;
+          if (partsMap.hand_s) partsMap.hand_s.rotation.z = overrideHands ? angleS_nav : finalAngleS;
+
+          // Live Editor audio tick, alarm, and hourly chime bridge
+          if (typeof window._cuEditorAudioTick === 'function' && p0) {
+              window._cuEditorAudioTick(now, sec, p0);
+          }
+
+          // Smooth diagonal sapphire crystal glare sweep animation
+          if (partsMap.glareSweepMesh && partsMap.glareSweepMesh.material && partsMap.glareSweepMesh.material.map) {
+              const sweepCycle = ((Date.now() * 0.00028) % 2.4) - 1.2;
+              partsMap.glareSweepMesh.material.map.offset.set(sweepCycle, -sweepCycle);
+              partsMap.glareSweepMesh.visible = !!(p0 && p0.glareSweepEnabled && p0.glassCover);
+          }
 
           if (partsMap.hand_alarm && !m._alarmHandDragging && p0) {
               const timeParts = (p0.alarmTime || '12:00').split(':');
@@ -12379,7 +12641,7 @@ const SketchExtruder = (() => {
 
           // 1. Astrological & Biorhythm Dial Animation
           try {
-              const astrologyGroup = m.runtimeGroup ? m.runtimeGroup.getObjectByName('astrologyGroup') : null;
+              const astrologyGroup = rootGroup ? rootGroup.getObjectByName('astrologyGroup') : null;
               if (astrologyGroup) {
                   const astroEnabled = p0 && p0.astrologicalBiorhythmEnabled;
                   astrologyGroup.visible = !!astroEnabled;
@@ -12440,7 +12702,7 @@ const SketchExtruder = (() => {
 
           // 2. World Globe Timezones Dial Animation
           try {
-              const worldGlobeGroup = m.runtimeGroup ? m.runtimeGroup.getObjectByName('worldGlobeGroup') : null;
+              const worldGlobeGroup = rootGroup ? rootGroup.getObjectByName('worldGlobeGroup') : null;
               if (worldGlobeGroup) {
                   const wgEnabled = p0 && p0.worldGlobeEnabled;
                   worldGlobeGroup.visible = !!wgEnabled;
@@ -12506,7 +12768,7 @@ const SketchExtruder = (() => {
 
           // 3. Retro Arcade Game of Life Dial Animation
           try {
-              const retroGroup = m.runtimeGroup ? m.runtimeGroup.getObjectByName('retroGroup') : null;
+              const retroGroup = rootGroup ? rootGroup.getObjectByName('retroGroup') : null;
               if (retroGroup) {
                   const raEnabled = p0 && p0.retroArcadeEnabled;
                   retroGroup.visible = !!raEnabled;
@@ -12613,7 +12875,7 @@ const SketchExtruder = (() => {
 
           // 4. Campaign ROI Heatmap Dial Animation
           try {
-              const roiGroup = m.runtimeGroup ? m.runtimeGroup.getObjectByName('roiGroup') : null;
+              const roiGroup = rootGroup ? rootGroup.getObjectByName('roiGroup') : null;
               if (roiGroup) {
                   const roiEnabled = p0 && p0.campaignRoiEnabled;
                   roiGroup.visible = !!roiEnabled;
@@ -12664,7 +12926,7 @@ const SketchExtruder = (() => {
 
           // 5. Creative Brand Showcase Carousel Animation
           try {
-              const brandGroup = m.runtimeGroup ? m.runtimeGroup.getObjectByName('brandGroup') : null;
+              const brandGroup = rootGroup ? rootGroup.getObjectByName('brandGroup') : null;
               if (brandGroup) {
                   const brandEnabled = p0 && p0.brandCarouselEnabled;
                   brandGroup.visible = !!brandEnabled;
@@ -12709,7 +12971,7 @@ const SketchExtruder = (() => {
 
           // 6. A/B Sentiment Radar Dial Animation
           try {
-              const sentimentGroup = m.runtimeGroup ? m.runtimeGroup.getObjectByName('sentimentGroup') : null;
+              const sentimentGroup = rootGroup ? rootGroup.getObjectByName('sentimentGroup') : null;
               if (sentimentGroup) {
                   const sEnabled = p0 && p0.sentimentRadarEnabled;
                   sentimentGroup.visible = !!sEnabled;
@@ -12790,7 +13052,7 @@ const SketchExtruder = (() => {
 
           // 7. Live Weather & Forecast Dial Animations
           try {
-              const weatherGroup = m.runtimeGroup ? m.runtimeGroup.getObjectByName('weatherGroup') : null;
+              const weatherGroup = rootGroup ? rootGroup.getObjectByName('weatherGroup') : null;
               if (weatherGroup) {
                   const wEnabled = p0 && p0.weatherDialEnabled;
                   weatherGroup.visible = !!wEnabled;
@@ -12953,7 +13215,7 @@ const SketchExtruder = (() => {
               m._billboardTransitionVal += (targetTransition - m._billboardTransitionVal) * 0.08;
               
               const clockGroup = m.runtimeGroup || m.importedMesh || (partsMap.hand_s ? partsMap.hand_s.parent.parent : (partsMap.liquidBeadS ? partsMap.liquidBeadS.parent : null));
-              if (clockGroup) {
+              if (clockGroup && (m._billboardTransitionVal > 0.002 || m._wasInBillboardMode)) {
                   const baseScaleX = m.scl ? m.scl.x : 1;
                   const baseScaleY = m.scl ? m.scl.y : 1;
                   const baseScaleZ = m.scl ? m.scl.z : 1;
@@ -12962,19 +13224,23 @@ const SketchExtruder = (() => {
                   clockGroup.scale.set(baseScaleX * scaleFactor, baseScaleY * scaleFactor, baseScaleZ * scaleFactor);
                   
                   const basePosX = m.pos ? m.pos.x : 0;
-                  const basePosY = m.pos ? m.pos.y : 30;
+                  const basePosY = m.pos ? m.pos.y : 0;
                   const basePosZ = m.pos ? m.pos.z : 0;
                   
-                  const shiftX = 0;
                   const shiftY = 20 * m._billboardTransitionVal;
                   const shiftZ = -150 * m._billboardTransitionVal;
                   
-                  clockGroup.position.x = basePosX + shiftX;
+                  clockGroup.position.x = basePosX;
                   clockGroup.position.y = basePosY + shiftY;
                   clockGroup.position.z = basePosZ + shiftZ;
                   
                   if (m._billboardTransitionVal > 0.01) {
                       clockGroup.rotation.y += 0.003 * m._billboardTransitionVal * w;
+                      m._wasInBillboardMode = true;
+                  } else {
+                      clockGroup.scale.set(baseScaleX, baseScaleY, baseScaleZ);
+                      clockGroup.position.set(basePosX, basePosY, basePosZ);
+                      m._wasInBillboardMode = false;
                   }
               }
 
@@ -13010,16 +13276,16 @@ const SketchExtruder = (() => {
       const hasSteampunkProModel = models.find(m => m.format === 'steampunk-chrono-pro');
       const hasSteampunkModel = models.find(m => m.format === 'steampunk-chrono');
       const hasHeroForgeModel = models.find(m => m.format === 'hero-forge');
+      const sp = (hasClockUltraModel && hasClockUltraModel.clockParts && hasClockUltraModel.clockParts[0]) || {};
       const needsFont = models.some(m => m.type === 'text' || m.format === 'kinetic-typo');
       const needsSvg = models.some(m => m.type === 'svg');
-      const needsDxf = models.some(m => m.type === 'dxf');
-      const needsQr = models.some(m => m.type === 'qrcode' || m.format === 'qr-labyrinth');
+      const needsDxf = models.some(m => m.type === 'dxf') || !!(hasClockUltraModel && (sp.dxfText || sp.dxfData));
+      const needsQr = models.some(m => m.type === 'qrcode' || m.format === 'qr-labyrinth') || !!(hasClockUltraModel && (sp.billboardCampaignEnabled || sp.happyHourEnabled));
       const needsGltf = models.some(m => m.format === 'glb' || m.format === 'gltf');
       const needsObj = models.some(m => m.format === 'obj');
       const needsStl = models.some(m => m.format === 'stl');
-      const needsDrawMath = models.some(m => m.type === 'draw' || m.type === 'svg' || m.type === 'dxf');
+      const needsDrawMath = models.some(m => m.type === 'draw' || m.type === 'svg' || m.type === 'dxf') || !!hasClockUltraModel;
       const allDirectMeshes = models.every(m => m.format === 'imported-mesh');
-      const sp = (hasClockUltraModel && hasClockUltraModel.clockParts && hasClockUltraModel.clockParts[0]) || {};
 
       // Fast Tree-Shaked Path for pure mesh scenes (Starter Demo, CSG, 4D Polytopes, PBR Primitives -> ~12-30 KB!)
       if (allDirectMeshes && !hasClockUltraModel && !hasSteampunkProModel) {
@@ -13285,14 +13551,12 @@ ${cdnTags}
   const sp = (hasClockUltra && hasClockUltra.clockParts && hasClockUltra.clockParts[0]) || null;
   const lang = "${window.currentLang || 'en'}";
   let isFR = lang === 'fr';
-  let isRO = lang === 'ro';
   let isDE = lang === 'de';
   let isES = lang === 'es';
   let isIT = lang === 'it';
-  let isEN = !isFR && !isRO && !isDE && !isES && !isIT;
+  let isEN = !isFR && !isDE && !isES && !isIT;
 
   window.isFR = isFR;
-  window.isRO = isRO;
   window.isDE = isDE;
   window.isES = isES;
   window.isIT = isIT;
@@ -17310,7 +17574,7 @@ ${cdnTags}
                           <option value="BTC" \${sp.financialAsset === 'BTC' ? 'selected' : ''}>Bitcoin (BTC)</option>
                           <option value="ETH" \${sp.financialAsset === 'ETH' ? 'selected' : ''}>Ethereum (ETH)</option>
                           <option value="SOL" \${sp.financialAsset === 'SOL' ? 'selected' : ''}>Solana (SOL)</option>
-                          <option value="MOCK" \${sp.financialAsset === 'MOCK' ? 'selected' : ''}>Bursă / Mock</option>
+                          <option value="MOCK" \${sp.financialAsset === 'MOCK' ? 'selected' : ''}>Stock / Mock</option>
                       </select>
                   </div>
                   <div style="display:flex;justify-content:space-between;align-items:center;">
@@ -17486,14 +17750,12 @@ ${cdnTags}
       const applyLanguage = (langVal) => {
           window._cuCurrentLang = langVal;
           isFR = langVal === 'fr';
-          isRO = langVal === 'ro';
           isDE = langVal === 'de';
           isES = langVal === 'es';
           isIT = langVal === 'it';
-          isEN = !isFR && !isRO && !isDE && !isES && !isIT;
+          isEN = !isFR && !isDE && !isES && !isIT;
 
           window.isFR = isFR;
-          window.isRO = isRO;
           window.isDE = isDE;
           window.isES = isES;
           window.isIT = isIT;
@@ -17534,7 +17796,7 @@ ${cdnTags}
                       el.innerHTML = isChronoRunning ? '⏸️ Pause' : (prefix + translations[langVal]['start']);
                   } else if (el.id === 'cu-btn-pomodoro-start') {
                       const isPomodoroRunning = sp && sp.pomodoroRunning;
-                      el.innerHTML = isPomodoroRunning ? (isFR ? 'Arrêter' : isDE ? 'Stoppen' : isES ? 'Detener' : isIT ? 'Arresta' : 'Stop') : (isFR ? 'Démarrer' : isRO ? 'Pornește' : isDE ? 'Starten' : isES ? 'Iniciar' : isIT ? 'Avvia' : 'Start');
+                      el.innerHTML = isPomodoroRunning ? (isFR ? 'Arrêter' : isDE ? 'Stoppen' : isES ? 'Detener' : isIT ? 'Arresta' : 'Stop') : (isFR ? 'Démarrer' : isDE ? 'Starten' : isES ? 'Iniciar' : isIT ? 'Avvia' : 'Start');
                   } else if (el.id === 'cu-btn-a-test') {
                       const isAlarmActive = !!window._cuAlarmActive;
                       el.innerText = isAlarmActive ? (isFR ? '🔕 Silencer' : isDE ? '🔕 Stumm' : isES ? '🔕 Silenciar' : isIT ? '🔕 Silenzia' : '🔕 Silence') : (translations[langVal]['test_alarm']);

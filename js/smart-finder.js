@@ -8,6 +8,16 @@
   'use strict';
 
   const CATALOG = [
+    // === FEATURED 3D ADVERTISING & BILLBOARD ENGINE (CLOCK ULTRA 3D PRO) ===
+    {
+      id: 'ad-clock-ultra', cat: 'ads', alsoCat: '3d', isNew: true, icon: '🕒',
+      en: 'Clock Ultra 3D — Billboard TV & QR Ad Engine', fr: 'Clock Ultra 3D — Pub Billboard TV & QR',
+      descEn: 'Luxury 3D WebGL watch & digital signage billboard with QR CTAs, Happy Hour time-slot offers, 3D Link-in-Bio & 60 FPS video export.',
+      descFr: 'Horloge 3D WebGL & panneau pub TV avec QR code, offres Happy Hour par heure, Link-in-Bio 3D et export vidéo WebM.',
+      tags: 'clock horloge watch billboard tv signage pub promo qr happy hour restaurant countdown 3d luxury social link in bio video webm ad studio',
+      url: '/studio-3d-4d-pro/index.html?tool=clock-ultra&preset=billboard',
+      ideUrl: '/studio-3d-4d-pro/index.html?tool=clock-ultra&preset=billboard&edit=1'
+    },
     // === NEW 5 HIGH-ROI COMMERCIAL AD STUDIOS (Ad-Genius 24-28) ===
     {
       id: 'ad-flash-sale', cat: 'ads', isNew: true, icon: '⏳',
@@ -433,7 +443,7 @@
     }
 
     const filtered = CATALOG
-      .filter(it => cat === 'all' || it.cat === cat)
+      .filter(it => cat === 'all' || it.cat === cat || it.alsoCat === cat)
       .map(it => ({ it, s: scoreItem(it, q) }))
       .filter(x => !q || x.s > 0)
       .sort((a, b) => b.s - a.s)

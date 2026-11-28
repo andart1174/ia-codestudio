@@ -49,8 +49,16 @@
     (() => {
       const urlParams = new URLSearchParams(window.location.search);
       const tool = urlParams.get('tool');
+      const preset = urlParams.get('preset') || '';
+      const autoEdit = urlParams.get('edit') === '1';
       if (tool) {
           const seoData = {
+              'clock-ultra': {
+                  title: 'Clock Ultra 3D — Interactive Billboard TV, QR & Brand Clock | IA Code Studio',
+                  desc: 'Design a 3D luxury WebGL clock with storefront Billboard TV ads, QR code CTAs, Happy Hour dynamic offers, 3D Link-in-Bio, 60 FPS WebM promo video & standalone HTML/IDE export.',
+                  keywords: '3D clock generator, WebGL billboard ad, QR code storefront display, Three.js watch, happy hour digital signage, interactive 3D ad',
+                  btnId: 'btn-clockultra-scene'
+              },
               'steampunk-chrono': {
                   title: 'Free Standalone 3D Steampunk Clock Generator | IA Code Studio',
                   desc: 'Generate, customize, and export a beautiful animated 3D Steampunk clock mechanism with procedural steam exhaust particles.',
@@ -97,6 +105,14 @@
               // Click the button once modules are initialized
               window.addEventListener('load', () => {
                   setTimeout(() => {
+                      if (tool === 'clock-ultra' && window.StudioModuleLoader && typeof window.StudioModuleLoader.openModule === 'function') {
+                          window.StudioModuleLoader.openModule(seo.btnId).then(() => {
+                              if (window.ClockUltra3D && typeof window.ClockUltra3D.openWithPreset === 'function') {
+                                  window.ClockUltra3D.openWithPreset(preset || undefined, autoEdit);
+                              }
+                          }).catch(() => {});
+                          return;
+                      }
                       const btn = document.getElementById(seo.btnId);
                       if (btn) {
                           btn.click();
