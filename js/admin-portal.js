@@ -1497,6 +1497,11 @@
                     btn.addEventListener('click', () => {
                         tabBtns.forEach(b => b.classList.remove('active'));
                         btn.classList.add('active');
+                        if (window.innerWidth <= 820 && typeof btn.scrollIntoView === 'function') {
+                            try { btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }); } catch (e) {}
+                        }
+                        const panelBody = document.querySelector('#modal-admin .admin-panel-body');
+                        if (panelBody) panelBody.scrollTop = 0;
                         
                         const tabId = btn.getAttribute('data-tab');
                         document.querySelectorAll('.admin-sub-panel').forEach(panel => {
