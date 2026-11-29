@@ -1623,16 +1623,8 @@ window.ClockUltra3D = (() => {
             localStorage.setItem('ia_forge_handoff', payload);
             const lang = window.currentLang === 'fr' ? 'fr' : 'en';
             const targetUrl = '../ia-architecte-app/index.html?from=forge&lang=' + lang;
-            if (useSameTab === true) {
-                window.location.href = targetUrl;
-                return;
-            }
-            const win = window.open(targetUrl, '_blank');
-            if (!win) {
-                window.location.href = targetUrl;
-                return;
-            }
             if (window.toast) window.toast(lang === 'fr' ? '💻 Ouverture dans IA Architecte Studio Pro...' : '💻 Opening in IA Architecte Studio Pro IDE...');
+            window.location.href = targetUrl;
         } catch (e) {
             if (window.toast) window.toast('⚠️ Could not open IDE handoff: ' + e.message);
         }

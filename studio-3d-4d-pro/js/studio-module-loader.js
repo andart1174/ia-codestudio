@@ -88,7 +88,7 @@
     if (loadedScripts.has(src)) return loadedScripts.get(src);
     const p = new Promise((resolve, reject) => {
       const s = document.createElement('script');
-      s.src = src + (src.includes('?') ? '' : '?v=206');
+      s.src = src + (src.includes('?') ? '' : '?v=207');
       s.async = true;
       s.onload = () => resolve(true);
       s.onerror = () => reject(new Error('Failed to load ' + src));

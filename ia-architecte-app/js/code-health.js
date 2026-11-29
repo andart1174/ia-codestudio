@@ -199,9 +199,11 @@ function togglePanel() {
 
 document.addEventListener('DOMContentLoaded', function() {
   setTimeout(buildPanel, 1000);
-  // Auto-open after 3s on first load
+  // Auto-open after 3s on first load (skip when arriving from another studio via ?from=forge so 3D/Ad preview stays unobstructed)
   setTimeout(function() {
-    if (!PANEL_OPEN && window.editor) togglePanel();
+    var hasFrom = false;
+    try { hasFrom = !!new URLSearchParams(window.location.search).get('from'); } catch (e) {}
+    if (!hasFrom && !PANEL_OPEN && window.editor) togglePanel();
   }, 3000);
 });
 if (document.readyState === 'complete' || document.readyState === 'interactive') {
