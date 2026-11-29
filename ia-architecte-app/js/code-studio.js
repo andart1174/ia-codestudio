@@ -743,7 +743,37 @@ window.addEventListener('DOMContentLoaded',()=>{
         updateQuality();updateStats();runPreview();
       });
     } else {
+      const fromParam = urlParams.get('from');
+      let handoffLoaded = false;
+      if (fromParam === 'forge') {
+        try {
+          const rawHandoff = localStorage.getItem('ia_forge_handoff');
+          const handoff = rawHandoff ? JSON.parse(rawHandoff) : null;
+          const incomingCode = handoff && (handoff.combinedHtml || handoff.html || handoff.code);
+          if (incomingCode && typeof incomingCode === 'string' && incomingCode.trim()) {
+            code = incomingCode;
+            editor.setValue(incomingCode);
+            localStorage.removeItem('ia_forge_handoff');
+            window._iaForgeHandoffApplied = true;
+            handoffLoaded = true;
+            const chd = document.getElementById('chd-panel');
+            if (chd) chd.style.display = 'none';
+            if (window.showToast) {
+              const title = handoff.title || 'Project';
+              window.showToast((urlParams.get('lang') === 'fr' || lang === 'fr')
+                ? ('✅ ' + title + ' chargé dans l’IDE !')
+                : ('✅ ' + title + ' loaded in IDE!'));
+            }
+          }
+        } catch (e) { console.warn('[Forge Handoff]', e); }
+      }
       updateQuality();updateStats();runPreview();
+      if (handoffLoaded) {
+        setTimeout(() => {
+          const chd = document.getElementById('chd-panel');
+          if (chd) chd.style.display = 'none';
+        }, 600);
+      }
     }
   });
 
@@ -950,10 +980,12 @@ function runPreview(){
   let src = ed ? ed.getValue() : code;
 
   // 🌐 MULTI-FRAMEWORK PREVIEW TRANSCOMPILER (React, Vue, Svelte, Angular)
-  const isReact = /React\s*JSX/i.test(src) || (src.includes('import React') && src.includes('export default function'));
-  const isVue = /Vue\s*3\s*SFC/i.test(src) || (src.includes('<template>') && src.includes('<script setup>'));
-  const isSvelte = /Svelte/i.test(src) || (src.includes("from 'svelte'") && src.includes('{#if'));
-  const isAngular = /Angular/i.test(src) || src.includes('@Component');
+  // Never misclassify full standalone HTML documents (e.g. Three.js / Clock Ultra containing words like "angular")
+  const isFullHtmlDoc = /^\s*<!DOCTYPE\s+html/i.test(src) || /^\s*<html[\s>]/i.test(src);
+  const isReact = !isFullHtmlDoc && (/React\s*JSX/i.test(src) || (src.includes('import React') && src.includes('export default function')));
+  const isVue = !isFullHtmlDoc && (/Vue\s*3\s*SFC/i.test(src) || (src.includes('<template>') && src.includes('<script setup>')));
+  const isSvelte = !isFullHtmlDoc && (/Svelte/i.test(src) || (src.includes("from 'svelte'") && src.includes('{#if')));
+  const isAngular = !isFullHtmlDoc && (/Angular/i.test(src) || src.includes('@Component'));
 
   console.log("🔮 PREVIEW COMPILER DEBUG:", {
     srcLength: src.length,

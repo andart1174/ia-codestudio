@@ -11682,6 +11682,40 @@ const SketchExtruder = (() => {
                 slideDiv.appendChild(card);
                 overlay.appendChild(slideDiv);
             });
+
+            // In Studio Editor only: always show a prominent Back-to-3D-Clock control bar so users never get stuck
+            if (typeof mainPane !== 'undefined') {
+                const isFr = (window.currentLang === 'fr' || document.documentElement.lang === 'fr');
+                const bar = document.createElement('div');
+                bar.style.cssText = 'position:absolute;top:16px;left:16px;z-index:100001;display:flex;align-items:center;gap:10px;pointer-events:auto;';
+                const backBtn = document.createElement('button');
+                backBtn.type = 'button';
+                backBtn.textContent = isFr ? '🕒 Retour à l’Horloge 3D' : '🕒 Back to 3D Clock';
+                backBtn.style.cssText = 'padding:9px 16px;border-radius:999px;border:1px solid rgba(56,189,248,0.65);background:linear-gradient(135deg,#06b6d4,#6366f1);color:#fff;font-family:Inter,sans-serif;font-size:12px;font-weight:800;cursor:pointer;box-shadow:0 8px 24px rgba(6,182,212,0.4);';
+                backBtn.onclick = () => {
+                    if (typeof window._cuExitBillboardPreview === 'function') {
+                        window._cuExitBillboardPreview();
+                    } else {
+                        window._billboardPreviewActive = false;
+                        overlay.classList.remove('active');
+                    }
+                };
+                const badge = document.createElement('span');
+                badge.textContent = isFr ? '👁️ Aperçu Slide Pub (Échap pour fermer)' : '👁️ Ad Slide Preview (Esc to exit)';
+                badge.style.cssText = 'padding:6px 12px;border-radius:999px;background:rgba(8,12,28,0.86);border:1px solid rgba(255,255,255,0.16);color:#cbd5e1;font-family:Inter,sans-serif;font-size:11px;font-weight:700;';
+                bar.appendChild(backBtn);
+                bar.appendChild(badge);
+                overlay.appendChild(bar);
+                if (!window._bbEditorEscBound) {
+                    window._bbEditorEscBound = true;
+                    window.addEventListener('keydown', (ev) => {
+                        if (ev.key === 'Escape' && window._billboardPreviewActive) {
+                            if (typeof window._cuExitBillboardPreview === 'function') window._cuExitBillboardPreview();
+                            else window._billboardPreviewActive = false;
+                        }
+                    });
+                }
+            }
         }
 
       const sceneCbs = scene.animCbs = scene.animCbs || [];

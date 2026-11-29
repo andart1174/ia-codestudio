@@ -15,8 +15,8 @@
       descEn: 'Luxury 3D WebGL watch & digital signage billboard with QR CTAs, Happy Hour time-slot offers, 3D Link-in-Bio & 60 FPS video export.',
       descFr: 'Horloge 3D WebGL & panneau pub TV avec QR code, offres Happy Hour par heure, Link-in-Bio 3D et export vidéo WebM.',
       tags: 'clock horloge watch billboard tv signage pub promo qr happy hour restaurant countdown 3d luxury social link in bio video webm ad studio',
-      url: '/studio-3d-4d-pro/index.html?tool=clock-ultra&preset=billboard',
-      ideUrl: '/studio-3d-4d-pro/index.html?tool=clock-ultra&preset=billboard&edit=1'
+      url: '/studio-3d-4d-pro/index.html?tool=clock-ultra&preset=luxury',
+      ideUrl: '/studio-3d-4d-pro/index.html?tool=clock-ultra&preset=luxury&edit=1'
     },
     // === NEW 5 HIGH-ROI COMMERCIAL AD STUDIOS (Ad-Genius 24-28) ===
     {
@@ -576,5 +576,60 @@
     getCatalog: () => CATALOG
   };
 
-  document.addEventListener('DOMContentLoaded', initSmartFinder);
+  // ── Real-Time Synced Homepage Mini-Clock (.clock-mini-dial) ─────────────
+  function initLiveHomepageClock() {
+    const dials = document.querySelectorAll('.clock-mini-dial');
+    if (!dials.length) return;
+
+    dials.forEach(dial => {
+      if (dial.dataset.ticksReady === '1') return;
+      dial.dataset.ticksReady = '1';
+      for (let i = 0; i < 12; i++) {
+        const tick = document.createElement('span');
+        tick.className = 'clock-mini-tick' + (i % 3 === 0 ? ' major' : '');
+        tick.style.transform = 'rotate(' + (i * 30) + 'deg)';
+        dial.insertBefore(tick, dial.firstChild);
+      }
+    });
+
+    const pad2 = n => (n < 10 ? '0' + n : String(n));
+    let lastTs = 0;
+
+    function updateClocks(ts) {
+      if (!document.hidden && (!ts || ts - lastTs >= 45)) {
+        lastTs = ts || 0;
+        const now = new Date();
+        const ms = now.getMilliseconds();
+        const sec = now.getSeconds();
+        const min = now.getMinutes();
+        const hr = now.getHours();
+
+        const secDeg = (sec + ms / 1000) * 6;
+        const minDeg = (min + sec / 60) * 6;
+        const hrDeg = ((hr % 12) + min / 60 + sec / 3600) * 30;
+        const timeStr = pad2(hr) + ':' + pad2(min) + ':' + pad2(sec);
+
+        dials.forEach(dial => {
+          const hrEl = dial.querySelector('.clock-mini-hand.hr');
+          const minEl = dial.querySelector('.clock-mini-hand.min');
+          const secEl = dial.querySelector('.clock-mini-hand.sec');
+          if (hrEl) hrEl.style.transform = 'rotate(' + hrDeg.toFixed(2) + 'deg)';
+          if (minEl) minEl.style.transform = 'rotate(' + minDeg.toFixed(2) + 'deg)';
+          if (secEl) secEl.style.transform = 'rotate(' + secDeg.toFixed(2) + 'deg)';
+        });
+
+        document.querySelectorAll('.clock-live-digital').forEach(el => {
+          if (el.textContent !== timeStr) el.textContent = timeStr;
+        });
+      }
+      window.requestAnimationFrame(updateClocks);
+    }
+
+    updateClocks(0);
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    initSmartFinder();
+    initLiveHomepageClock();
+  });
 })(window, document);

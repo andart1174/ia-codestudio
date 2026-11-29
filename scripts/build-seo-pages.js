@@ -723,7 +723,7 @@ const frHomeHtml = `<!DOCTYPE html>
   }
   </script>
   <link rel="stylesheet" href="/style.css?v=20261127_v5">
-  <link rel="stylesheet" href="/css/smart-finder.css?v=20261128">
+  <link rel="stylesheet" href="/css/smart-finder.css?v=20261129">
 </head>
 <body>
   <div class="aura-container" aria-hidden="true">
@@ -904,11 +904,11 @@ const frHomeHtml = `<!DOCTYPE html>
             <a href="/studio-3d-4d-pro/index.html?tool=clock-ultra&amp;preset=countdown&amp;lang=fr" class="ad-quick-pill">⏳ Compte à Rebours 48h</a>
           </div>
           <div class="clock-promo-actions">
-            <a href="/studio-3d-4d-pro/index.html?tool=clock-ultra&amp;preset=billboard&amp;lang=fr" class="clock-promo-cta">⚡ Lancer Clock Ultra 3D →</a>
-            <a href="/studio-3d-4d-pro/index.html?tool=clock-ultra&amp;preset=billboard&amp;edit=1&amp;lang=fr" class="clock-promo-ide">💻 Modifier le Code (IDE)</a>
+            <a href="/studio-3d-4d-pro/index.html?tool=clock-ultra&amp;preset=luxury&amp;lang=fr" class="clock-promo-cta">⚡ Lancer Clock Ultra 3D →</a>
+            <a href="/studio-3d-4d-pro/index.html?tool=clock-ultra&amp;preset=luxury&amp;edit=1&amp;lang=fr" class="clock-promo-ide">💻 Modifier le Code (IDE)</a>
           </div>
         </div>
-        <div class="clock-promo-visual" aria-hidden="true">
+        <a href="/studio-3d-4d-pro/index.html?tool=clock-ultra&amp;preset=luxury&amp;lang=fr" class="clock-promo-visual" aria-label="Lancer Clock Ultra 3D">
           <div class="clock-mini-dial">
             <span class="clock-mini-hand hr"></span>
             <span class="clock-mini-hand min"></span>
@@ -917,9 +917,10 @@ const frHomeHtml = `<!DOCTYPE html>
           </div>
           <div class="clock-promo-live-tag">
             <span class="clock-promo-live-dot"></span>
-            <span>BILLBOARD 3D + QR LIVE</span>
+            <span class="clock-live-digital">--:--:--</span>
+            <span>HORLOGE 3D LIVE</span>
           </div>
-        </div>
+        </a>
       </article>
 
       <article class="ultra-companion-card">
@@ -1077,7 +1078,7 @@ const frHomeHtml = `<!DOCTYPE html>
     </div>
   </footer>
 
-  <script src="/js/smart-finder.js?v=20261128"></script>
+  <script src="/js/smart-finder.js?v=20261129"></script>
   <script>
     localStorage.setItem('hub_lang', 'fr');
     window.currentLang = 'fr';

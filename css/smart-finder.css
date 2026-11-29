@@ -337,37 +337,68 @@
   gap: 12px;
   padding: 18px 16px;
   border-radius: 18px;
-  background: radial-gradient(circle at 50% 42%, rgba(56, 189, 248, 0.22), rgba(8, 12, 28, 0.88) 70%);
-  border: 1px solid rgba(56, 189, 248, 0.28);
+  background: radial-gradient(circle at 50% 42%, rgba(56, 189, 248, 0.22), rgba(8, 12, 28, 0.9) 72%);
+  border: 1px solid rgba(56, 189, 248, 0.32);
   position: relative;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+.clock-promo-visual:hover {
+  transform: translateY(-3px);
+  border-color: rgba(251, 191, 36, 0.65);
+  box-shadow: 0 14px 36px rgba(6, 182, 212, 0.26);
 }
 .clock-mini-dial {
-  width: 146px;
-  height: 146px;
+  width: 152px;
+  height: 152px;
   border-radius: 50%;
-  background: radial-gradient(circle at 38% 34%, #172554, #050a18 75%);
+  background: radial-gradient(circle at 34% 30%, #1d356b, #071026 56%, #030712 100%);
   border: 5px solid #f59e0b;
-  box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.22), 0 0 32px rgba(56, 189, 248, 0.42), inset 0 0 24px rgba(0, 0, 0, 0.8);
+  box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.25), 0 0 34px rgba(56, 189, 248, 0.42), inset 0 0 26px rgba(0, 0, 0, 0.85);
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
+  overflow: hidden;
 }
 .clock-mini-dial::before {
   content: "";
   position: absolute;
-  inset: 7px;
+  inset: 0;
   border-radius: 50%;
-  border: 2px dashed rgba(250, 204, 21, 0.55);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.02) 38%, transparent 55%);
+  pointer-events: none;
+  z-index: 5;
 }
 .clock-mini-dial::after {
   content: "CLOCK 3D";
   position: absolute;
-  top: 28px;
-  font-size: 9px;
+  top: 32px;
+  font-size: 8.5px;
   font-weight: 900;
-  letter-spacing: 0.16em;
-  color: #fbbf24;
+  letter-spacing: 0.17em;
+  color: rgba(251, 191, 36, 0.9);
+  z-index: 1;
+}
+.clock-mini-tick {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  width: 2px;
+  height: 7px;
+  margin-left: -1px;
+  background: rgba(226, 232, 240, 0.52);
+  border-radius: 2px;
+  transform-origin: 50% 65px;
+  z-index: 1;
+}
+.clock-mini-tick.major {
+  width: 3px;
+  height: 11px;
+  margin-left: -1.5px;
+  background: #fbbf24;
+  box-shadow: 0 0 6px rgba(251, 191, 36, 0.55);
 }
 .clock-mini-hand {
   position: absolute;
@@ -375,40 +406,57 @@
   left: 50%;
   transform-origin: bottom center;
   border-radius: 99px;
+  will-change: transform;
 }
 .clock-mini-hand.hr {
-  width: 4px;
-  height: 34px;
-  margin-left: -2px;
-  background: #ffd700;
-  animation: cuSpinHand 48s linear infinite;
+  width: 4.5px;
+  height: 36px;
+  margin-left: -2.25px;
+  background: linear-gradient(180deg, #fde047, #f59e0b);
+  box-shadow: 0 0 6px rgba(250, 204, 21, 0.45);
+  z-index: 2;
 }
 .clock-mini-hand.min {
   width: 3px;
-  height: 48px;
+  height: 50px;
   margin-left: -1.5px;
-  background: #f8fafc;
-  animation: cuSpinHand 18s linear infinite;
+  background: linear-gradient(180deg, #ffffff, #cbd5e1);
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.35);
+  z-index: 3;
 }
 .clock-mini-hand.sec {
+  width: 1.8px;
+  height: 56px;
+  margin-left: -0.9px;
+  background: #ec4899;
+  box-shadow: 0 0 8px rgba(236, 72, 153, 0.85);
+  z-index: 4;
+}
+.clock-mini-hand.sec::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
   width: 2px;
-  height: 54px;
+  height: 12px;
   margin-left: -1px;
   background: #ec4899;
-  box-shadow: 0 0 8px #ec4899;
-  animation: cuSpinHand 6s linear infinite;
+  border-radius: 99px;
 }
 .clock-mini-center {
-  width: 10px;
-  height: 10px;
+  width: 11px;
+  height: 11px;
   border-radius: 50%;
   background: #ffd700;
   border: 2px solid #050815;
-  z-index: 3;
+  box-shadow: 0 0 8px rgba(250, 204, 21, 0.65);
+  z-index: 6;
 }
-@keyframes cuSpinHand {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+.clock-live-digital {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 800;
+  color: #38bdf8;
+  letter-spacing: 0.04em;
 }
 .clock-promo-live-tag {
   display: inline-flex;

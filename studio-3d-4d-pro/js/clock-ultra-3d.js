@@ -108,7 +108,8 @@ window.ClockUltra3D = (() => {
     let financialCurrency = 'USD';
     let billboardCampaignEnabled = false;
     let billboardClockDuration = 12;
-    let billboardVisualPreview = true;
+    let billboardVisualPreview = false;
+    let billboardTestLoopTimers = [];
     let billboardSlides = [
         {
             mediaType: 'text-only',
@@ -875,7 +876,11 @@ window.ClockUltra3D = (() => {
             billboardTitle: '📢 3D Billboard TV & QR Ad Campaign',
             billboardEnable: 'Enable Billboard Campaign Loop',
             billboardClockDur: 'Clock Display (sec):',
-            billboardPreview: '👁️ Live Visual Ad Preview',
+            billboardPreview: '👁️ Preview Ad Slide Over Clock',
+            billboardBackToClock: '🕒 Back to 3D Clock View',
+            billboardTestLoop: '▶️ Test Live Loop (Clock → Ad)',
+            billboardLoopRunning: '⏳ Testing Clock → Ad Loop...',
+            billboardHint: '💡 Your 3D Clock stays visible while editing. Click Preview or Test Loop to see the QR Ad Slide transition.',
             billboardLayoutTitle: 'Layout & QR Code',
             billboardLayoutLabel: 'Layout:',
             billboardLayoutGlassCard: 'Centered Card',
@@ -1072,7 +1077,11 @@ window.ClockUltra3D = (() => {
             billboardTitle: '📢 Campagne Pub Billboard TV 3D & QR',
             billboardEnable: 'Activer Boucle Pub Billboard',
             billboardClockDur: 'Durée Horloge (s) :',
-            billboardPreview: '👁️ Aperçu Visuel Pub Live',
+            billboardPreview: '👁️ Aperçu Slide Pub Plein Écran',
+            billboardBackToClock: '🕒 Retour à l’Horloge 3D',
+            billboardTestLoop: '▶️ Tester Boucle (Horloge → Pub)',
+            billboardLoopRunning: '⏳ Test Boucle Horloge → Pub...',
+            billboardHint: '💡 L’horloge 3D reste visible pendant l’édition. Cliquez Aperçu ou Tester Boucle pour voir la transition Pub + QR.',
             billboardLayoutTitle: 'Mise en Page & Code QR',
             billboardLayoutLabel: 'Layout :',
             billboardLayoutGlassCard: 'Carte Centrée',
@@ -1328,9 +1337,61 @@ window.ClockUltra3D = (() => {
         weatherDialEnabled = false;
         socialContactEnabled = false;
         billboardCampaignEnabled = false;
+        billboardVisualPreview = false;
         happyHourEnabled = false;
+        clearBillboardTestLoop();
         window._billboardForcePreviewIdx = null;
         window._billboardPreviewActive = false;
+    }
+
+    function clearBillboardTestLoop() {
+        if (billboardTestLoopTimers.length) {
+            billboardTestLoopTimers.forEach(id => clearTimeout(id));
+            billboardTestLoopTimers = [];
+        }
+    }
+
+    function setBillboardPreviewState(active, reRender) {
+        clearBillboardTestLoop();
+        billboardVisualPreview = !!active;
+        window._billboardPreviewActive = !!(billboardCampaignEnabled && billboardVisualPreview);
+        window._billboardForcePreviewIdx = billboardCampaignEnabled ? billboardActiveEditIndex : null;
+        syncProModel();
+        if (reRender && isOpen && panel && panel.style.display !== 'none') renderPanel();
+    }
+
+    window._cuExitBillboardPreview = function () {
+        setBillboardPreviewState(false, true);
+    };
+
+    function runBillboardTestLoop() {
+        clearBillboardTestLoop();
+        if (!billboardCampaignEnabled) {
+            billboardCampaignEnabled = true;
+        }
+        const isFr = window.currentLang === 'fr';
+        billboardVisualPreview = false;
+        window._billboardPreviewActive = false;
+        window._billboardForcePreviewIdx = billboardActiveEditIndex;
+        syncProModel();
+        renderPanel();
+        if (window.toast) window.toast(isFr ? '🕒 Phase Horloge 3D (2s) → Transition vers Slide Pub...' : '🕒 3D Clock phase (2s) → Transitioning to QR Ad Slide...');
+
+        const t1 = setTimeout(() => {
+            billboardVisualPreview = true;
+            window._billboardPreviewActive = true;
+            window._billboardForcePreviewIdx = billboardActiveEditIndex;
+            syncProModel();
+            if (isOpen && panel && panel.style.display !== 'none') renderPanel();
+            if (window.toast) window.toast(isFr ? '📢 Phase Slide Pub + QR (4.5s) → Retour auto à l’Horloge 3D...' : '📢 Ad Slide + QR phase (4.5s) → Auto-returning to 3D Clock...');
+        }, 2000);
+
+        const t2 = setTimeout(() => {
+            setBillboardPreviewState(false, true);
+            if (window.toast) window.toast(isFr ? '✅ Retour à l’Horloge 3D !' : '✅ Returned to 3D Clock!');
+        }, 6500);
+
+        billboardTestLoopTimers.push(t1, t2);
     }
 
     // ── 6 1-Click Commercial Promo Presets + 3 Classic Horology Presets ────
@@ -1365,12 +1426,12 @@ window.ClockUltra3D = (() => {
             neonBorderEnabled = true; neonBorderColor = '#38bdf8';
             glowEnabled = true; glowColor = '#0ea5e9';
             billboardCampaignEnabled = true;
-            billboardVisualPreview = true;
+            billboardVisualPreview = false;
             billboardClockDuration = 10;
             dialTexts[0].text = 'LIVE AD BILLBOARD'; dialTexts[0].color = '#38bdf8'; dialTexts[0].y = 12;
             dialTexts[1].text = 'SCAN QR TO CLAIM'; dialTexts[1].color = '#f8fafc'; dialTexts[1].y = -12;
             window._billboardForcePreviewIdx = 0;
-            window._billboardPreviewActive = true;
+            window._billboardPreviewActive = false;
             activePanelTab = 'promo';
         } else if (key === 'luxury') {
             metalStyle = 'gold';
@@ -1384,6 +1445,7 @@ window.ClockUltra3D = (() => {
             glowEnabled = true; glowColor = '#f59e0b';
             dialTexts[0].text = 'GENÈVE EDITION'; dialTexts[0].color = '#ffd700'; dialTexts[0].y = 11;
             dialTexts[1].text = 'SWISS 3D CHRONO'; dialTexts[1].color = '#cbd5e1'; dialTexts[1].y = -11;
+            activePanelTab = 'presets';
         } else if (key === 'happy-hour') {
             metalStyle = 'copper';
             faceColor = '#160c08';
@@ -1534,28 +1596,42 @@ window.ClockUltra3D = (() => {
     function compileStandaloneHTML(silent) {
         build3DClockwork();
         syncProModel();
+        let exported = '';
         if (window.SketchExtruder && typeof window.SketchExtruder.exportScene === 'function') {
-            window.SketchExtruder.exportScene({ silent: !!silent });
+            exported = window.SketchExtruder.exportScene({ silent: !!silent }) || '';
         }
         const ed = document.getElementById('code-editor');
-        return ed ? ed.value : '';
+        return (exported && exported.trim()) || (ed && ed.value ? ed.value.trim() : '');
     }
 
-    function editInStudioIDE() {
+    function editInStudioIDE(useSameTab) {
         const html = compileStandaloneHTML(true);
         if (!html) {
             if (window.toast) window.toast(L().errNoScene);
             return;
         }
         try {
-            localStorage.setItem('ia_forge_handoff', JSON.stringify({
+            const payload = JSON.stringify({
                 title: 'Clock Ultra 3D Billboard',
                 html: html,
+                css: '',
+                js: '',
+                combinedHtml: html,
                 source: 'clock-ultra-3d',
                 ts: Date.now()
-            }));
+            });
+            localStorage.setItem('ia_forge_handoff', payload);
             const lang = window.currentLang === 'fr' ? 'fr' : 'en';
-            window.open('../ia-architecte-app/index.html?from=forge&lang=' + lang, '_blank');
+            const targetUrl = '../ia-architecte-app/index.html?from=forge&lang=' + lang;
+            if (useSameTab === true) {
+                window.location.href = targetUrl;
+                return;
+            }
+            const win = window.open(targetUrl, '_blank');
+            if (!win) {
+                window.location.href = targetUrl;
+                return;
+            }
             if (window.toast) window.toast(lang === 'fr' ? '💻 Ouverture dans IA Architecte Studio Pro...' : '💻 Opening in IA Architecte Studio Pro IDE...');
         } catch (e) {
             if (window.toast) window.toast('⚠️ Could not open IDE handoff: ' + e.message);
@@ -2041,8 +2117,12 @@ window.ClockUltra3D = (() => {
                 <div class="sec-t">${l.billboardTitle}</div>
                 <label class="cb-row"><input type="checkbox" id="cu3-opt-billboard" ${billboardCampaignEnabled ? 'checked' : ''} /><span style="font-weight:700;color:#38bdf8;">${l.billboardEnable}</span></label>
                 <div id="cu3-billboard-sec" style="display:${billboardCampaignEnabled ? 'block' : 'none'};margin-top:6px;">
+                    <p style="font-size:10px;line-height:1.45;color:#94a3b8;margin:0 0 8px;">${l.billboardHint}</p>
+                    <div style="display:flex;gap:5px;margin-bottom:8px;">
+                        <button type="button" class="action-btn ${billboardVisualPreview ? 'promo' : 'primary'}" id="cu3-billboard-preview-btn" style="flex:1;margin:0;padding:7px 6px;font-size:10px;">${billboardVisualPreview ? l.billboardBackToClock : l.billboardPreview}</button>
+                        <button type="button" class="action-btn secondary" id="cu3-billboard-test-loop" style="flex:1;margin:0;padding:7px 6px;font-size:10px;">${l.billboardTestLoop}</button>
+                    </div>
                     <div class="slider-row"><span class="slider-label">${l.billboardClockDur}</span><input type="number" id="cu3-billboard-clock-dur" class="input-text" style="width:62px;" min="3" max="300" value="${billboardClockDuration}" /></div>
-                    <label class="cb-row"><input type="checkbox" id="cu3-billboard-visual-preview" ${billboardVisualPreview ? 'checked' : ''} /><span style="color:#38bdf8;font-weight:700;">${l.billboardPreview}</span></label>
                     <div style="display:flex;gap:4px;margin-bottom:7px;">
                         <select id="cu3-billboard-slide-select" class="input-text" style="flex:1;"></select>
                         <button type="button" class="btn-choice" id="cu3-billboard-add-slide">+ Add</button>
@@ -2387,7 +2467,12 @@ window.ClockUltra3D = (() => {
     function setupPanelEvents() {
         const l = L();
         const closeBtn = panel.querySelector('.x');
-        if (closeBtn) closeBtn.onclick = () => { isOpen = false; panel.style.display = 'none'; stopAlarm(); };
+        if (closeBtn) closeBtn.onclick = () => {
+            setBillboardPreviewState(false, false);
+            isOpen = false;
+            panel.style.display = 'none';
+            stopAlarm();
+        };
 
         // Tab Switcher
         panel.querySelectorAll('.cu-tab').forEach(btn => {
@@ -2533,12 +2618,15 @@ window.ClockUltra3D = (() => {
             const on = e.target.checked;
             if (on) resetAllExclusiveDials();
             billboardCampaignEnabled = on;
-            window._billboardPreviewActive = on && billboardVisualPreview;
+            billboardVisualPreview = false;
+            window._billboardPreviewActive = false;
             window._billboardForcePreviewIdx = on ? billboardActiveEditIndex : null;
             build3DClockwork(); syncProModel(); renderPanel();
         };
-        const cbPreview = document.getElementById('cu3-billboard-visual-preview');
-        if (cbPreview) cbPreview.onchange = (e) => { billboardVisualPreview = e.target.checked; window._billboardPreviewActive = billboardVisualPreview; syncProModel(); };
+        const btnPreviewBb = document.getElementById('cu3-billboard-preview-btn');
+        if (btnPreviewBb) btnPreviewBb.onclick = () => setBillboardPreviewState(!billboardVisualPreview, true);
+        const btnTestLoopBb = document.getElementById('cu3-billboard-test-loop');
+        if (btnTestLoopBb) btnTestLoopBb.onclick = runBillboardTestLoop;
         const inClkDur = document.getElementById('cu3-billboard-clock-dur');
         if (inClkDur) inClkDur.oninput = (e) => { billboardClockDuration = parseInt(e.target.value, 10) || 12; syncProModel(); };
         const selSlide = document.getElementById('cu3-billboard-slide-select');
@@ -2808,7 +2896,7 @@ window.ClockUltra3D = (() => {
             syncProModel();
         }
         if (autoOpenIde) {
-            setTimeout(() => editInStudioIDE(), 450);
+            setTimeout(() => editInStudioIDE(true), 450);
         }
     }
 
@@ -2831,6 +2919,7 @@ window.ClockUltra3D = (() => {
                 if (!isOpen) {
                     openClockUltraPanel();
                 } else {
+                    setBillboardPreviewState(false, false);
                     isOpen = false;
                     if (panel) panel.style.display = 'none';
                     stopAlarm();

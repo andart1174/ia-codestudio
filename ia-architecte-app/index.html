@@ -846,7 +846,7 @@
   <script src="js/time-machine.js"></script>
   <script src="js/three-js-architect.js"></script>
   <script src="js/architecture-visualizer.js"></script>
-  <script src="js/code-studio.js?v=premium-lock-v4"></script>
+  <script src="js/code-studio.js?v=premium-lock-v5"></script>
   <!-- 🤖 IA Guide Bot + ⌨️ Command Palette -->
   <script src="js/ia-guide-bot.js"></script>
   <script src="js/command-palette.js"></script>
@@ -1485,19 +1485,31 @@
 
         if (qFrom === 'forge') {
           var applyForgeHandoff = function (tries) {
+            if (window._iaForgeHandoffApplied) return;
             try {
               var raw = localStorage.getItem('ia_forge_handoff');
               var handoff = raw ? JSON.parse(raw) : null;
-              if (handoff && handoff.combinedHtml && window.editor && typeof window.editor.setValue === 'function') {
-                window.editor.setValue(handoff.combinedHtml);
-                if (typeof window.updatePreview === 'function') window.updatePreview();
+              var incomingCode = handoff && (handoff.combinedHtml || handoff.html || handoff.code);
+              if (incomingCode && window.editor && typeof window.editor.setValue === 'function') {
+                window._iaForgeHandoffApplied = true;
+                window.editor.setValue(incomingCode);
+                if (typeof window.runPreview === 'function') window.runPreview();
+                else if (typeof window.updatePreview === 'function') window.updatePreview();
+                var chd = document.getElementById('chd-panel');
+                if (chd) chd.style.display = 'none';
                 localStorage.removeItem('ia_forge_handoff');
+                if (typeof window.showToast === 'function') {
+                  var ttl = (handoff && handoff.title) || 'Project';
+                  window.showToast(qLang === 'fr' ? ('✅ ' + ttl + ' chargé dans l’IDE !') : ('✅ ' + ttl + ' loaded in IDE!'));
+                }
               } else if (tries > 0) {
                 setTimeout(function () { applyForgeHandoff(tries - 1); }, 250);
               }
             } catch (e) {}
           };
-          window.addEventListener('load', function () { setTimeout(function () { applyForgeHandoff(20); }, 500); });
+          var startHandoff = function () { setTimeout(function () { applyForgeHandoff(40); }, 300); };
+          if (document.readyState === 'complete') startHandoff();
+          else window.addEventListener('load', startHandoff);
         }
 
         if (qPrompt && qPrompt.trim()) {
