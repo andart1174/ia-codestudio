@@ -51,6 +51,21 @@ const SketchExtruder = (() => {
       });
   }
 
+  let _liveSyncTimer = null;
+  function scheduleLivePreviewSync(delayMs) {
+      clearTimeout(_liveSyncTimer);
+      _liveSyncTimer = setTimeout(() => {
+          try {
+              const body = document.getElementById('main-body');
+              // Avoid overwriting manual edits while user is actively typing in Code Mode
+              if (body && body.classList.contains('code-mode')) return;
+              exportScene({ silent: true });
+          } catch (e) {
+              console.warn('[LivePreviewSync]', e);
+          }
+      }, typeof delayMs === 'number' ? delayMs : 320);
+  }
+
   function notifySceneChange() {
       try {
           window.dispatchEvent(new CustomEvent('studio:scenechange', {
@@ -1100,11 +1115,14 @@ const SketchExtruder = (() => {
         init3D();
         setupEvents();
         initRegisteredModules();
-        // Load a clean starter 3D demo centerpiece if no remix/collab/tool deep-link models exist
+        // Start with a clean empty 3D studio workspace (no default starter model)
         setTimeout(() => {
             const urlP = new URLSearchParams(window.location.search);
             if (models.length === 0 && !urlP.get('remix') && !urlP.get('fork') && !urlP.get('tool')) {
-                loadStarterDemoScene();
+                const ed = document.getElementById('code-editor');
+                if (!ed || !ed.value.trim()) {
+                    if (typeof window.clearPreview === 'function') window.clearPreview();
+                }
             }
         }, 120);
     };
@@ -1877,7 +1895,10 @@ const SketchExtruder = (() => {
           targetCuParallaxY = nx * 0.4;
           targetCuParallaxX = ny * 0.4;
       });
-      transformControl.addEventListener('dragging-changed', (e) => { controls.enabled = !e.value; });
+      transformControl.addEventListener('dragging-changed', (e) => {
+          controls.enabled = !e.value;
+          if (!e.value) scheduleLivePreviewSync(350);
+      });
       scene.add(transformControl);
 
       mainAmbientLight = new THREE.AmbientLight(0xffffff, 0.6);
@@ -6567,6 +6588,7 @@ const SketchExtruder = (() => {
       });
       syncUI();
       notifySceneChange();
+      scheduleLivePreviewSync();
   }
 
   // ── Hero Forge geometry builder (used by createGeometryFromModel) ─────────
@@ -13306,7 +13328,20 @@ const SketchExtruder = (() => {
 
   function exportScene(options) {
       const opts = options || {};
-      if(models.length === 0) { if (!opts.silent) { if (window.toast) window.toast('⚠️ Create or load at least one 3D model first.'); else alert("Please create or load at least one model."); } return; }
+      const visibleModels = models.filter(m => !m.hidden);
+      if(visibleModels.length === 0) {
+          if (opts.silent) {
+              const editor = document.getElementById('code-editor');
+              if (editor) editor.value = '';
+              const stats = document.getElementById('code-stats');
+              if (stats) stats.textContent = '0 lines | 0.0 KB';
+              if (typeof window.clearPreview === 'function') window.clearPreview();
+              return '';
+          }
+          if (window.toast) window.toast(window.currentLang === 'fr' ? '⚠️ Choisissez ou créez d’abord un modèle 3D.' : '⚠️ Create or load at least one 3D model first.');
+          else alert("Please create or load at least one model.");
+          return '';
+      }
       const btn = document.getElementById('btn-export');
       if (btn && !opts.silent) btn.innerHTML = '✅ Exporting...';
 
@@ -13392,6 +13427,8 @@ const SketchExtruder = (() => {
               if (!opts.silent && window.pushUndo) window.pushUndo();
               editor.value = leanCode.trim();
               if (opts.silent && typeof window.runPreview === 'function') {
+                  const st = document.getElementById('code-stats');
+                  if (st) st.textContent = `${editor.value.split('\n').length} lines | ${(editor.value.length / 1024).toFixed(1)} KB`;
                   window.runPreview();
               } else {
                   editor.dispatchEvent(new Event('input', { bubbles: true }));
@@ -19082,6 +19119,8 @@ ${cdnTags}
           if (!opts.silent && window.pushUndo) window.pushUndo();
           editor.value = code.trim();
           if (opts.silent && typeof window.runPreview === 'function') {
+              const st = document.getElementById('code-stats');
+              if (st) st.textContent = `${editor.value.split('\n').length} lines | ${(editor.value.length / 1024).toFixed(1)} KB`;
               window.runPreview();
           } else {
               editor.dispatchEvent(new Event('input', { bubbles: true }));
@@ -19348,6 +19387,7 @@ ${cdnTags}
       if (removed && !silent) {
           syncUI();
           notifySceneChange();
+          scheduleLivePreviewSync(120);
       }
       return removed;
   }
@@ -19366,6 +19406,7 @@ ${cdnTags}
       if (activeModelId === m.id) activeModelId = models.length ? models[models.length - 1].id : null;
       syncUI();
       notifySceneChange();
+      scheduleLivePreviewSync(120);
       return true;
   }
 
@@ -19382,6 +19423,7 @@ ${cdnTags}
       activeModelId = null;
       syncUI();
       notifySceneChange();
+      scheduleLivePreviewSync();
   }
 
   function setActiveModelById(modelId) {

@@ -908,9 +908,9 @@
   <script src="js/export-zip-pro.js?v=200"></script>
   <script src="js/pro-features-pro.js?v=200"></script>
   <script src="js/premium-lock.js?v=200"></script>
-  <script src="js/studio-module-loader.js?v=208"></script>
+  <script src="js/studio-module-loader.js?v=209"></script>
   <script src="js/studio-shell-ui.js?v=200"></script>
-  <script src="js/sketch-extruder.js?v=208"></script>
+  <script src="js/sketch-extruder.js?v=209"></script>
 
   <!-- Studio 2.0 Flagship Pro Tools (All 12 New Innovations) -->
   <script src="js/studio-outliner.js?v=200"></script>
@@ -1152,6 +1152,8 @@
       if (window.IAGuideBot) window.IAGuideBot.refreshLang();
       if (window.ProExport3D) window.ProExport3D.refreshLang();
       if (window.DevSocialApp) window.DevSocialApp.switchLanguage(lang);
+      const pf = document.getElementById('preview-iframe');
+      if (pf && pf.dataset.hasModel === '0' && typeof window.clearPreview === 'function') window.clearPreview();
       window.dispatchEvent(new CustomEvent('studio:langchange', { detail: lang }));
     }
 
@@ -1262,6 +1264,10 @@
       }
 
       updateUI(startLang);
+      if (!forkedCode && typeof window.clearPreview === 'function') {
+        const ed0 = document.getElementById('code-editor');
+        if (!ed0 || !ed0.value.trim()) window.clearPreview();
+      }
 
       // Topbar Dropdown toggles (Media & Export)
       [['dd-media-wrap', 'btn-dd-media'], ['dd-export-wrap', 'btn-dd-export']].forEach(([wId, bId]) => {
@@ -1376,11 +1382,37 @@
     });
     <\/script>`;
 
+    // Clean empty preview placeholder when no 3D model is loaded
+    function clearPreview() {
+      const iframe = document.getElementById('preview-iframe');
+      if (!iframe) return;
+      iframe.dataset.hasModel = '0';
+      const isFr = (typeof currentLang !== 'undefined' && currentLang === 'fr');
+      const titleTxt = isFr ? 'Espace 3D prêt' : 'Clean 3D Workspace';
+      const subTxt = isFr
+        ? 'Choisissez un modèle, importez un fichier 3D ou dessinez à gauche pour voir l’aperçu en direct.'
+        : 'Choose a model, import a 3D file, or draw on the left to see the live preview.';
+      const emptyHtml = `<!DOCTYPE html><html><head><meta charset="UTF-8"><style>
+        html,body{margin:0;height:100%;background:#050815;background-image:linear-gradient(rgba(56,189,248,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(56,189,248,.05) 1px,transparent 1px);background-size:36px 36px;color:#94a3b8;font-family:system-ui,sans-serif;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;box-sizing:border-box}
+        .box{max-width:260px;padding:18px 20px;border-radius:14px;background:rgba(15,23,42,.72);border:1px solid rgba(56,189,248,.22)}
+        h4{margin:0 0 6px;font-size:13px;color:#e2e8f0;letter-spacing:.3px}
+        p{margin:0;font-size:11px;line-height:1.45;color:#94a3b8}
+      </style></head><body><div class="box"><h4>✨ ${titleTxt}</h4><p>${subTxt}</p></div></body></html>`;
+      iframe.srcdoc = emptyHtml;
+      iframe.removeAttribute('src');
+    }
+    window.clearPreview = clearPreview;
+
     // Code Execution — injects capture listener into preview
     function runPreview() {
       const code = document.getElementById('code-editor').value;
-      if (!code) return;
+      if (!code || !code.trim()) {
+        clearPreview();
+        return;
+      }
       const iframe = document.getElementById('preview-iframe');
+      iframe.removeAttribute('srcdoc');
+      iframe.dataset.hasModel = '1';
       const injected = code.replace('</body>', CAPTURE_SCRIPT + '</body>');
       const blob = new Blob([injected], { type: 'text/html' });
       const url = URL.createObjectURL(blob);
@@ -1416,8 +1448,13 @@
         document.body.removeChild(a);
         toast('📸 Screenshot saved!');
       } else if (e.data.type === 'captureERR') {
+        hideFloatingStopVideoBtn();
+        isRecordingVideo = false;
+        const pfErr = document.getElementById('preview-iframe');
+        if (pfErr) pfErr.classList.remove('fullscreen-preview');
         toast('❌ Capture failed: ' + e.data.msg);
       } else if (e.data.type === 'videoOK') {
+        hideFloatingStopVideoBtn();
         const blobUrl = URL.createObjectURL(e.data.blob);
         const a = document.createElement('a');
         a.href = blobUrl; 
@@ -1437,10 +1474,59 @@
       }
     });
 
-    document.getElementById('btn-screenshot').addEventListener('click', () => {
+    function hideFloatingStopVideoBtn() {
+      const el = document.getElementById('btn-stop-video-floating');
+      if (el) el.remove();
+    }
+
+    function showFloatingStopVideoBtn() {
+      hideFloatingStopVideoBtn();
+      const b = document.createElement('button');
+      b.id = 'btn-stop-video-floating';
+      b.type = 'button';
+      b.textContent = currentLang === 'fr' ? '⏹ Arrêter & Enregistrer Vidéo' : '⏹ Stop & Save Video';
+      b.style.cssText = 'position:fixed;top:66px;right:20px;z-index:10050;padding:10px 18px;border-radius:999px;border:1px solid #f87171;background:rgba(220,38,38,0.94);color:#fff;font:700 13px/1 system-ui,sans-serif;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.55);';
+      b.addEventListener('click', () => {
+        const vidBtn = document.getElementById('btn-export-video');
+        if (vidBtn) vidBtn.click();
+      });
+      document.body.appendChild(b);
+    }
+
+    function ensureLatestPreviewReady(onReady) {
       const iframe = document.getElementById('preview-iframe');
-      if (!iframe.src || iframe.src === 'about:blank') { toast('❌ No preview loaded'); return; }
-      iframe.contentWindow.postMessage('capture3d', '*');
+      const editor = document.getElementById('code-editor');
+      const hasComposerModels = window.SketchExtruder && typeof window.SketchExtruder.getModels === 'function'
+        && window.SketchExtruder.getModels().some(m => !m.hidden);
+
+      if (hasComposerModels && typeof window.SketchExtruder.exportScene === 'function') {
+        const prevCode = editor ? editor.value : '';
+        window.SketchExtruder.exportScene({ silent: true });
+        const nextCode = editor ? editor.value : '';
+        if (iframe && (nextCode !== prevCode || iframe.dataset.hasModel !== '1')) {
+          let fired = false;
+          const finish = () => {
+            if (fired) return;
+            fired = true;
+            setTimeout(() => onReady(iframe), 450);
+          };
+          iframe.addEventListener('load', finish, { once: true });
+          setTimeout(finish, 1400);
+          return;
+        }
+      }
+
+      if (!iframe || iframe.dataset.hasModel !== '1' || !iframe.src || iframe.src === 'about:blank') {
+        toast(currentLang === 'fr' ? '⚠️ Choisissez ou créez d’abord un modèle 3D !' : '⚠️ Choose or create a 3D model first!');
+        return;
+      }
+      onReady(iframe);
+    }
+
+    document.getElementById('btn-screenshot').addEventListener('click', () => {
+      ensureLatestPreviewReady((iframe) => {
+        if (iframe && iframe.contentWindow) iframe.contentWindow.postMessage('capture3d', '*');
+      });
     });
 
     document.getElementById('btn-export-video').addEventListener('click', () => {
@@ -1448,19 +1534,23 @@
       const btn = document.getElementById('btn-export-video');
       
       if (!isRecordingVideo) {
-        if (!iframe || !iframe.src || iframe.src === 'about:blank') { toast('❌ No canvas to capture'); return; }
-        
-        iframe.classList.add('fullscreen-preview');
-        setTimeout(() => {
-            iframe.contentWindow.postMessage('startVideoRecording', '*');
-        }, 400);
+        ensureLatestPreviewReady((readyIframe) => {
+          readyIframe.classList.add('fullscreen-preview');
+          showFloatingStopVideoBtn();
+          setTimeout(() => {
+            if (readyIframe && readyIframe.contentWindow) {
+              readyIframe.contentWindow.postMessage('startVideoRecording', '*');
+            }
+          }, 450);
 
-        isRecordingVideo = true;
-        btn.style.borderColor = 'rgba(239,68,68,1)';
-        btn.style.boxShadow = '0 0 10px rgba(239,68,68,0.8)';
-        document.getElementById('lbl-video-btn').textContent = i18n[currentLang].videoRec;
-        toast(i18n[currentLang].videoStart);
+          isRecordingVideo = true;
+          btn.style.borderColor = 'rgba(239,68,68,1)';
+          btn.style.boxShadow = '0 0 10px rgba(239,68,68,0.8)';
+          document.getElementById('lbl-video-btn').textContent = i18n[currentLang].videoRec;
+          toast(i18n[currentLang].videoStart);
+        });
       } else {
+        hideFloatingStopVideoBtn();
         if (iframe && iframe.contentWindow) {
             iframe.contentWindow.postMessage('stopVideoRecording', '*');
             setTimeout(() => iframe.classList.remove('fullscreen-preview'), 500);
