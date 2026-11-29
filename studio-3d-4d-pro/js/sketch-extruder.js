@@ -1100,10 +1100,10 @@ const SketchExtruder = (() => {
         init3D();
         setupEvents();
         initRegisteredModules();
-        // Load a clean starter 3D demo centerpiece if no remix/collab/restored models exist
+        // Load a clean starter 3D demo centerpiece if no remix/collab/tool deep-link models exist
         setTimeout(() => {
             const urlP = new URLSearchParams(window.location.search);
-            if (models.length === 0 && !urlP.get('remix') && !urlP.get('fork')) {
+            if (models.length === 0 && !urlP.get('remix') && !urlP.get('fork') && !urlP.get('tool')) {
                 loadStarterDemoScene();
             }
         }, 120);
@@ -6477,6 +6477,10 @@ const SketchExtruder = (() => {
 
   function buildModels() {
       if(!globalGroup) return;
+      // Auto-remove the initial starter Holo-Prism demo as soon as any real 3D model is added
+      if (models.length > 1 && models.some(m => m.isStarterDemo || (m.name && m.name.includes('Holo-Prism')))) {
+          removeStarterDemoScene(true);
+      }
       const activeModel = getActiveModel();
       const hasSteampunkActive = activeModel && (activeModel.format === 'steampunk-chrono' || activeModel.format === 'steampunk-chrono-pro' || activeModel.format === 'clock-ultra');
       
@@ -13399,7 +13403,7 @@ const SketchExtruder = (() => {
           return leanCode;
       }
 
-      const exportedData = models.map(m => {
+      const exportedData = models.filter(m => !m.hidden).map(m => {
           let rText = m.rawText;
           if (m.type === 'svg' || m.type === 'dxf') rText = btoa(unescape(encodeURIComponent(m.rawText)));
           
@@ -19276,6 +19280,7 @@ ${cdnTags}
         rawText: '', depth:10, scale:1.0, bevelVal:0, colorHex:'#6366f1', emissiveHex:'#000000',
         metalness:0.35, roughness:0.25, opacity:1.0, wireframe:false, preset:'custom',
         spin: !!o.spin, levitate: !!o.levitate, mirror:false, hidden:false, locked:false,
+        isStarterDemo: !!o.isStarterDemo,
         position: o.position ? o.position.clone() : new THREE.Vector3(0,0,0),
         rotation: o.rotation ? o.rotation.clone() : new THREE.Euler(0,0,0),
         groupScale: o.scale ? o.scale.clone() : new THREE.Vector3(1,1,1),
@@ -19320,9 +19325,31 @@ ${cdnTags}
           group.add(sat);
       }
 
-      addMeshToScene(group, 'Studio 4D Holo-Prism', { spin: true, levitate: true });
+      addMeshToScene(group, 'Studio 4D Holo-Prism', { spin: true, levitate: true, isStarterDemo: true });
       // Silently populate Live Preview so the right pane is alive immediately on startup!
       try { exportScene({ silent: true }); } catch (e) {}
+  }
+
+  function removeStarterDemoScene(silent) {
+      let removed = false;
+      for (let i = models.length - 1; i >= 0; i--) {
+          const m = models[i];
+          if (m.isStarterDemo || (m.name && m.name.includes('Holo-Prism'))) {
+              if (m.meshGroup) {
+                  if (transformControl && transformControl.object === m.meshGroup) transformControl.detach();
+                  if (globalGroup) globalGroup.remove(m.meshGroup);
+                  disposeObject3D(m.meshGroup);
+              }
+              models.splice(i, 1);
+              if (activeModelId === m.id) activeModelId = models.length ? models[models.length - 1].id : null;
+              removed = true;
+          }
+      }
+      if (removed && !silent) {
+          syncUI();
+          notifySceneChange();
+      }
+      return removed;
   }
 
   function removeModelById(modelId) {
@@ -19435,7 +19462,7 @@ ${cdnTags}
   window._nn3UpdateModel = updateNeuralNetModel;
 
   return {
-    init, addExtraModule, addMeshToScene, loadStarterDemoScene,
+    init, addExtraModule, addMeshToScene, loadStarterDemoScene, removeStarterDemo: removeStarterDemoScene,
     getScene: () => scene, getGroup: () => globalGroup, getCamera: () => camera,
     getRenderer: () => renderer, getControls: () => controls,
     getTransformControl: () => transformControl, getMainPane: () => mainPane,

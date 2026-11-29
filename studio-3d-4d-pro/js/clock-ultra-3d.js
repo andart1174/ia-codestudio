@@ -1278,13 +1278,17 @@ window.ClockUltra3D = (() => {
     function hideStarterDemoAndFrameCamera() {
         if (!window.SketchExtruder) return;
         try {
-            const list = window.SketchExtruder.getModels ? window.SketchExtruder.getModels() : [];
-            list.forEach(m => {
-                if (m.name && m.name.includes('Holo-Prism') && !m.hidden) {
-                    m.hidden = true;
-                    if (m.meshGroup) m.meshGroup.visible = false;
-                }
-            });
+            if (typeof window.SketchExtruder.removeStarterDemo === 'function') {
+                window.SketchExtruder.removeStarterDemo();
+            } else {
+                const list = window.SketchExtruder.getModels ? window.SketchExtruder.getModels() : [];
+                list.forEach(m => {
+                    if (m.name && m.name.includes('Holo-Prism') && !m.hidden) {
+                        m.hidden = true;
+                        if (m.meshGroup) m.meshGroup.visible = false;
+                    }
+                });
+            }
             const cam = window.SketchExtruder.getCamera && window.SketchExtruder.getCamera();
             const ctrl = window.SketchExtruder.getControls && window.SketchExtruder.getControls();
             if (cam) cam.position.set(0, 8, 128);

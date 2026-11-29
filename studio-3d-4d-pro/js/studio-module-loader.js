@@ -88,7 +88,7 @@
     if (loadedScripts.has(src)) return loadedScripts.get(src);
     const p = new Promise((resolve, reject) => {
       const s = document.createElement('script');
-      s.src = src + (src.includes('?') ? '' : '?v=207');
+      s.src = src + (src.includes('?') ? '' : '?v=208');
       s.async = true;
       s.onload = () => resolve(true);
       s.onerror = () => reject(new Error('Failed to load ' + src));
@@ -155,6 +155,11 @@
     // Make sure we are in 3D Design view
     const designBtn = document.getElementById('btn-design-mode');
     if (designBtn && !designBtn.classList.contains('active')) designBtn.click();
+
+    // Auto-clear the starter Holo-Prism demo whenever the user launches any 3D module
+    if (window.SketchExtruder && typeof window.SketchExtruder.removeStarterDemo === 'function') {
+      window.SketchExtruder.removeStarterDemo();
+    }
 
     recordRecent(btnId);
 
