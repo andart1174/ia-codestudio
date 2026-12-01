@@ -2842,3 +2842,532 @@ input[type="checkbox"]:checked + .toggle-switch::after {
         display: none !important;
     }
 }
+
+
+/* ══════════════════════════════════════════════════════════════════════ */
+/* 🎹 CYBER BEAT & FULL SYNTH STUDIO V4.0 — PRO DAW WORKSPACE STYLES      */
+/* ══════════════════════════════════════════════════════════════════════ */
+
+.beat-transport-pro {
+    gap: 14px;
+    padding: 14px 18px;
+}
+
+.beat-export-cluster {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.btn-play-hero {
+    background: linear-gradient(135deg, #00f2fe, #00ff88) !important;
+    color: #050714 !important;
+    font-weight: 900 !important;
+    padding: 9px 18px !important;
+    box-shadow: 0 0 18px rgba(0, 242, 254, 0.45);
+}
+
+.btn-play-hero.is-playing {
+    background: linear-gradient(135deg, #ff007f, #ffb703) !important;
+    box-shadow: 0 0 22px rgba(255, 0, 127, 0.65);
+}
+
+/* 🎼 Flexible Song Arrangement Timeline */
+.arrangement-panel {
+    background: var(--bg-surface);
+    border: var(--border-cyber);
+    border-radius: var(--radius-md);
+    padding: 12px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.arrangement-timeline-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding-top: 8px;
+    border-top: 1px dashed rgba(0, 242, 254, 0.22);
+}
+
+.arrange-label {
+    font-family: var(--font-heading);
+    font-size: 0.7rem;
+    font-weight: 800;
+    color: var(--accent-gold);
+    white-space: nowrap;
+}
+
+.arrangement-blocks-track {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    flex: 1;
+}
+
+.arrange-block {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(15, 23, 42, 0.9);
+    border: 1.5px solid var(--block-color, var(--accent-cyan));
+    border-radius: 8px;
+    padding: 4px 9px;
+    font-family: var(--font-heading);
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: #e2e8f0;
+    cursor: pointer;
+    transition: all 0.16s ease;
+}
+
+.arrange-block.selected {
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    box-shadow: 0 0 12px rgba(0, 242, 254, 0.35);
+}
+
+.arrange-block.playing {
+    background: var(--block-color, var(--accent-cyan));
+    color: #050714;
+    transform: translateY(-1px);
+    box-shadow: 0 0 18px var(--block-color, var(--accent-cyan));
+}
+
+.arrange-block-remove {
+    background: transparent;
+    border: none;
+    color: inherit;
+    opacity: 0.65;
+    font-size: 0.95rem;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0 2px;
+}
+
+.arrange-block-remove:hover {
+    opacity: 1;
+    color: #ef4444;
+}
+
+.arrange-add-btns {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+}
+
+.btn-add-arrange {
+    background: rgba(0, 242, 254, 0.1);
+    border: 1px dashed rgba(0, 242, 254, 0.4);
+    color: var(--accent-cyan);
+    font-family: var(--font-heading);
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+.btn-add-arrange:hover {
+    background: rgba(0, 242, 254, 0.25);
+    color: #fff;
+}
+
+/* ✨ Compact Unified AI Co-Producer Bar */
+.ai-tools-compact-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+}
+
+.ai-quick-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+/* 🎛️ 4-Tab Studio Workspace Switcher */
+.beat-workspace-tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    background: rgba(8, 12, 28, 0.85);
+    border: 1px solid rgba(0, 242, 254, 0.25);
+    border-radius: var(--radius-md);
+    padding: 6px;
+}
+
+.beat-ws-tab {
+    flex: 1;
+    min-width: 150px;
+    background: rgba(15, 23, 42, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 9px;
+    color: var(--text-muted);
+    font-family: var(--font-heading);
+    font-size: 0.76rem;
+    font-weight: 800;
+    padding: 10px 14px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    transition: all 0.2s ease;
+}
+
+.beat-ws-tab:hover {
+    color: #fff;
+    border-color: var(--accent-cyan);
+    background: rgba(0, 242, 254, 0.1);
+}
+
+.beat-ws-tab.active {
+    background: linear-gradient(135deg, rgba(0, 242, 254, 0.22), rgba(255, 0, 127, 0.24));
+    border-color: var(--accent-cyan);
+    color: #fff;
+    box-shadow: 0 0 18px rgba(0, 242, 254, 0.35);
+}
+
+.beat-ws-panel {
+    display: none;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.beat-ws-panel.active {
+    display: flex;
+}
+
+/* 🥁 Upgraded Sequencer Track Rows with Synth Selector & Velocity Accents */
+.seq-track-row {
+    grid-template-columns: 270px repeat(16, 1fr);
+}
+
+.track-name-col {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+    flex: 1;
+}
+
+.track-name-line {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.track-synth-row {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.track-synth-select {
+    background: rgba(5, 7, 20, 0.92);
+    border: 1px solid rgba(255, 0, 127, 0.38);
+    border-radius: 5px;
+    color: #f8fafc;
+    font-size: 0.64rem;
+    padding: 2px 4px;
+    max-width: 132px;
+    cursor: pointer;
+    outline: none;
+}
+
+.track-edit-notes-btn {
+    background: rgba(0, 242, 254, 0.15);
+    border: 1px solid rgba(0, 242, 254, 0.45);
+    border-radius: 5px;
+    color: #fff;
+    font-size: 0.68rem;
+    padding: 1px 5px;
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+.track-edit-notes-btn:hover {
+    background: var(--accent-cyan);
+    color: #050714;
+}
+
+.step-pad.accent-hit {
+    box-shadow: 0 0 20px #ffb703, inset 0 0 8px #fff !important;
+    border: 2px solid #ffb703 !important;
+    position: relative;
+}
+
+.step-pad.accent-hit::after {
+    content: '★';
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.65rem;
+    color: #050714;
+    font-weight: 900;
+}
+
+/* 🎹 Interactive Scale-Lock Piano Roll */
+.piano-roll-card {
+    background: var(--bg-surface);
+    border: var(--border-cyber);
+    border-radius: var(--radius-lg);
+    padding: 16px;
+    overflow-x: auto;
+}
+
+.pr-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.pr-title {
+    font-family: var(--font-heading);
+    font-size: 0.84rem;
+    font-weight: 900;
+    color: var(--accent-cyan);
+    letter-spacing: 0.8px;
+}
+
+.pr-scale-lock-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.74rem;
+    color: #00ff88;
+    font-weight: 700;
+    cursor: pointer;
+    background: rgba(0, 255, 136, 0.08);
+    border: 1px solid rgba(0, 255, 136, 0.35);
+    border-radius: 8px;
+    padding: 4px 10px;
+}
+
+.piano-roll-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 720px;
+    user-select: none;
+}
+
+.pr-row {
+    display: grid;
+    grid-template-columns: 58px repeat(16, 1fr);
+    gap: 2px;
+    align-items: stretch;
+    height: 24px;
+}
+
+.pr-row.out-scale {
+    opacity: 0.42;
+}
+
+.pr-note-label {
+    background: rgba(15, 23, 42, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 4px;
+    color: #e2e8f0;
+    font-family: var(--font-code);
+    font-size: 0.68rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+}
+
+.pr-row.sharp-row .pr-note-label {
+    background: rgba(5, 7, 20, 0.98);
+    color: var(--accent-cyan);
+}
+
+.pr-cell {
+    background: rgba(5, 7, 20, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 3px;
+    cursor: crosshair;
+    transition: background 0.08s;
+}
+
+.pr-cell.beat-start {
+    border-left: 2px solid rgba(0, 242, 254, 0.35);
+}
+
+.pr-cell:hover {
+    background: rgba(0, 242, 254, 0.2);
+}
+
+.pr-cell.active {
+    background: linear-gradient(135deg, #ff007f, #a855f7);
+    border-color: #fff;
+    box-shadow: 0 0 10px rgba(255, 0, 127, 0.65);
+}
+
+.pr-cell.accent {
+    background: linear-gradient(135deg, #ffb703, #ff007f);
+    border-color: #fff;
+    box-shadow: 0 0 14px rgba(255, 183, 3, 0.85);
+}
+
+.pr-cell.playing-cursor {
+    outline: 1.5px solid #00f2fe;
+    background: rgba(0, 242, 254, 0.25);
+}
+
+.pr-cell.active.playing-cursor {
+    background: #00ff88;
+}
+
+/* 🎼 8 Smart Diatonic Chord Pads + Live Rec */
+.smart-chord-pads-grid {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 8px;
+}
+
+.smart-chord-pad {
+    background: linear-gradient(155deg, rgba(15, 23, 42, 0.95), rgba(30, 16, 56, 0.85));
+    border: 1.5px solid rgba(0, 242, 254, 0.38);
+    border-radius: 10px;
+    padding: 12px 6px;
+    color: #fff;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    transition: all 0.14s ease;
+    user-select: none;
+}
+
+.smart-chord-pad:hover {
+    border-color: var(--accent-gold);
+    transform: translateY(-2px);
+    box-shadow: 0 0 16px rgba(0, 242, 254, 0.4);
+}
+
+.smart-chord-pad.pressed {
+    background: linear-gradient(135deg, #00f2fe, #ff007f);
+    color: #050714;
+    transform: scale(0.95);
+    box-shadow: 0 0 24px rgba(255, 0, 127, 0.8);
+}
+
+.chord-roman {
+    font-size: 0.68rem;
+    opacity: 0.75;
+    font-family: var(--font-code);
+}
+
+.chord-name {
+    font-family: var(--font-heading);
+    font-size: 0.92rem;
+    font-weight: 900;
+}
+
+.btn-live-rec {
+    background: rgba(239, 68, 68, 0.18) !important;
+    border: 1.5px solid #ef4444 !important;
+    color: #fca5a5 !important;
+    font-weight: 900 !important;
+    font-size: 0.74rem !important;
+    padding: 6px 12px !important;
+}
+
+.btn-live-rec.recording {
+    background: #ef4444 !important;
+    color: #fff !important;
+    box-shadow: 0 0 20px rgba(239, 68, 68, 0.9);
+    animation: micPulse 0.9s infinite alternate;
+}
+
+.piano-key.black-key {
+    background: rgba(3, 5, 14, 0.98);
+    border-color: rgba(0, 242, 254, 0.45);
+    padding: 10px 12px;
+    font-size: 0.78rem;
+}
+
+/* 🧬 Live 2D Mood Morph Pad & Studio Master Rack */
+.morph-mixer-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 16px;
+}
+
+.morph-pad-card,
+.studio-rack-card {
+    background: var(--bg-surface);
+    border: var(--border-cyber);
+    border-radius: var(--radius-lg);
+    padding: 16px;
+}
+
+.morph-canvas-wrap {
+    width: 100%;
+    height: 230px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 2px solid rgba(0, 242, 254, 0.45);
+    cursor: crosshair;
+    box-shadow: inset 0 0 25px rgba(0, 0, 0, 0.75);
+}
+
+#mood-morph-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.studio-rack-sliders {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    margin-top: 8px;
+}
+
+.rack-slider-row {
+    display: grid;
+    grid-template-columns: 165px 1fr 52px;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.78rem;
+    color: #cbd5e1;
+}
+
+.rack-slider-row input[type="range"] {
+    accent-color: var(--accent-cyan);
+    cursor: pointer;
+}
+
+@media (max-width: 900px) {
+    .morph-mixer-grid {
+        grid-template-columns: 1fr;
+    }
+    .smart-chord-pads-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+    .beat-ws-tab {
+        min-width: 125px;
+        font-size: 0.7rem;
+        padding: 8px 10px;
+    }
+}

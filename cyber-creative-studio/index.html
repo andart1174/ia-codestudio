@@ -114,7 +114,7 @@
     <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
     <!-- Paywall & Premium Protection -->
     <script src="js/premium-lock.js"></script>
-    <link rel="stylesheet" href="style.css?v=58">
+    <link rel="stylesheet" href="style.css?v=60">
 </head>
 <body>
 
@@ -710,846 +710,619 @@
         <!-- ══════════════════════════════════════════════════════════════ -->
         <section id="module-beat" class="module-section">
             <div class="hero-header">
-                <h2 data-i18n="beat_heading">FULL SYNTHWAVE & BEAT MAKER STUDIO</h2>
-                <p data-i18n="beat_sub">16-step drum machine & multi-octave synth with 4-pattern song arrangement and DJ filter sweeps. Export HD WAV!</p>
+                <h2 data-i18n="beat_heading">FULL SYNTHWAVE &amp; BEAT MAKER STUDIO</h2>
+                <p data-i18n="beat_sub">Pro Multi-Synth Workstation: 12 distinct genres, Scale-Lock Piano Roll, Smart Chord Pads, Live Mood Morph &amp; HD WAV / MIDI / 9:16 Reel Export.</p>
             </div>
 
             <div class="beat-maker-layout">
-                <!-- 🌊 Neon Oscilloscope & Audio Spectrum Visualizer -->
+                <!-- 🌊 Live Spectrum & 3D Tunnel Visualizer -->
                 <div class="beat-visualizer-card" style="position: relative;">
-                    <canvas id="beat-visualizer-canvas" height="60" class="beat-visualizer-canvas"></canvas>
+                    <canvas id="beat-visualizer-canvas" height="68" class="beat-visualizer-canvas"></canvas>
                     <button type="button" id="btn-toggle-3d-viz" class="action-btn-glow" style="position: absolute; right: 10px; top: 10px; font-size: 0.68rem; padding: 4px 10px; background: rgba(15, 23, 42, 0.85); border: 1px solid var(--accent-cyan);">
-                        <i class="fa-solid fa-cube"></i> <span data-i18n="btn_toggle_3d_viz">🌐 3D CYBER TUNNEL</span>
+                        <i class="fa-solid fa-cube"></i> <span data-i18n="btn_toggle_3d_viz">🌐 3D TUNNEL</span>
                     </button>
                 </div>
 
-                <!-- 4-Pattern Switcher Bar -->
-                <div class="pattern-tabs-bar">
-                    <span style="font-family:var(--font-heading); font-size:0.76rem; color:var(--accent-cyan);"><i class="fa-solid fa-layer-group"></i> SONG ARRANGEMENT:</span>
-                    <button type="button" class="pattern-tab active" data-pattern="0" data-i18n="pattern_1">Pattern 1 (Intro)</button>
-                    <button type="button" class="pattern-tab" data-pattern="1" data-i18n="pattern_2">Pattern 2 (Verse)</button>
-                    <button type="button" class="pattern-tab" data-pattern="2" data-i18n="pattern_3">Pattern 3 (Drop)</button>
-                    <button type="button" class="pattern-tab" data-pattern="3" data-i18n="pattern_4">Pattern 4 (Outro)</button>
-                    <div style="margin-left:auto; display:flex; align-items:center; gap:6px;">
-                        <span style="font-size:0.72rem; color:var(--text-muted);" data-i18n="label_play_mode">Play Mode:</span>
-                        <select id="beat-select-play-mode" class="studio-select" style="padding:2px 8px; font-size:0.72rem; border-color:var(--accent-cyan);">
-                            <option value="song" data-i18n="mode_song" selected>🎼 Full Song Progression (1 ➔ 2 ➔ 3 ➔ 4)</option>
-                            <option value="pattern" data-i18n="mode_pattern">🔁 Loop Active Pattern Only</option>
-                        </select>
-                    </div>
-                </div>
-
-                <!-- Top Controls Bar -->
-                <div class="beat-top-bar">
+                <!-- 🎛️ 1. TRANSPORT, GENRE & PRO EXPORTS BAR -->
+                <div class="beat-top-bar beat-transport-pro">
                     <div class="beat-actions-row">
-                        <button type="button" id="btn-beat-play" class="action-btn-glow">
-                            <i class="fa-solid fa-play"></i> <span data-i18n="btn_play_beat">▶ PLAY SONG</span>
+                        <button type="button" id="btn-beat-play" class="action-btn-glow btn-play-hero" title="Play / Pause (Spacebar)">
+                            <i class="fa-solid fa-play"></i> <span data-i18n="btn_play_beat">PLAY SONG</span>
                         </button>
-                        <button type="button" id="btn-beat-hit-song" class="action-btn-glow" style="background: linear-gradient(135deg, #ffb703, #ff007f); color:#050714; font-weight:900;" title="Instantly compose a complete 4-part radio-ready song">
-                            <i class="fa-solid fa-crown"></i> <span data-i18n="btn_hit_song">👑 COMPLETE SONG</span>
+                        <button type="button" id="btn-beat-hit-song" class="action-btn-glow" style="background: linear-gradient(135deg, #ffb703, #ff007f); color:#050714; font-weight:900;" title="Compose a brand new 4-part instrumental song">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i> <span data-i18n="btn_hit_song">✨ COMPOSE SONG</span>
                         </button>
-                        <button type="button" id="btn-beat-ai-gen" class="action-btn-glow" style="background: linear-gradient(135deg, #00ff88, #00f2fe); color:#050714;">
-                            <i class="fa-solid fa-bolt"></i> <span data-i18n="btn_ai_generate">⚡ AI AUTO-GEN</span>
+                        <button type="button" id="btn-beat-tap" class="action-btn-glow" style="background: rgba(0, 242, 254, 0.14); border: 1px solid var(--accent-cyan); color: var(--accent-cyan);" title="Click rhythmically to set BPM">
+                            <i class="fa-solid fa-drum"></i> <span data-i18n="btn_tap_tempo">TAP BPM</span>
                         </button>
-                        <button type="button" id="btn-beat-evolve" class="action-btn-glow" style="background: linear-gradient(135deg, #ff007f, #7928ca); color:#fff;" title="Subtly mutate beat with ghost hits & rolls">
-                            <i class="fa-solid fa-dice"></i> <span data-i18n="btn_evolve_beat">🎲 EVOLVE BEAT</span>
-                        </button>
-                        <div class="remix-cluster" style="display:flex; align-items:center; gap:4px;">
-                            <select id="beat-select-remix" class="studio-select" style="padding:4px 8px; font-size:0.72rem; border-color:var(--accent-pink);">
-                                <option value="phonk">🥋 Remix as Phonk</option>
-                                <option value="dnb">⚡ Remix as DnB</option>
-                                <option value="darksynth">🌆 Remix as Darksynth</option>
-                                <option value="trap">🎤 Remix as Trap</option>
-                                <option value="synthwave">🏎️ Remix as Synthwave</option>
-                                <option value="electro_house">🚀 Remix as House</option>
-                            </select>
-                            <button type="button" id="btn-beat-remix" class="action-btn-glow" style="background:linear-gradient(135deg, #ff007f, #ffb703); color:#050714; font-size:0.72rem; padding:6px 10px;" title="Remix active composition into new genre">
-                                <i class="fa-solid fa-fire"></i> <span data-i18n="btn_remix">🔥 REMIX</span>
-                            </button>
-                        </div>
-                        <button type="button" id="btn-beat-clear" class="action-btn-glow" style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.2); color:#cbd5e1;">
+                        <button type="button" id="btn-beat-clear" class="action-btn-glow" style="background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.18); color:#cbd5e1;">
                             <i class="fa-solid fa-trash"></i> <span data-i18n="btn_clear_grid">CLEAR</span>
                         </button>
-                        <button type="button" id="btn-beat-export" class="action-btn-glow export-btn">
-                            <i class="fa-solid fa-file-audio"></i> <span data-i18n="btn_export_audio">💾 EXPORT FULL SONG (WAV)</span>
+                    </div>
+
+                    <div class="beat-export-cluster">
+                        <button type="button" id="btn-beat-export" class="action-btn-glow export-btn" title="Export 16-bit Studio HD WAV with Mastering &amp; FX">
+                            <i class="fa-solid fa-file-audio"></i> <span data-i18n="btn_export_audio">💾 WAV HD</span>
+                        </button>
+                        <button type="button" id="btn-beat-export-midi" class="action-btn-glow" style="background: linear-gradient(135deg, #00f2fe, #4facfe); color:#050714; font-weight:800;" title="Export Multi-Track Standard MIDI (.mid) for FL Studio / Ableton / Logic">
+                            <i class="fa-solid fa-music"></i> <span data-i18n="btn_export_midi">🎼 MIDI</span>
+                        </button>
+                        <button type="button" id="btn-beat-export-stems" class="action-btn-glow" style="background: rgba(168, 85, 247, 0.22); border:1px solid #a855f7; color:#e9d5ff;" title="Export 4 Separate WAV Stems (Drums, Bass, Melody, Chords/FX)">
+                            <i class="fa-solid fa-sliders"></i> <span data-i18n="btn_export_stems">🎚️ STEMS</span>
+                        </button>
+                        <button type="button" id="btn-beat-export-reel" class="action-btn-glow" style="background: linear-gradient(135deg, #ff007f, #7928ca); color:#fff; font-weight:800;" title="Record a 15s 9:16 Audio-Reactive Video Reel for TikTok / Reels">
+                            <i class="fa-solid fa-clapperboard"></i> <span data-i18n="btn_export_reel">🎬 9:16 REEL</span>
                         </button>
                     </div>
 
                     <div class="beat-knob-cluster">
                         <div class="knob-item">
                             <label data-i18n="label_genre_preset">Genre:</label>
-                            <select id="beat-select-genre" class="studio-select" style="padding: 4px 10px; font-size: 0.76rem;">
+                            <select id="beat-select-genre" class="studio-select" style="padding: 5px 10px; font-size: 0.78rem;">
                                 <option value="darksynth" data-i18n="genre_darksynth" selected>🌆 Cyberpunk 2077 Darksynth (134 BPM)</option>
                                 <option value="synthwave" data-i18n="genre_synthwave">🏎️ 80s Synthwave Outrun (120 BPM)</option>
                                 <option value="phonk" data-i18n="genre_phonk">🥋 Titan Drift Phonk (142 BPM)</option>
                                 <option value="electro_house" data-i18n="genre_electro_house">🚀 French Electro House (126 BPM)</option>
-                                <option value="cinematic" data-i18n="genre_cinematic">🌌 Cinematic Sci-Fi Odyssey (105 BPM)</option>
-                                <option value="dnb" data-i18n="genre_dnb">⚡ Hyper Drum & Bass (170 BPM)</option>
+                                <option value="cinematic" data-i18n="genre_cinematic">🌌 Cinematic Sci-Fi Odyssey (102 BPM)</option>
+                                <option value="dnb" data-i18n="genre_dnb">⚡ Hyper Drum &amp; Bass (172 BPM)</option>
                                 <option value="techno" data-i18n="genre_techno">🎛️ Berghain Cyber Techno (132 BPM)</option>
-                                <option value="lofi" data-i18n="genre_lofi">🌴 Cyber Lo-Fi Chillwave (88 BPM)</option>
-                                <option value="chiptune" data-i18n="genre_chiptune">👾 Retro 8-Bit Arcade (140 BPM)</option>
+                                <option value="lofi" data-i18n="genre_lofi">🌴 Cyber Lo-Fi Chillwave (86 BPM)</option>
+                                <option value="chiptune" data-i18n="genre_chiptune">👾 Retro 8-Bit Arcade (144 BPM)</option>
                                 <option value="trap" data-i18n="genre_trap">🎤 Cyber Trap 808 (138 BPM)</option>
-                                <option value="ambient" data-i18n="genre_ambient">🪐 Deep Space Ambient (72 BPM)</option>
-                                <option value="metal" data-i18n="genre_metal">🎸 Mecha Cyber Metal (150 BPM)</option>
+                                <option value="ambient" data-i18n="genre_ambient">🪐 Deep Space Ambient (74 BPM)</option>
+                                <option value="metal" data-i18n="genre_metal">🎸 Mecha Cyber Metal (152 BPM)</option>
                             </select>
                         </div>
-                        <div class="knob-item" style="flex:1.4;">
-                            <label data-i18n="label_smart_chords">Smart Chords:</label>
+
+                        <div class="knob-item">
+                            <label data-i18n="label_drum_kit">Drum Kit:</label>
+                            <select id="beat-select-drumkit" class="studio-select" style="padding: 5px 8px; font-size: 0.76rem;">
+                                <option value="cyber_808" selected>🌆 Cyber 808 Punch</option>
+                                <option value="retro_80s">🏎️ 80s Gated Linn</option>
+                                <option value="phonk_trap">🥋 Phonk / Trap 808</option>
+                                <option value="club_909">🚀 Club 909 Electro</option>
+                                <option value="lofi_warm">🌴 Dusty Lo-Fi / Cinematic</option>
+                            </select>
+                        </div>
+
+                        <div class="knob-item">
+                            <label data-i18n="label_key_scale">Key &amp; Scale:</label>
                             <div style="display:flex; gap:4px;">
-                                <select id="beat-select-chord" class="studio-select" style="padding: 4px 8px; font-size: 0.74rem;">
-                                    <option value="none" data-i18n="chord_none">Manual / Custom</option>
-                                    <option value="dark_cyber" data-i18n="chord_dark_cyber">🌌 Dark Cyberpunk</option>
-                                    <option value="neon_drive" data-i18n="chord_neon_drive">🏎️ Neon Drive</option>
-                                    <option value="titan_phonk" data-i18n="chord_titan_phonk">💥 Titan Phonk</option>
-                                    <option value="heroic_anthem" data-i18n="chord_heroic_anthem">🚀 Heroic Anthem</option>
-                                    <option value="dreamwave" data-i18n="chord_dreamwave">✨ Dreamwave</option>
+                                <select id="beat-select-root" class="studio-select" style="padding: 5px 6px; font-size: 0.76rem; width: 58px;">
+                                    <option value="C" selected>C</option><option value="C#">C#</option>
+                                    <option value="D">D</option><option value="D#">D#</option>
+                                    <option value="E">E</option><option value="F">F</option>
+                                    <option value="F#">F#</option><option value="G">G</option>
+                                    <option value="G#">G#</option><option value="A">A</option>
+                                    <option value="A#">A#</option><option value="B">B</option>
                                 </select>
-                                <button type="button" id="btn-apply-chord" class="action-btn-glow" style="padding:4px 8px; font-size:0.72rem; background:var(--accent-gold); color:#050714; font-weight:800;" title="Apply harmonic progression">
-                                    <i class="fa-solid fa-wand-magic-sparkles"></i>
-                                </button>
+                                <select id="beat-select-scale" class="studio-select" style="padding: 5px 8px; font-size: 0.76rem;">
+                                    <option value="minor">Natural Minor</option>
+                                    <option value="major">Major (Uplifting)</option>
+                                    <option value="dorian">Dorian (Sci-Fi)</option>
+                                    <option value="phrygian" selected>Phrygian (Dark Cyber)</option>
+                                    <option value="pentatonic">Minor Pentatonic</option>
+                                    <option value="harmonic_minor">Harmonic Minor</option>
+                                    <option value="japanese">Japanese Koto</option>
+                                </select>
                             </div>
                         </div>
+
                         <div class="knob-item">
                             <label data-i18n="label_bpm">BPM:</label>
-                            <input type="range" id="beat-bpm-slider" min="70" max="180" value="120">
-                            <span id="beat-bpm-val" class="knob-val">120</span>
+                            <input type="range" id="beat-bpm-slider" min="70" max="180" value="134">
+                            <span id="beat-bpm-val" class="knob-val">134</span>
                         </div>
+
                         <div class="knob-item">
-                            <label data-i18n="label_filter_cutoff">DJ Filter:</label>
-                            <input type="range" id="beat-filter-slider" min="300" max="5000" step="100" value="2500">
+                            <label data-i18n="label_filter_cutoff">Filter:</label>
+                            <input type="range" id="beat-filter-slider" min="250" max="12000" step="50" value="3600">
+                            <span id="beat-filter-val" class="knob-val">3600 Hz</span>
                         </div>
+
                         <div class="knob-item">
-                            <label data-i18n="label_8d_audio">8D Binaural:</label>
-                            <button type="button" id="toggle-8d-audio" class="action-btn-glow stem-toggle-btn" style="padding: 4px 10px; font-size: 0.74rem;">
-                                <i class="fa-solid fa-headphones"></i> <span id="label-8d-status">8D OFF</span>
-                            </button>
-                        </div>
-                        <div class="knob-item">
-                            <label data-i18n="label_mastering">AI Mastering:</label>
-                            <select id="beat-select-mastering" class="studio-select" style="padding: 4px 8px; font-size: 0.74rem;">
-                                <option value="off" data-i18n="master_off">🔘 Bypass / Clean</option>
+                            <label data-i18n="label_mastering">Mastering:</label>
+                            <select id="beat-select-mastering" class="studio-select" style="padding: 5px 8px; font-size: 0.76rem;">
+                                <option value="off" data-i18n="master_off">🔘 Clean / Bypass</option>
                                 <option value="radio" data-i18n="master_radio" selected>📻 Radio Hit</option>
                                 <option value="club" data-i18n="master_club">🎧 Club Sub-Boost</option>
                                 <option value="imax" data-i18n="master_imax">🌌 Cosmic IMAX</option>
-                                <option value="tape" data-i18n="master_tape">📼 Vintage Cassette</option>
+                                <option value="tape" data-i18n="master_tape">📼 Vintage Tape</option>
                             </select>
                         </div>
                     </div>
                 </div>
 
-                <!-- ✨ AI INFINITE MELODY MAESTRO TOOLBAR -->
+                <!-- 🎼 2. FLEXIBLE SONG ARRANGEMENT TIMELINE -->
+                <div class="arrangement-panel">
+                    <div class="pattern-tabs-bar" style="margin:0; border:none; background:transparent; padding:0;">
+                        <span style="font-family:var(--font-heading); font-size:0.74rem; color:var(--accent-cyan); white-space:nowrap;">
+                            <i class="fa-solid fa-layer-group"></i> <span data-i18n="label_edit_section">EDIT SECTION:</span>
+                        </span>
+                        <button type="button" class="pattern-tab active" data-pattern="0" data-i18n="pattern_1">1. Intro</button>
+                        <button type="button" class="pattern-tab" data-pattern="1" data-i18n="pattern_2">2. Verse</button>
+                        <button type="button" class="pattern-tab" data-pattern="2" data-i18n="pattern_3">3. Drop</button>
+                        <button type="button" class="pattern-tab" data-pattern="3" data-i18n="pattern_4">4. Outro</button>
+                        <div style="margin-left:auto; display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                            <span style="font-size:0.72rem; color:var(--text-muted);" data-i18n="label_play_mode">Mode:</span>
+                            <select id="beat-select-play-mode" class="studio-select" style="padding:3px 8px; font-size:0.72rem; border-color:var(--accent-cyan);">
+                                <option value="song" data-i18n="mode_song" selected>🎼 Full Song Timeline</option>
+                                <option value="pattern" data-i18n="mode_pattern">🔁 Loop Active Section</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="arrangement-timeline-row">
+                        <span class="arrange-label"><i class="fa-solid fa-timeline"></i> <span data-i18n="label_song_timeline">TIMELINE:</span></span>
+                        <div id="arrangement-blocks-track" class="arrangement-blocks-track"></div>
+                        <div class="arrange-add-btns">
+                            <button type="button" class="btn-add-arrange" data-add-pattern="0">+Intro</button>
+                            <button type="button" class="btn-add-arrange" data-add-pattern="1">+Verse</button>
+                            <button type="button" class="btn-add-arrange" data-add-pattern="2">+Drop</button>
+                            <button type="button" class="btn-add-arrange" data-add-pattern="3">+Outro</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ✨ 3. COMPACT UNIFIED AI CO-PRODUCER BAR (NO DUPLICATES, ZERO SPEECH!) -->
                 <div class="ai-maestro-container">
-                    <div class="ai-maestro-header">
-                        <span class="ai-maestro-title">
-                            <i class="fa-solid fa-wand-magic-sparkles"></i> <span data-i18n="label_ai_maestro">✨ AI INFINITE MELODY MAESTRO:</span>
-                        </span>
-                        <div class="ai-maestro-selectors">
-                            <div class="ai-select-group">
-                                <label data-i18n="label_ai_mood">Mood:</label>
-                                <select id="ai-select-mood" class="studio-select" style="padding: 4px 8px; font-size: 0.74rem;">
-                                    <option value="surprise" data-i18n="mood_surprise" selected>🎲 Eclectic Surprise</option>
-                                    <option value="cyberpunk" data-i18n="mood_cyberpunk">🌆 Dark Cyberpunk</option>
-                                    <option value="synthwave" data-i18n="mood_synthwave">🏎️ Retro 80s Dream</option>
-                                    <option value="phonk" data-i18n="mood_phonk">🥋 Titan Drift Phonk</option>
-                                    <option value="cinema" data-i18n="mood_cinema">🌌 Epic Sci-Fi Cinema</option>
-                                    <option value="club" data-i18n="mood_club">🚀 Festival Club EDM</option>
-                                </select>
-                            </div>
-                            <div class="ai-select-group">
-                                <label data-i18n="label_ai_density">Density:</label>
-                                <select id="ai-select-density" class="studio-select" style="padding: 4px 8px; font-size: 0.74rem;">
-                                    <option value="sparse" data-i18n="density_sparse">🍃 Minimalist / Chill</option>
-                                    <option value="balanced" data-i18n="density_balanced" selected>⚡ Balanced / Groovy</option>
-                                    <option value="virtuoso" data-i18n="density_virtuoso">🔥 Virtuoso / Fast Arp</option>
-                                </select>
-                            </div>
-                        </div>
+                    <div class="ai-prompt-input-row">
+                        <i class="fa-solid fa-wand-magic-sparkles" style="color: var(--accent-gold);"></i>
+                        <input type="text" id="ai-prompt-input" class="studio-input" data-i18n-placeholder="prompt_placeholder" placeholder="Describe any mood or scene in EN / FR / RO (e.g., Tokyo night drift, Chill piano rain, Epic space trailer...)">
+                        <select id="ai-select-density" class="studio-select" style="padding: 6px 8px; font-size: 0.74rem; max-width: 145px;">
+                            <option value="sparse" data-i18n="density_sparse">🍃 Chill / Minimal</option>
+                            <option value="balanced" data-i18n="density_balanced" selected>⚡ Balanced</option>
+                            <option value="virtuoso" data-i18n="density_virtuoso">🔥 Fast / Virtuoso</option>
+                        </select>
+                        <button type="button" id="btn-ai-prompt-compose" class="action-btn-glow" style="background: var(--accent-gold); color: #050714; font-weight: 900; font-size: 0.76rem; padding: 7px 14px; white-space: nowrap;">
+                            <i class="fa-solid fa-bolt"></i> <span data-i18n="btn_prompt_compose">🚀 COMPOSE</span>
+                        </button>
                     </div>
 
-                    <!-- 💬 AI PROMPT-TO-SONG COMPOSER -->
-                    <div class="ai-prompt-box">
-                        <div class="ai-prompt-input-row">
-                            <i class="fa-solid fa-brain" style="color: var(--accent-gold);"></i>
-                            <input type="text" id="ai-prompt-input" class="studio-input" data-i18n-placeholder="prompt_placeholder" placeholder="Describe a scene or vibe (e.g., Tokyo night drift, Cyber battle, Miami sunset...)">
-                            <button type="button" id="btn-ai-prompt-compose" class="action-btn-glow" style="background: var(--accent-gold); color: #050714; font-weight: 800; font-size: 0.78rem; padding: 6px 14px; white-space: nowrap;">
-                                <i class="fa-solid fa-wand-magic-sparkles"></i> <span data-i18n="btn_prompt_compose">🚀 COMPOSE</span>
-                            </button>
-                        </div>
+                    <div class="ai-tools-compact-row">
                         <div class="ai-prompt-chips">
-                            <span class="prompt-chip" data-prompt="Tokyo Midnight Drift"><span data-i18n="prompt_chip_tokyo">🏎️ Tokyo Drift</span></span>
-                            <span class="prompt-chip" data-prompt="Cyber Mainframe Battle"><span data-i18n="prompt_chip_battle">⚔️ Mainframe Battle</span></span>
-                            <span class="prompt-chip" data-prompt="Miami Sunset 1984"><span data-i18n="prompt_chip_miami">🌴 Miami Sunset 1984</span></span>
-                            <span class="prompt-chip" data-prompt="Dungeon Boss 16-Bit Fight"><span data-i18n="prompt_chip_dungeon">👾 16-Bit Boss Fight</span></span>
-                            <span class="prompt-chip" data-prompt="Cosmic Deep Space Odyssey"><span data-i18n="prompt_chip_space">🪐 Cosmic Deep Space</span></span>
+                            <span class="prompt-chip" data-prompt="Tokyo Midnight Drift Phonk">🏎️ Tokyo Drift</span>
+                            <span class="prompt-chip" data-prompt="Chill Lo-Fi Rain Piano">🌴 Lo-Fi Piano</span>
+                            <span class="prompt-chip" data-prompt="Miami Sunset 1984 Synthwave">🌅 Miami 1984</span>
+                            <span class="prompt-chip" data-prompt="Samurai Koto Cyber Battle">⚔️ Samurai Koto</span>
+                            <span class="prompt-chip" data-prompt="Deep Cosmic Space Odyssey">🪐 Deep Space</span>
+                            <span class="prompt-chip" data-prompt="8-Bit Arcade Boss Fight">👾 8-Bit Arcade</span>
                         </div>
-                    </div>
-
-                    <div class="ai-maestro-buttons">
-                        <button type="button" id="btn-ai-infinite-song" class="action-btn-glow ai-btn-primary" title="AI composes a complete 4-part unique song with fresh melody and drums">
-                            <i class="fa-solid fa-music"></i> <span data-i18n="btn_ai_infinite_song">✨ GENERATE UNIQUE SONG</span>
-                        </button>
-                        <button type="button" id="btn-ai-roll-melody" class="action-btn-glow ai-btn-secondary" title="Roll a brand new unique lead melody and bassline while keeping your drum groove">
-                            <i class="fa-solid fa-dice-d20"></i> <span data-i18n="btn_ai_roll_melody">🎲 ROLL NEW MELODY</span>
-                        </button>
-                        <button type="button" id="btn-ai-mutate-melody" class="action-btn-glow ai-btn-tertiary" title="Organic melodic mutation and variation">
-                            <i class="fa-solid fa-dna"></i> <span data-i18n="btn_ai_mutate_melody">🧬 MUTATE HOOK</span>
-                        </button>
-                        <button type="button" id="btn-ai-buildup" class="action-btn-glow ai-btn-buildup" title="Construct an accelerating snare roll and riser leading into a massive drop">
-                            <i class="fa-solid fa-bomb"></i> <span data-i18n="btn_buildup_drop">💥 AI BUILDUP & DROP</span>
-                        </button>
-                        <button type="button" id="btn-ai-tap-rhythm" class="action-btn-glow ai-btn-tap" title="Tap repeatedly with mouse or Spacebar to set BPM and build rhythm">
-                            <i class="fa-solid fa-drum"></i> <span data-i18n="btn_tap_rhythm">🥁 TAP RHYTHM</span> <span id="tap-bpm-counter" class="tap-counter-badge">TAP</span>
-                        </button>
-                        <button type="button" id="btn-ai-mic-beatbox" class="action-btn-glow" style="background: linear-gradient(135deg, #ff007f, #7928ca); color: #fff; font-weight: 800; font-size: 0.76rem; padding: 8px 16px; border-radius: 8px; box-shadow: 0 0 14px rgba(255, 0, 127, 0.4);" title="Speak or beatbox into your microphone to generate drums">
-                            <i class="fa-solid fa-microphone"></i> <span data-i18n="btn_mic_beatbox">🎤 MIC BEATBOX</span>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- 📁 AI AUDIO LAB & MP3 STEM REMAKER -->
-                <div class="audio-lab-container">
-                    <div class="audio-lab-header">
-                        <span class="audio-lab-title">
-                            <i class="fa-solid fa-file-audio"></i> <span data-i18n="audio_lab_title">📁 AI AUDIO LAB & MP3 STEM REMAKER:</span>
-                        </span>
-                        <div style="display: flex; align-items: center; gap: 8px;">
-                            <label style="font-size: 0.72rem; color: var(--accent-cyan);" data-i18n="audio_target_genre">Remake Style:</label>
-                            <select id="audio-select-remake-genre" class="studio-select" style="padding: 3px 8px; font-size: 0.74rem;">
-                                <option value="phonk">🥋 Tokyo Phonk</option>
-                                <option value="synthwave" selected>🏎️ 80s Synthwave</option>
-                                <option value="cyberpunk">🌆 Dark Cyberpunk</option>
-                                <option value="club">🚀 Festival EDM</option>
-                                <option value="cinema">🌌 Sci-Fi Cinema</option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <div class="audio-dropzone" id="audio-dropzone">
-                        <i class="fa-solid fa-cloud-arrow-up"></i>
-                        <p data-i18n="audio_upload_drop">Drop an MP3, WAV or OGG file here, or click to browse</p>
-                        <input type="file" id="audio-file-input" accept="audio/*" style="display: none;">
-                    </div>
-
-                    <div class="audio-analysis-panel" id="audio-analysis-panel">
-                        <canvas id="audio-waveform-canvas" class="audio-waveform-canvas"></canvas>
-                        <div class="audio-stats-bar">
-                            <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-                                <span style="color: var(--text-muted);" data-i18n="audio_detected_info">Detected Audio DNA:</span>
-                                <span id="stat-audio-bpm" class="stat-badge">-- BPM</span>
-                                <span id="stat-audio-key" class="stat-badge gold">-- Key</span>
-                                <span id="stat-audio-duration" class="stat-badge">0:00</span>
-                                <button type="button" id="btn-play-original-audio" class="action-btn-glow" style="font-size: 0.72rem; padding: 4px 10px; background: rgba(0, 242, 254, 0.2); border: 1px solid var(--accent-cyan); color: var(--accent-cyan);">
-                                    <i class="fa-solid fa-play"></i> <span data-i18n="btn_play_audio_file">▶ PLAY MP3</span>
+                        <div class="ai-quick-actions">
+                            <button type="button" id="btn-ai-roll-melody" class="action-btn-glow ai-btn-secondary" title="Keep drums, compose a fresh scale-locked melody &amp; bass">
+                                <i class="fa-solid fa-dice-d20"></i> <span data-i18n="btn_ai_roll_melody">🎲 NEW MELODY</span>
+                            </button>
+                            <button type="button" id="btn-beat-evolve" class="action-btn-glow ai-btn-tertiary" title="Add organic groove variations, rolls &amp; ornaments">
+                                <i class="fa-solid fa-dna"></i> <span data-i18n="btn_evolve_beat">🧬 EVOLVE</span>
+                            </button>
+                            <button type="button" id="btn-ai-buildup" class="action-btn-glow ai-btn-buildup" title="Construct dramatic tension snare buildup into Drop">
+                                <i class="fa-solid fa-bomb"></i> <span data-i18n="btn_buildup_drop">💥 BUILD DROP</span>
+                            </button>
+                            <div class="remix-cluster" style="display:flex; align-items:center; gap:4px;">
+                                <select id="beat-select-remix" class="studio-select" style="padding:5px 8px; font-size:0.72rem; border-color:var(--accent-pink);">
+                                    <option value="phonk">🥋 Phonk</option>
+                                    <option value="dnb">⚡ DnB</option>
+                                    <option value="lofi">🌴 Lo-Fi</option>
+                                    <option value="trap">🎤 Trap</option>
+                                    <option value="synthwave">🏎️ Synthwave</option>
+                                    <option value="electro_house">🚀 House</option>
+                                    <option value="techno">🎛️ Techno</option>
+                                </select>
+                                <button type="button" id="btn-beat-remix" class="action-btn-glow" style="background:linear-gradient(135deg, #ff007f, #ffb703); color:#050714; font-size:0.72rem; padding:6px 10px; font-weight:800;">
+                                    <i class="fa-solid fa-fire"></i> <span data-i18n="btn_remix">REMIX</span>
                                 </button>
                             </div>
-                            <button type="button" id="btn-ai-remake-audio" class="action-btn-glow ai-btn-primary" style="font-size: 0.76rem; padding: 6px 14px;">
-                                <i class="fa-solid fa-wand-magic-sparkles"></i> <span data-i18n="btn_ai_remake_audio">✨ AI REMAKE SONG FROM AUDIO</span>
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- 🎛️ 4-PAD LIVE AUDIO SAMPLER -->
-                    <div class="sampler-pads-container">
-                        <span class="sampler-title"><i class="fa-solid fa-bolt"></i> <span data-i18n="audio_sampler_title">🎛️ LIVE AUDIO SAMPLER PADS (HOTKEYS 1-4):</span></span>
-                        <div class="sampler-pads-grid">
-                            <button type="button" class="sampler-pad" id="sampler-pad-1" data-slice="0"><span data-i18n="pad_sample_1">⚡ 1. INTRO CHOP</span></button>
-                            <button type="button" class="sampler-pad" id="sampler-pad-2" data-slice="1"><span data-i18n="pad_sample_2">🎵 2. HOOK SLICE</span></button>
-                            <button type="button" class="sampler-pad" id="sampler-pad-3" data-slice="2"><span data-i18n="pad_sample_3">💥 3. DROP CHOP</span></button>
-                            <button type="button" class="sampler-pad" id="sampler-pad-4" data-slice="3"><span data-i18n="pad_sample_4">🗣️ 4. VOCAL ACCENT</span></button>
-                        </div>
-                    </div>
-
-                    <!-- 🧬 DNA MORPH SLIDER -->
-                    <div class="dna-morph-bar">
-                        <span style="font-size: 0.72rem; color: var(--accent-cyan); white-space: nowrap;" data-i18n="label_dna_morph">Audio DNA Morph:</span>
-                        <div style="flex: 1;">
-                            <input type="range" id="slider-dna-morph" min="0" max="100" value="50" style="width: 100%;">
-                            <div class="dna-labels">
-                                <span data-i18n="dna_uploaded">MP3 Audio</span>
-                                <span id="dna-morph-val">50% Hybrid</span>
-                                <span data-i18n="dna_synth">Cyber Synth</span>
-                            </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- 16-Step Sequencer Grid -->
-                <div class="sequencer-container">
-                    <div class="sequencer-grid" id="sequencer-grid"></div>
+                <!-- 🎛️ 4. CLEAN 4-TAB STUDIO WORKSPACE -->
+                <div class="beat-workspace-tabs">
+                    <button type="button" class="beat-ws-tab active" data-ws="sequencer">
+                        <i class="fa-solid fa-grip"></i> <span data-i18n="ws_tab_sequencer">🥁 BEAT SEQUENCER</span>
+                    </button>
+                    <button type="button" class="beat-ws-tab" data-ws="piano">
+                        <i class="fa-solid fa-piano"></i> <span data-i18n="ws_tab_piano">🎹 PIANO ROLL &amp; CHORD PADS</span>
+                    </button>
+                    <button type="button" class="beat-ws-tab" data-ws="morph">
+                        <i class="fa-solid fa-wand-sparkles"></i> <span data-i18n="ws_tab_morph">🧬 MOOD MORPH &amp; STUDIO MIXER</span>
+                    </button>
+                    <button type="button" class="beat-ws-tab" data-ws="dj">
+                        <i class="fa-solid fa-compact-disc"></i> <span data-i18n="ws_tab_dj">🎛️ DJ DECK &amp; AUDIO LAB</span>
+                    </button>
                 </div>
 
-                <!-- 🎛️ Live DJ Kaoss FX Pads Bar -->
-                <div class="dj-fx-pads-container">
-                    <span class="dj-fx-title"><i class="fa-solid fa-sliders"></i> <span data-i18n="label_dj_fx">LIVE DJ KAOSS FX PADS:</span></span>
-                    <div class="dj-fx-pads-grid">
-                        <button type="button" class="dj-fx-pad" id="pad-fx-tape" data-fx="tape">
-                            <i class="fa-solid fa-compact-disc"></i> <span data-i18n="fx_tape_stop">📼 TAPE STOP</span>
-                        </button>
-                        <button type="button" class="dj-fx-pad" id="pad-fx-stutter" data-fx="stutter">
-                            <i class="fa-solid fa-repeat"></i> <span data-i18n="fx_beat_roll">🔁 1/16 ROLL</span>
-                        </button>
-                        <button type="button" class="dj-fx-pad" id="pad-fx-reverb" data-fx="reverb">
-                            <i class="fa-solid fa-water"></i> <span data-i18n="fx_space_wash">🌌 SPACE WASH</span>
-                        </button>
-                        <button type="button" class="dj-fx-pad" id="pad-fx-crush" data-fx="crush">
-                            <i class="fa-solid fa-microchip"></i> <span data-i18n="fx_bitcrush">⚡ 8-BIT CRUSH</span>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- 💽 DJ Performance Console: Vinyl Scratch & XY Kaoss Pad -->
-                <div class="dj-stems-master-container" style="margin-top: 14px; margin-bottom: 14px; background: rgba(15, 23, 42, 0.7); border: 1px solid rgba(0, 242, 254, 0.25); border-radius: 10px; padding: 12px;">
-                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-                        <span class="dj-fx-title" style="margin:0;"><i class="fa-solid fa-sliders"></i> <span data-i18n="label_dj_turntable">🎛️ HOLOGRAPHIC DJ DECK & LIVE STEMS:</span></span>
-                        <div class="dj-deck-actions-row" style="display:flex; gap:6px;">
-                            <button type="button" id="btn-dj-tapestop" class="action-btn-glow dj-deck-btn" style="font-size:0.72rem; padding:5px 10px; background:rgba(239,68,68,0.25); border:1px solid #ef4444;" title="Vinyl motor stop simulation">
-                                <i class="fa-solid fa-compact-disc"></i> <span data-i18n="btn_dj_tapestop">📼 TAPE STOP</span>
-                            </button>
-                            <button type="button" id="btn-dj-reverse" class="action-btn-glow dj-deck-btn" style="font-size:0.72rem; padding:5px 10px; background:rgba(168,85,247,0.25); border:1px solid #a855f7;" title="Reverse pattern play direction">
-                                <i class="fa-solid fa-backward"></i> <span data-i18n="btn_dj_reverse">⏪ REVERSE</span>
-                            </button>
-                            <button type="button" id="btn-dj-dubdelay" class="action-btn-glow dj-deck-btn" style="font-size:0.72rem; padding:5px 10px; background:rgba(0,242,254,0.25); border:1px solid var(--accent-cyan);" title="Cosmic dub feedback delay">
-                                <i class="fa-solid fa-wave-square"></i> <span data-i18n="btn_dj_dubdelay">🌌 DUB DELAY</span>
-                            </button>
-                        </div>
-                    </div>
-                    <div class="stems-mute-bar" id="stems-mute-bar" style="display:flex; gap:8px; flex-wrap:wrap;">
-                        <button type="button" class="stem-toggle-btn active" id="btn-stem-drums" data-stem="drums" style="flex:1; min-width:110px;">
-                            <i class="fa-solid fa-drum"></i> <span data-i18n="stems_mute_drums">DRUMS [ON]</span>
-                        </button>
-                        <button type="button" class="stem-toggle-btn active" id="btn-stem-bass" data-stem="bass" style="flex:1; min-width:110px;">
-                            <i class="fa-solid fa-wave-square"></i> <span data-i18n="stems_mute_bass">BASS [ON]</span>
-                        </button>
-                        <button type="button" class="stem-toggle-btn active" id="btn-stem-synths" data-stem="synths" style="flex:1; min-width:110px;">
-                            <i class="fa-solid fa-keyboard"></i> <span data-i18n="stems_mute_synths">SYNTHS [ON]</span>
-                        </button>
-                        <button type="button" class="stem-toggle-btn active" id="btn-stem-vocals" data-stem="vocals" style="flex:1; min-width:110px;">
-                            <i class="fa-solid fa-microphone-lines"></i> <span data-i18n="stems_mute_vocals">VOCALS [ON]</span>
-                        </button>
+                <!-- TAB 1: BEAT SEQUENCER -->
+                <div class="beat-ws-panel active" id="beat-ws-sequencer">
+                    <div class="sequencer-container">
+                        <div class="sequencer-grid" id="sequencer-grid"></div>
                     </div>
                 </div>
 
-                <div class="dj-performance-console">
-                    <div class="dj-deck-col">
-                        <span class="dj-fx-title"><i class="fa-solid fa-compact-disc"></i> <span data-i18n="label_scratch_wheel">💽 VINYL SCRATCH WHEEL (DRAG & SPIN):</span></span>
-                        <div class="vinyl-wheel-wrapper">
-                            <canvas id="vinyl-scratch-canvas" width="180" height="180"></canvas>
-                        </div>
-                    </div>
-                    <div class="dj-deck-col" style="flex:1.5;">
-                        <span class="dj-fx-title"><i class="fa-solid fa-crosshairs"></i> <span data-i18n="label_kaoss_pad">🎯 XY KAOSS FILTER & SPACE WASH (TOUCH/MOVE):</span></span>
-                        <div class="kaoss-pad-wrapper">
-                            <canvas id="kaoss-pad-canvas" width="280" height="180"></canvas>
-                            <span class="kaoss-pad-hint" data-i18n="kaoss_hint">← Lowpass Cutoff → | ↑ Cosmic Reverb Space ↑</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 🎙️ Cyber Vocal Hooks & Voice Chops Bar -->
-                <div class="cyber-vocal-container">
-                    <span class="cyber-vocal-title"><i class="fa-solid fa-microphone-lines"></i> <span data-i18n="label_vocal_hooks">CYBER VOCAL CHOPS & HOOKS:</span></span>
-                    <div class="cyber-vocal-grid">
-                        <button type="button" class="cyber-vocal-btn" data-vocal="drop_bass" data-i18n="vocal_drop_bass">🗣️ DROP THE BASS</button>
-                        <button type="button" class="cyber-vocal-btn" data-vocal="cyber_arena" data-i18n="vocal_cyber_arena">🗣️ CYBER ARENA</button>
-                        <button type="button" class="cyber-vocal-btn" data-vocal="system_overload" data-i18n="vocal_system_overload">🗣️ SYSTEM OVERLOAD</button>
-                        <button type="button" class="cyber-vocal-btn" data-vocal="genius_ia" data-i18n="vocal_genius_ia">🗣️ GENIUS IA</button>
-                        <button type="button" class="cyber-vocal-btn" data-vocal="pump_it" data-i18n="vocal_pump_it">🗣️ PUMP IT</button>
-                    </div>
-
-                    <!-- Custom Text-to-Cyber-Vocoder -->
-                    <div class="vocoder-custom-box" style="margin-top:12px; padding-top:10px; border-top:1px dashed rgba(255,0,127,0.3);">
-                        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-                            <div style="display:inline-flex; align-items:center; gap:10px; flex-wrap:wrap;">
-                                <span class="cyber-vocal-title" style="font-size:0.74rem; color:var(--accent-cyan);"><i class="fa-solid fa-comment-dots"></i> <span data-i18n="vocoder_title">CUSTOM TEXT-TO-CYBER-VOCODER:</span></span>
-                                <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer; background:rgba(0,0,0,0.4); padding:3px 10px; border-radius:12px; border:1px solid rgba(0,242,254,0.3);">
-                                    <input type="checkbox" id="vocoder-toggle-enable" checked style="accent-color:#00f2fe; width:15px; height:15px; cursor:pointer;">
-                                    <span id="vocoder-toggle-label" style="font-size:0.72rem; color:var(--accent-cyan); font-weight:800;" data-i18n="vocoder_toggle_on">🎤 VOCAL ACTIVE</span>
+                <!-- TAB 2: INTERACTIVE SCALE-LOCK PIANO ROLL + SMART CHORD PADS + LIVE KEYBOARD -->
+                <div class="beat-ws-panel" id="beat-ws-piano">
+                    <div class="piano-roll-card">
+                        <div class="pr-toolbar">
+                            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                                <span class="pr-title"><i class="fa-solid fa-music"></i> <span data-i18n="pr_title">SCALE-LOCK PIANO ROLL</span></span>
+                                <select id="piano-roll-track-select" class="studio-select" style="padding:4px 10px; font-size:0.76rem;">
+                                    <option value="lead_high" selected>⚡ Lead High</option>
+                                    <option value="lead_mid">🎹 Chords / Mid Synth</option>
+                                    <option value="bass">🎸 Bassline</option>
+                                    <option value="lead_low">🌌 Pad / Harmony</option>
+                                </select>
+                                <label class="pr-scale-lock-toggle">
+                                    <input type="checkbox" id="toggle-scale-lock-only" checked>
+                                    <span data-i18n="pr_scale_lock">🔒 Scale-Lock Only (0 wrong notes)</span>
                                 </label>
                             </div>
-                            <span id="vocoder-status-badge" class="vocoder-badge-interactive" style="font-size:0.72rem; color:var(--accent-gold); display:none; font-weight:800; background:rgba(255,183,3,0.1); padding:2px 8px; border-radius:4px; border:1px solid rgba(255,183,3,0.3); cursor:pointer;" title="Click to mute/unmute vocals in song">
-                                <i class="fa-solid fa-circle-check"></i> <span data-i18n="vocoder_status_injected">INJECTED IN SONG (DROPS ON BEAT)</span>
-                                <i class="fa-solid fa-volume-xmark" style="margin-left:6px; opacity:0.8;" title="Mute vocal"></i>
-                            </span>
+                            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                                <select id="beat-select-chord" class="studio-select" style="padding: 4px 8px; font-size: 0.74rem;">
+                                    <option value="none" data-i18n="chord_none">4-Bar Chord Presets...</option>
+                                    <option value="dark_cyber" data-i18n="chord_dark_cyber">🌌 Dark Cyberpunk (Cm-Ab-Bb-Gm)</option>
+                                    <option value="neon_drive" data-i18n="chord_neon_drive">🏎️ Neon Night Drive (Am-F-C-G)</option>
+                                    <option value="titan_phonk" data-i18n="chord_titan_phonk">💥 Titan Phonk (D Phrygian)</option>
+                                    <option value="heroic_anthem" data-i18n="chord_heroic_anthem">🚀 Heroic Anthem (Dm-Bb-F-C)</option>
+                                    <option value="dreamwave" data-i18n="chord_dreamwave">✨ Dreamwave (Em-C-G-D)</option>
+                                    <option value="lofi_jazz">🌴 Lo-Fi Chill (ii-V-I-vi)</option>
+                                </select>
+                                <button type="button" id="btn-apply-chord" class="action-btn-glow" style="padding:5px 10px; font-size:0.72rem; background:var(--accent-gold); color:#050714; font-weight:800;">
+                                    <i class="fa-solid fa-wand-magic-sparkles"></i> APPLY
+                                </button>
+                                <button type="button" id="btn-pr-auto-melody" class="action-btn-glow" style="padding:5px 10px; font-size:0.72rem; background:rgba(0,242,254,0.18); border:1px solid var(--accent-cyan); color:var(--accent-cyan);">
+                                    🎲 AUTO-MELODY
+                                </button>
+                                <button type="button" id="btn-pr-clear-track" class="action-btn-glow" style="padding:5px 10px; font-size:0.72rem; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.18); color:#cbd5e1;">
+                                    🗑️ CLEAR
+                                </button>
+                            </div>
                         </div>
-                        <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:6px;">
-                            <input type="text" id="vocoder-custom-text" class="studio-input" style="flex:2; min-width:180px; font-size:0.78rem; padding:6px 12px;" placeholder="Type lyrics e.g. 'Cyber Studio Activate'..." data-i18n-placeholder="vocoder_placeholder">
-                            <select id="vocoder-voice-style" class="studio-select" style="flex:1; min-width:130px; font-size:0.76rem; padding:4px 8px;">
-                                <option value="daft" data-i18n="voice_daft">🤖 Daft Robot</option>
-                                <option value="phonk" data-i18n="voice_phonk">🥋 Deep Phonk Demon</option>
-                                <option value="cyborg" data-i18n="voice_cyborg">👾 Cyborg Glitch</option>
-                                <option value="angel" data-i18n="voice_angel">🌌 Ethereal Angel</option>
-                            </select>
-                            <select id="vocoder-trigger-mode" class="studio-select" style="flex:1; min-width:140px; font-size:0.74rem; padding:4px 8px; border-color:var(--accent-gold);">
-                                <option value="drop" selected data-i18n="vocoder_trigger_drop">💥 Drop Only (Pattern 3)</option>
-                                <option value="verse_drop" data-i18n="vocoder_trigger_verse">⚡ Verse + Drop</option>
-                                <option value="all" data-i18n="vocoder_trigger_all">🔁 Every Section</option>
-                                <option value="none" data-i18n="vocoder_trigger_none">🚫 Off / No Vocals (Muted)</option>
-                            </select>
-                            <select id="vocoder-melody-scale" class="studio-select" style="flex:1; min-width:130px; font-size:0.74rem; padding:4px 8px; border-color:var(--accent-purple);">
-                                <option value="aminor">A Minor (Cyber Phonk)</option>
-                                <option value="cmajor">C Major (Outrun Synth)</option>
-                                <option value="dminor">D Minor (Sci-Fi Epic)</option>
-                                <option value="fmajor">F Major (Dream Pop)</option>
-                                <option value="pentatonic">Pentatonic (Neon Lead)</option>
-                            </select>
-                            <button type="button" id="btn-vocoder-sing" class="action-btn-glow" style="background:linear-gradient(135deg, #7928ca, #ff007f); color:#fff; font-weight:800; font-size:0.74rem; padding:6px 14px;">
-                                <i class="fa-solid fa-music"></i> <span data-i18n="btn_vocoder_sing">🎵 SING MELODY</span>
-                            </button>
-                            <button type="button" id="btn-vocoder-inject" class="action-btn-glow" style="background:linear-gradient(135deg, #00f2fe, #ff007f); color:#050714; font-weight:800; font-size:0.74rem; padding:6px 14px;">
-                                <i class="fa-solid fa-bullhorn"></i> <span data-i18n="btn_inject_vocal">🗣️ INJECT VOCAL</span>
-                            </button>
+                        <div id="piano-roll-grid" class="piano-roll-grid"></div>
+                    </div>
+
+                    <!-- 8 Smart Diatonic Chord Pads + Live Record Synth Keyboard -->
+                    <div class="synth-keyboard-card">
+                        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+                            <div style="text-align:left;">
+                                <h3 data-i18n="synth_keyboard_title" style="font-family:var(--font-heading); font-size:1rem; color:var(--accent-pink); margin:0;">🎹 SMART CHORD PADS &amp; LIVE SYNTH KEYBOARD</h3>
+                                <p data-i18n="synth_keyboard_sub" style="color:var(--text-muted); font-size:0.8rem; margin:3px 0 0;">Arm Live Rec and play pads or keys [A–K] to record chords &amp; melodies straight into your song &amp; WAV/MIDI export!</p>
+                            </div>
+                            <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+                                <button type="button" id="btn-piano-live-rec" class="action-btn-glow btn-live-rec" title="Record live keys &amp; chord pads directly into the pattern">
+                                    <i class="fa-solid fa-circle"></i> <span data-i18n="btn_live_rec">🔴 LIVE REC</span>
+                                </button>
+                                <button type="button" class="piano-mode-btn active" data-mode="single" data-i18n="piano_mode_single">🎵 Single</button>
+                                <button type="button" class="piano-mode-btn" data-mode="chord" data-i18n="piano_mode_chord">🎼 Triad Chord</button>
+                                <button type="button" class="piano-mode-btn" data-mode="arp" data-i18n="piano_mode_arp">⚡ 1/16 Arp</button>
+                            </div>
+                        </div>
+                        <div id="smart-chord-pads-grid" class="smart-chord-pads-grid"></div>
+                        <div class="piano-keys-wrapper" id="piano-keys-wrapper" style="margin-top:14px;"></div>
+                    </div>
+                </div>
+
+                <!-- TAB 3: LIVE 2D MOOD MORPH PAD & STUDIO MIXER / STEMS -->
+                <div class="beat-ws-panel" id="beat-ws-morph">
+                    <div class="morph-mixer-grid">
+                        <div class="morph-pad-card">
+                            <span class="dj-fx-title"><i class="fa-solid fa-atom"></i> <span data-i18n="label_mood_morph">🧬 LIVE 2D MOOD MORPH PAD (DRAG TO TRANSFORM SOUND):</span></span>
+                            <div class="morph-canvas-wrap">
+                                <canvas id="mood-morph-canvas" width="420" height="230"></canvas>
+                            </div>
+                            <p style="font-size:0.74rem; color:var(--text-muted); margin:8px 0 0;">Drag the glowing orb live while playing to morph Filter, Reverb Space, Sidechain Pump, Swing &amp; Saturation in real time.</p>
+                        </div>
+
+                        <div class="studio-rack-card">
+                            <span class="dj-fx-title"><i class="fa-solid fa-sliders"></i> <span data-i18n="label_studio_rack">🎚️ STUDIO MASTER FX &amp; INSTRUMENTAL STEMS:</span></span>
+                            <div class="studio-rack-sliders">
+                                <div class="rack-slider-row">
+                                    <label>🥁 Swing / Groove:</label>
+                                    <input type="range" id="beat-swing-slider" min="0" max="60" value="0">
+                                    <span id="beat-swing-val" class="knob-val">0%</span>
+                                </div>
+                                <div class="rack-slider-row">
+                                    <label>💥 Sidechain Pump:</label>
+                                    <input type="range" id="beat-sidechain-slider" min="0" max="100" value="65">
+                                    <span id="beat-sidechain-val" class="knob-val">65%</span>
+                                </div>
+                                <div class="rack-slider-row">
+                                    <label>🌌 Studio Reverb:</label>
+                                    <input type="range" id="beat-reverb-slider" min="0" max="100" value="28">
+                                    <span id="beat-reverb-val" class="knob-val">28%</span>
+                                </div>
+                                <div class="rack-slider-row">
+                                    <label>🔁 Stereo Echo Delay:</label>
+                                    <input type="range" id="beat-delay-slider" min="0" max="90" value="16">
+                                    <span id="beat-delay-val" class="knob-val">16%</span>
+                                </div>
+                            </div>
+
+                            <div style="display:flex; align-items:center; justify-content:space-between; margin:12px 0 8px; flex-wrap:wrap; gap:8px;">
+                                <span style="font-size:0.74rem; color:var(--accent-cyan); font-weight:800;">LIVE INSTRUMENTAL STEMS (AFFECTS LIVE &amp; WAV):</span>
+                                <button type="button" id="toggle-8d-audio" class="action-btn-glow stem-toggle-btn" style="padding: 4px 12px; font-size: 0.72rem;">
+                                    <i class="fa-solid fa-headphones"></i> <span id="label-8d-status">8D OFF</span>
+                                </button>
+                            </div>
+                            <div class="stems-mute-bar" id="stems-mute-bar" style="display:flex; gap:8px; flex-wrap:wrap;">
+                                <button type="button" class="stem-toggle-btn active" id="btn-stem-drums" data-stem="drums" style="flex:1; min-width:110px;">
+                                    <i class="fa-solid fa-drum"></i> <span data-i18n="stems_mute_drums">DRUMS [ON]</span>
+                                </button>
+                                <button type="button" class="stem-toggle-btn active" id="btn-stem-bass" data-stem="bass" style="flex:1; min-width:110px;">
+                                    <i class="fa-solid fa-wave-square"></i> <span data-i18n="stems_mute_bass">BASS [ON]</span>
+                                </button>
+                                <button type="button" class="stem-toggle-btn active" id="btn-stem-melody" data-stem="melody" style="flex:1; min-width:110px;">
+                                    <i class="fa-solid fa-keyboard"></i> <span data-i18n="stems_mute_melody">MELODY [ON]</span>
+                                </button>
+                                <button type="button" class="stem-toggle-btn active" id="btn-stem-fx" data-stem="fx" style="flex:1; min-width:110px;">
+                                    <i class="fa-solid fa-sparkles"></i> <span data-i18n="stems_mute_fx">CHORDS &amp; FX [ON]</span>
+                                </button>
+                            </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Virtual Piano Keyboard -->
-                <div class="synth-keyboard-card">
-                    <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
-                        <div>
-                            <h3 data-i18n="synth_keyboard_title" style="font-family:var(--font-heading); font-size:1.1rem; color:var(--accent-pink);">🎹 INTERACTIVE SYNTHWAVE PIANO ROLL</h3>
-                            <p data-i18n="synth_keyboard_sub" style="color:var(--text-muted); font-size:0.85rem; margin-top:2px;">Play live lead notes, rich chords or cascades that are included in the WAV export!</p>
+                <!-- TAB 4: REPAIRED DJ PERFORMANCE DECK & MP3 AUDIO LAB -->
+                <div class="beat-ws-panel" id="beat-ws-dj">
+                    <!-- Unified Live DJ FX Pads (No duplicates, Zero memory leaks!) -->
+                    <div class="dj-fx-pads-container" style="margin-top:0;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+                            <span class="dj-fx-title" style="margin:0;"><i class="fa-solid fa-sliders"></i> <span data-i18n="label_dj_fx">LIVE DJ PERFORMANCE FX:</span></span>
+                            <div style="display:flex; gap:6px;">
+                                <button type="button" id="btn-dj-reverse" class="action-btn-glow dj-deck-btn" style="font-size:0.72rem; padding:5px 10px; background:rgba(168,85,247,0.25); border:1px solid #a855f7;">
+                                    <i class="fa-solid fa-backward"></i> <span data-i18n="btn_dj_reverse">⏪ REVERSE</span>
+                                </button>
+                                <button type="button" id="btn-dj-dubdelay" class="action-btn-glow dj-deck-btn" style="font-size:0.72rem; padding:5px 10px; background:rgba(0,242,254,0.2); border:1px solid var(--accent-cyan);">
+                                    <i class="fa-solid fa-wave-square"></i> <span data-i18n="btn_dj_dubdelay">🌌 DUB DELAY</span>
+                                </button>
+                            </div>
                         </div>
-                        <div class="piano-mode-bar" style="display:flex; gap:6px;">
-                            <button type="button" class="piano-mode-btn active" data-mode="single" data-i18n="piano_mode_single">🎵 Single Note</button>
-                            <button type="button" class="piano-mode-btn" data-mode="chord" data-i18n="piano_mode_chord">🎼 Rich Chord (Triad)</button>
-                            <button type="button" class="piano-mode-btn" data-mode="arp" data-i18n="piano_mode_arp">⚡ Auto-Arp 1/16</button>
+                        <div class="dj-fx-pads-grid">
+                            <button type="button" class="dj-fx-pad" id="pad-fx-tape" data-fx="tape"><i class="fa-solid fa-compact-disc"></i> <span data-i18n="fx_tape_stop">📼 TAPE STOP</span></button>
+                            <button type="button" class="dj-fx-pad" id="pad-fx-stutter" data-fx="stutter"><i class="fa-solid fa-repeat"></i> <span data-i18n="fx_beat_roll">🔁 1/16 ROLL</span></button>
+                            <button type="button" class="dj-fx-pad" id="pad-fx-reverb" data-fx="reverb"><i class="fa-solid fa-water"></i> <span data-i18n="fx_space_wash">🌌 SPACE WASH</span></button>
+                            <button type="button" class="dj-fx-pad" id="pad-fx-crush" data-fx="crush"><i class="fa-solid fa-microchip"></i> <span data-i18n="fx_bitcrush">⚡ 8-BIT CRUSH</span></button>
                         </div>
                     </div>
-                    <div class="piano-keys-wrapper" id="piano-keys-wrapper" style="margin-top:12px;"></div>
+
+                    <div class="dj-performance-console">
+                        <div class="dj-deck-col">
+                            <span class="dj-fx-title"><i class="fa-solid fa-compact-disc"></i> <span data-i18n="label_scratch_wheel">💽 VINYL SCRATCH WHEEL:</span></span>
+                            <div class="vinyl-wheel-wrapper">
+                                <canvas id="vinyl-scratch-canvas" width="180" height="180"></canvas>
+                            </div>
+                        </div>
+                        <div class="dj-deck-col" style="flex:1.5;">
+                            <span class="dj-fx-title"><i class="fa-solid fa-crosshairs"></i> <span data-i18n="label_kaoss_pad">🎯 XY KAOSS FILTER &amp; REVERB PAD:</span></span>
+                            <div class="kaoss-pad-wrapper">
+                                <canvas id="kaoss-pad-canvas" width="280" height="180"></canvas>
+                                <span class="kaoss-pad-hint" data-i18n="kaoss_hint">← Filter Cutoff → | ↑ Studio Reverb Space ↑</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Repaired AI Audio Lab & MP3 Remaker -->
+                    <div class="audio-lab-container" style="margin-top:14px;">
+                        <div class="audio-lab-header">
+                            <span class="audio-lab-title"><i class="fa-solid fa-file-audio"></i> <span data-i18n="audio_lab_title">📁 AI AUDIO LAB &amp; MP3 REMAKER:</span></span>
+                            <div style="display: flex; align-items: center; gap: 8px;">
+                                <label style="font-size: 0.72rem; color: var(--accent-cyan);" data-i18n="audio_target_genre">Remake Style:</label>
+                                <select id="audio-select-remake-genre" class="studio-select" style="padding: 3px 8px; font-size: 0.74rem;">
+                                    <option value="phonk">🥋 Tokyo Phonk</option>
+                                    <option value="synthwave" selected>🏎️ 80s Synthwave</option>
+                                    <option value="darksynth">🌆 Dark Cyberpunk</option>
+                                    <option value="electro_house">🚀 French House</option>
+                                    <option value="lofi">🌴 Lo-Fi Chill</option>
+                                    <option value="cinematic">🌌 Sci-Fi Cinema</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="audio-dropzone" id="audio-dropzone">
+                            <i class="fa-solid fa-cloud-arrow-up"></i>
+                            <p data-i18n="audio_upload_drop">Drop an MP3, WAV or OGG file here, or click to browse (100% local in browser)</p>
+                            <input type="file" id="audio-file-input" accept="audio/*" style="display: none;">
+                        </div>
+                        <div class="audio-analysis-panel" id="audio-analysis-panel">
+                            <canvas id="audio-waveform-canvas" class="audio-waveform-canvas"></canvas>
+                            <div class="audio-stats-bar">
+                                <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                                    <span style="color: var(--text-muted);" data-i18n="audio_detected_info">Detected DNA:</span>
+                                    <span id="stat-audio-bpm" class="stat-badge">-- BPM</span>
+                                    <span id="stat-audio-key" class="stat-badge gold">-- Key</span>
+                                    <span id="stat-audio-duration" class="stat-badge">0:00</span>
+                                    <button type="button" id="btn-play-original-audio" class="action-btn-glow" style="font-size: 0.72rem; padding: 4px 10px; background: rgba(0, 242, 254, 0.2); border: 1px solid var(--accent-cyan); color: var(--accent-cyan);">
+                                        <i class="fa-solid fa-play"></i> PLAY MP3
+                                    </button>
+                                </div>
+                                <button type="button" id="btn-ai-remake-audio" class="action-btn-glow ai-btn-primary" style="font-size: 0.76rem; padding: 6px 14px;">
+                                    <i class="fa-solid fa-wand-magic-sparkles"></i> <span data-i18n="btn_ai_remake_audio">✨ AI REMAKE FROM AUDIO</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="sampler-pads-container">
+                            <span class="sampler-title"><i class="fa-solid fa-bolt"></i> <span data-i18n="audio_sampler_title">🎛️ LIVE SAMPLER PADS (KEYS 1–4):</span></span>
+                            <div class="sampler-pads-grid">
+                                <button type="button" class="sampler-pad" id="sampler-pad-1" data-slice="0"><span data-i18n="pad_sample_1">⚡ 1. SUB DROP</span></button>
+                                <button type="button" class="sampler-pad" id="sampler-pad-2" data-slice="1"><span data-i18n="pad_sample_2">🎵 2. CHORD STAB</span></button>
+                                <button type="button" class="sampler-pad" id="sampler-pad-3" data-slice="2"><span data-i18n="pad_sample_3">💥 3. LASER SWEEP</span></button>
+                                <button type="button" class="sampler-pad" id="sampler-pad-4" data-slice="3"><span data-i18n="pad_sample_4">🎹 4. HARMONY CHOP</span></button>
+                            </div>
+                        </div>
+                        <div class="dna-morph-bar">
+                            <span style="font-size: 0.72rem; color: var(--accent-cyan); white-space: nowrap;" data-i18n="label_dna_morph">MP3 ↔ Synth Crossfade:</span>
+                            <div style="flex: 1;">
+                                <input type="range" id="slider-dna-morph" min="0" max="100" value="50" style="width: 100%;">
+                                <div class="dna-labels">
+                                    <span data-i18n="dna_uploaded">MP3 Audio</span>
+                                    <span id="dna-morph-val">50% Hybrid Mix</span>
+                                    <span data-i18n="dna_synth">Cyber Synth</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
                 <!-- ══════════════════════════════════════════════════════════════ -->
-                <!-- 🏛️ CYBER MUSIC VAULT & AI HIT DATABASE                      -->
+                <!-- 🏛️ CYBER MUSIC VAULT & AI HIT DATABASE (PURE INSTRUMENTAL)    -->
                 <!-- ══════════════════════════════════════════════════════════════ -->
                 <div class="music-vault-card" id="cyber-music-vault">
                     <div class="vault-header-row">
                         <div class="vault-title-block">
                             <div class="vault-icon-badge"><i class="fa-solid fa-compact-disc"></i></div>
                             <div>
-                                <h3 data-i18n="vault_title">CYBER MUSIC VAULT & AI HIT DATABASE</h3>
-                                <p data-i18n="vault_sub">Curated collection of unique 4-part AI master tracks and persistent user cloud storage.</p>
+                                <h3 data-i18n="vault_title">CYBER MUSIC VAULT &amp; INSTRUMENTAL HIT DATABASE</h3>
+                                <p data-i18n="vault_sub">12 exclusive multi-synth instrumental master tracks &amp; local saved compositions.</p>
                             </div>
                         </div>
                         <div class="vault-top-actions">
                             <button type="button" id="btn-save-to-vault" class="action-btn-glow vault-save-btn">
-                                <i class="fa-solid fa-floppy-disk"></i> <span data-i18n="btn_save_to_vault">💾 SAVE ACTIVE BEAT TO VAULT</span>
+                                <i class="fa-solid fa-floppy-disk"></i> <span data-i18n="btn_save_to_vault">💾 SAVE SONG TO VAULT</span>
                             </button>
                         </div>
                     </div>
 
-                    <!-- 👑 1. ORIGINAL AI MASTER VAULT (EXCLUSIVE TRACKS) -->
                     <div class="vault-section-title">
                         <i class="fa-solid fa-crown" style="color:var(--accent-gold);"></i>
-                        <span data-i18n="label_built_in_vault">ORIGINAL AI MASTER VAULT (EXCLUSIVE TRACKS)</span>
+                        <span data-i18n="label_built_in_vault">ORIGINAL MASTER VAULT (12 PURE INSTRUMENTAL TRACKS)</span>
                     </div>
 
                     <div class="vault-track-grid" id="built-in-vault-grid">
-                        <!-- Track 1: Tokyo Ghost Protocol -->
                         <div class="vault-track-card" data-vault-id="1">
-                            <div class="vault-card-header">
-                                <div class="vault-track-num">01</div>
-                                <div class="vault-track-info">
-                                    <h4 data-i18n="vault_track_1_title">TOKYO GHOST PROTOCOL</h4>
-                                    <div class="vault-badges-row">
-                                        <span class="vault-badge badge-genre">🥋 DRIFT PHONK</span>
-                                        <span class="vault-badge badge-bpm">142 BPM</span>
-                                        <span class="vault-badge badge-key">D MINOR</span>
-                                        <span class="vault-badge badge-parts">4 PARTS</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <p class="vault-track-desc" data-i18n="vault_track_1_desc">Night drift in Neo-Tokyo rain with heavy 808s and aggressive cowbell rolls.</p>
-                            <div class="vault-tags-row">
-                                <span class="vault-tag"><i class="fa-solid fa-drum"></i> 808 Sub Kick</span>
-                                <span class="vault-tag"><i class="fa-solid fa-bell"></i> Phonk Cowbells</span>
-                                <span class="vault-tag"><i class="fa-solid fa-robot"></i> Demon Vocoder</span>
-                            </div>
+                            <div class="vault-card-header"><div class="vault-track-num">01</div><div class="vault-track-info"><h4 data-i18n="vault_track_1_title">TOKYO GHOST PROTOCOL</h4><div class="vault-badges-row"><span class="vault-badge badge-genre">🥋 DRIFT PHONK</span><span class="vault-badge badge-bpm">142 BPM</span><span class="vault-badge badge-key">D PHRYGIAN</span></div></div></div>
+                            <p class="vault-track-desc" data-i18n="vault_track_1_desc">Night drift in Neo-Tokyo rain with distorted 808s and aggressive TR-808 cowbell rolls.</p>
+                            <div class="vault-tags-row"><span class="vault-tag">808 Sub Glide</span><span class="vault-tag">Phonk Cowbell</span><span class="vault-tag">Koto Lead</span></div>
                             <div class="vault-actions-row">
-                                <button type="button" class="action-btn-glow btn-vault-preview" data-vault-id="1">
-                                    <i class="fa-solid fa-play"></i> <span data-i18n="btn_preview_vault_song">▶ PREVIEW</span>
-                                </button>
-                                <button type="button" class="action-btn-glow btn-vault-load" data-vault-id="1" style="background:linear-gradient(135deg, #00f260, #0575e6); color:#050714; font-weight:800;">
-                                    <i class="fa-solid fa-bolt"></i> <span data-i18n="btn_load_vault_song">⚡ LOAD TO STUDIO</span>
-                                </button>
-                                <button type="button" class="action-btn-glow btn-vault-sync" data-vault-id="1" style="background:linear-gradient(135deg, #ff007f, #7928ca); color:#fff; font-size:0.72rem;">
-                                    <i class="fa-solid fa-clapperboard"></i> <span data-i18n="btn_sync_vault_intro">🎬 SYNC TO 3D ARENA</span>
-                                </button>
+                                <button type="button" class="action-btn-glow btn-vault-preview" data-vault-id="1"><i class="fa-solid fa-play"></i> <span data-i18n="btn_preview_vault_song">▶ PREVIEW</span></button>
+                                <button type="button" class="action-btn-glow btn-vault-load" data-vault-id="1" style="background:linear-gradient(135deg, #00f260, #0575e6); color:#050714; font-weight:800;"><i class="fa-solid fa-bolt"></i> <span data-i18n="btn_load_vault_song">⚡ LOAD</span></button>
+                                <button type="button" class="action-btn-glow btn-vault-sync" data-vault-id="1" style="background:linear-gradient(135deg, #ff007f, #7928ca); color:#fff; font-size:0.72rem;"><i class="fa-solid fa-clapperboard"></i> 3D SYNC</button>
                             </div>
                         </div>
 
-                        <!-- Track 2: Chrono Titan Awakening -->
                         <div class="vault-track-card" data-vault-id="2">
-                            <div class="vault-card-header">
-                                <div class="vault-track-num">02</div>
-                                <div class="vault-track-info">
-                                    <h4 data-i18n="vault_track_2_title">CHRONO TITAN AWAKENING</h4>
-                                    <div class="vault-badges-row">
-                                        <span class="vault-badge badge-genre">🌆 DARKSYNTH</span>
-                                        <span class="vault-badge badge-bpm">140 BPM</span>
-                                        <span class="vault-badge badge-key">A MINOR</span>
-                                        <span class="vault-badge badge-parts">4 PARTS</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <p class="vault-track-desc" data-i18n="vault_track_2_desc">Colossal mecha resurrection with industrial kicks and overdrive synth lead.</p>
-                            <div class="vault-tags-row">
-                                <span class="vault-tag"><i class="fa-solid fa-industry"></i> Industrial Kick</span>
-                                <span class="vault-tag"><i class="fa-solid fa-bolt"></i> Overdrive Lead</span>
-                                <span class="vault-tag"><i class="fa-solid fa-microchip"></i> Glitch Vocals</span>
-                            </div>
+                            <div class="vault-card-header"><div class="vault-track-num">02</div><div class="vault-track-info"><h4 data-i18n="vault_track_2_title">CHRONO TITAN AWAKENING</h4><div class="vault-badges-row"><span class="vault-badge badge-genre">🌆 DARKSYNTH</span><span class="vault-badge badge-bpm">140 BPM</span><span class="vault-badge badge-key">A PHRYGIAN</span></div></div></div>
+                            <p class="vault-track-desc" data-i18n="vault_track_2_desc">Colossal mecha resurrection with industrial kicks, Reese bass and SuperSaw overdrive lead.</p>
+                            <div class="vault-tags-row"><span class="vault-tag">Industrial Kick</span><span class="vault-tag">SuperSaw Lead</span><span class="vault-tag">Reese Bass</span></div>
                             <div class="vault-actions-row">
-                                <button type="button" class="action-btn-glow btn-vault-preview" data-vault-id="2">
-                                    <i class="fa-solid fa-play"></i> <span data-i18n="btn_preview_vault_song">▶ PREVIEW</span>
-                                </button>
-                                <button type="button" class="action-btn-glow btn-vault-load" data-vault-id="2" style="background:linear-gradient(135deg, #00f260, #0575e6); color:#050714; font-weight:800;">
-                                    <i class="fa-solid fa-bolt"></i> <span data-i18n="btn_load_vault_song">⚡ LOAD TO STUDIO</span>
-                                </button>
-                                <button type="button" class="action-btn-glow btn-vault-sync" data-vault-id="2" style="background:linear-gradient(135deg, #ff007f, #7928ca); color:#fff; font-size:0.72rem;">
-                                    <i class="fa-solid fa-clapperboard"></i> <span data-i18n="btn_sync_vault_intro">🎬 SYNC TO 3D ARENA</span>
-                                </button>
+                                <button type="button" class="action-btn-glow btn-vault-preview" data-vault-id="2"><i class="fa-solid fa-play"></i> <span data-i18n="btn_preview_vault_song">▶ PREVIEW</span></button>
+                                <button type="button" class="action-btn-glow btn-vault-load" data-vault-id="2" style="background:linear-gradient(135deg, #00f260, #0575e6); color:#050714; font-weight:800;"><i class="fa-solid fa-bolt"></i> <span data-i18n="btn_load_vault_song">⚡ LOAD</span></button>
+                                <button type="button" class="action-btn-glow btn-vault-sync" data-vault-id="2" style="background:linear-gradient(135deg, #ff007f, #7928ca); color:#fff; font-size:0.72rem;"><i class="fa-solid fa-clapperboard"></i> 3D SYNC</button>
                             </div>
                         </div>
 
-                        <!-- Track 3: Neon Horizon 1984 -->
                         <div class="vault-track-card" data-vault-id="3">
-                            <div class="vault-card-header">
-                                <div class="vault-track-num">03</div>
-                                <div class="vault-track-info">
-                                    <h4 data-i18n="vault_track_3_title">NEON HORIZON 1984</h4>
-                                    <div class="vault-badges-row">
-                                        <span class="vault-badge badge-genre">🏎️ SYNTHWAVE</span>
-                                        <span class="vault-badge badge-bpm">120 BPM</span>
-                                        <span class="vault-badge badge-key">C MAJOR</span>
-                                        <span class="vault-badge badge-parts">4 PARTS</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <p class="vault-track-desc" data-i18n="vault_track_3_desc">Retro sunset cruising with lush dreamwave chords and vintage gated snares.</p>
-                            <div class="vault-tags-row">
-                                <span class="vault-tag"><i class="fa-solid fa-wave-square"></i> Gated Snare</span>
-                                <span class="vault-tag"><i class="fa-solid fa-sun"></i> Dream Arp</span>
-                                <span class="vault-tag"><i class="fa-solid fa-car"></i> Outrun Bass</span>
-                            </div>
+                            <div class="vault-card-header"><div class="vault-track-num">03</div><div class="vault-track-info"><h4 data-i18n="vault_track_3_title">NEON HORIZON 1984</h4><div class="vault-badges-row"><span class="vault-badge badge-genre">🏎️ SYNTHWAVE</span><span class="vault-badge badge-bpm">120 BPM</span><span class="vault-badge badge-key">C MAJOR</span></div></div></div>
+                            <p class="vault-track-desc" data-i18n="vault_track_3_desc">Retro sunset cruising with lush dreamwave pads, FM Rhodes chords and vintage gated snares.</p>
+                            <div class="vault-tags-row"><span class="vault-tag">Gated 80s Snare</span><span class="vault-tag">FM Rhodes</span><span class="vault-tag">Analog Pad</span></div>
                             <div class="vault-actions-row">
-                                <button type="button" class="action-btn-glow btn-vault-preview" data-vault-id="3">
-                                    <i class="fa-solid fa-play"></i> <span data-i18n="btn_preview_vault_song">▶ PREVIEW</span>
-                                </button>
-                                <button type="button" class="action-btn-glow btn-vault-load" data-vault-id="3" style="background:linear-gradient(135deg, #00f260, #0575e6); color:#050714; font-weight:800;">
-                                    <i class="fa-solid fa-bolt"></i> <span data-i18n="btn_load_vault_song">⚡ LOAD TO STUDIO</span>
-                                </button>
-                                <button type="button" class="action-btn-glow btn-vault-sync" data-vault-id="3" style="background:linear-gradient(135deg, #ff007f, #7928ca); color:#fff; font-size:0.72rem;">
-                                    <i class="fa-solid fa-clapperboard"></i> <span data-i18n="btn_sync_vault_intro">🎬 SYNC TO 3D ARENA</span>
-                                </button>
+                                <button type="button" class="action-btn-glow btn-vault-preview" data-vault-id="3"><i class="fa-solid fa-play"></i> <span data-i18n="btn_preview_vault_song">▶ PREVIEW</span></button>
+                                <button type="button" class="action-btn-glow btn-vault-load" data-vault-id="3" style="background:linear-gradient(135deg, #00f260, #0575e6); color:#050714; font-weight:800;"><i class="fa-solid fa-bolt"></i> <span data-i18n="btn_load_vault_song">⚡ LOAD</span></button>
+                                <button type="button" class="action-btn-glow btn-vault-sync" data-vault-id="3" style="background:linear-gradient(135deg, #ff007f, #7928ca); color:#fff; font-size:0.72rem;"><i class="fa-solid fa-clapperboard"></i> 3D SYNC</button>
                             </div>
                         </div>
 
-                        <!-- Track 4: Quantum Warp Vortex -->
                         <div class="vault-track-card" data-vault-id="4">
-                            <div class="vault-card-header">
-                                <div class="vault-track-num">04</div>
-                                <div class="vault-track-info">
-                                    <h4 data-i18n="vault_track_4_title">QUANTUM WARP VORTEX</h4>
-                                    <div class="vault-badges-row">
-                                        <span class="vault-badge badge-genre">⚡ DRUM & BASS</span>
-                                        <span class="vault-badge badge-bpm">172 BPM</span>
-                                        <span class="vault-badge badge-key">E MINOR</span>
-                                        <span class="vault-badge badge-parts">4 PARTS</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <p class="vault-track-desc" data-i18n="vault_track_4_desc">Hyperspeed black hole event horizon plunge with fast 172 BPM breaks.</p>
-                            <div class="vault-tags-row">
-                                <span class="vault-tag"><i class="fa-solid fa-forward-fast"></i> Amen Break 172</span>
-                                <span class="vault-tag"><i class="fa-solid fa-volume-high"></i> Reese Bass</span>
-                                <span class="vault-tag"><i class="fa-solid fa-atom"></i> Warp Stabs</span>
-                            </div>
+                            <div class="vault-card-header"><div class="vault-track-num">04</div><div class="vault-track-info"><h4 data-i18n="vault_track_4_title">QUANTUM WARP VORTEX</h4><div class="vault-badges-row"><span class="vault-badge badge-genre">⚡ DRUM &amp; BASS</span><span class="vault-badge badge-bpm">172 BPM</span><span class="vault-badge badge-key">E MINOR</span></div></div></div>
+                            <p class="vault-track-desc" data-i18n="vault_track_4_desc">Hyperspeed black hole plunge with authentic 172 BPM 2-step breaks and Reese sub bass.</p>
+                            <div class="vault-tags-row"><span class="vault-tag">172 BPM Break</span><span class="vault-tag">Reese Bass</span><span class="vault-tag">Sidechain Pump</span></div>
                             <div class="vault-actions-row">
-                                <button type="button" class="action-btn-glow btn-vault-preview" data-vault-id="4">
-                                    <i class="fa-solid fa-play"></i> <span data-i18n="btn_preview_vault_song">▶ PREVIEW</span>
-                                </button>
-                                <button type="button" class="action-btn-glow btn-vault-load" data-vault-id="4" style="background:linear-gradient(135deg, #00f260, #0575e6); color:#050714; font-weight:800;">
-                                    <i class="fa-solid fa-bolt"></i> <span data-i18n="btn_load_vault_song">⚡ LOAD TO STUDIO</span>
-                                </button>
-                                <button type="button" class="action-btn-glow btn-vault-sync" data-vault-id="4" style="background:linear-gradient(135deg, #ff007f, #7928ca); color:#fff; font-size:0.72rem;">
-                                    <i class="fa-solid fa-clapperboard"></i> <span data-i18n="btn_sync_vault_intro">🎬 SYNC TO 3D ARENA</span>
-                                </button>
+                                <button type="button" class="action-btn-glow btn-vault-preview" data-vault-id="4"><i class="fa-solid fa-play"></i> <span data-i18n="btn_preview_vault_song">▶ PREVIEW</span></button>
+                                <button type="button" class="action-btn-glow btn-vault-load" data-vault-id="4" style="background:linear-gradient(135deg, #00f260, #0575e6); color:#050714; font-weight:800;"><i class="fa-solid fa-bolt"></i> <span data-i18n="btn_load_vault_song">⚡ LOAD</span></button>
+                                <button type="button" class="action-btn-glow btn-vault-sync" data-vault-id="4" style="background:linear-gradient(135deg, #ff007f, #7928ca); color:#fff; font-size:0.72rem;"><i class="fa-solid fa-clapperboard"></i> 3D SYNC</button>
                             </div>
                         </div>
 
-                        <!-- Track 5: Daft Cyber Revolution -->
                         <div class="vault-track-card" data-vault-id="5">
-                            <div class="vault-card-header">
-                                <div class="vault-track-num">05</div>
-                                <div class="vault-track-info">
-                                    <h4 data-i18n="vault_track_5_title">DAFT CYBER REVOLUTION</h4>
-                                    <div class="vault-badges-row">
-                                        <span class="vault-badge badge-genre">🚀 FRENCH HOUSE</span>
-                                        <span class="vault-badge badge-bpm">126 BPM</span>
-                                        <span class="vault-badge badge-key">F MAJOR</span>
-                                        <span class="vault-badge badge-parts">4 PARTS</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <p class="vault-track-desc" data-i18n="vault_track_5_desc">French touch disco house groove with filtered chords and vocoder funk.</p>
-                            <div class="vault-tags-row">
-                                <span class="vault-tag"><i class="fa-solid fa-compact-disc"></i> 4x4 French Kick</span>
-                                <span class="vault-tag"><i class="fa-solid fa-sliders"></i> Filter Chords</span>
-                                <span class="vault-tag"><i class="fa-solid fa-robot"></i> Daft Vocoder</span>
-                            </div>
+                            <div class="vault-card-header"><div class="vault-track-num">05</div><div class="vault-track-info"><h4 data-i18n="vault_track_5_title">DAFT CYBER REVOLUTION</h4><div class="vault-badges-row"><span class="vault-badge badge-genre">🚀 FRENCH HOUSE</span><span class="vault-badge badge-bpm">126 BPM</span><span class="vault-badge badge-key">F DORIAN</span></div></div></div>
+                            <p class="vault-track-desc" data-i18n="vault_track_5_desc">French touch disco house groove with pumping sidechain, filtered Rhodes chords and Acid 303 bass.</p>
+                            <div class="vault-tags-row"><span class="vault-tag">909 French Kick</span><span class="vault-tag">Acid 303</span><span class="vault-tag">Filter Funk</span></div>
                             <div class="vault-actions-row">
-                                <button type="button" class="action-btn-glow btn-vault-preview" data-vault-id="5">
-                                    <i class="fa-solid fa-play"></i> <span data-i18n="btn_preview_vault_song">▶ PREVIEW</span>
-                                </button>
-                                <button type="button" class="action-btn-glow btn-vault-load" data-vault-id="5" style="background:linear-gradient(135deg, #00f260, #0575e6); color:#050714; font-weight:800;">
-                                    <i class="fa-solid fa-bolt"></i> <span data-i18n="btn_load_vault_song">⚡ LOAD TO STUDIO</span>
-                                </button>
-                                <button type="button" class="action-btn-glow btn-vault-sync" data-vault-id="5" style="background:linear-gradient(135deg, #ff007f, #7928ca); color:#fff; font-size:0.72rem;">
-                                    <i class="fa-solid fa-clapperboard"></i> <span data-i18n="btn_sync_vault_intro">🎬 SYNC TO 3D ARENA</span>
-                                </button>
+                                <button type="button" class="action-btn-glow btn-vault-preview" data-vault-id="5"><i class="fa-solid fa-play"></i> <span data-i18n="btn_preview_vault_song">▶ PREVIEW</span></button>
+                                <button type="button" class="action-btn-glow btn-vault-load" data-vault-id="5" style="background:linear-gradient(135deg, #00f260, #0575e6); color:#050714; font-weight:800;"><i class="fa-solid fa-bolt"></i> <span data-i18n="btn_load_vault_song">⚡ LOAD</span></button>
+                                <button type="button" class="action-btn-glow btn-vault-sync" data-vault-id="5" style="background:linear-gradient(135deg, #ff007f, #7928ca); color:#fff; font-size:0.72rem;"><i class="fa-solid fa-clapperboard"></i> 3D SYNC</button>
                             </div>
                         </div>
 
-                        <!-- Track 6: Deep Cosmic Odyssey -->
                         <div class="vault-track-card" data-vault-id="6">
-                            <div class="vault-card-header">
-                                <div class="vault-track-num">06</div>
-                                <div class="vault-track-info">
-                                    <h4 data-i18n="vault_track_6_title">DEEP COSMIC ODYSSEY</h4>
-                                    <div class="vault-badges-row">
-                                        <span class="vault-badge badge-genre">🌌 CINEMATIC SF</span>
-                                        <span class="vault-badge badge-bpm">92 BPM</span>
-                                        <span class="vault-badge badge-key">G MINOR</span>
-                                        <span class="vault-badge badge-parts">4 PARTS</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <p class="vault-track-desc" data-i18n="vault_track_6_desc">Ethereal space ambient odyssey with deep sub bass and celestial AI siren.</p>
-                            <div class="vault-tags-row">
-                                <span class="vault-tag"><i class="fa-solid fa-water"></i> Deep Sub Drone</span>
-                                <span class="vault-tag"><i class="fa-solid fa-meteor"></i> Cosmic Arps</span>
-                                <span class="vault-tag"><i class="fa-solid fa-microphone-lines"></i> Angel Siren</span>
-                            </div>
+                            <div class="vault-card-header"><div class="vault-track-num">06</div><div class="vault-track-info"><h4 data-i18n="vault_track_6_title">DEEP COSMIC ODYSSEY</h4><div class="vault-badges-row"><span class="vault-badge badge-genre">🌌 CINEMATIC SF</span><span class="vault-badge badge-bpm">92 BPM</span><span class="vault-badge badge-key">G DORIAN</span></div></div></div>
+                            <p class="vault-track-desc" data-i18n="vault_track_6_desc">Ethereal sci-fi odyssey with deep Reese sub drones, cosmic hall reverb and crystalline plucks.</p>
+                            <div class="vault-tags-row"><span class="vault-tag">Hall Reverb</span><span class="vault-tag">Cosmic Pads</span><span class="vault-tag">Crystalline Pluck</span></div>
                             <div class="vault-actions-row">
-                                <button type="button" class="action-btn-glow btn-vault-preview" data-vault-id="6">
-                                    <i class="fa-solid fa-play"></i> <span data-i18n="btn_preview_vault_song">▶ PREVIEW</span>
-                                </button>
-                                <button type="button" class="action-btn-glow btn-vault-load" data-vault-id="6" style="background:linear-gradient(135deg, #00f260, #0575e6); color:#050714; font-weight:800;">
-                                    <i class="fa-solid fa-bolt"></i> <span data-i18n="btn_load_vault_song">⚡ LOAD TO STUDIO</span>
-                                </button>
-                                <button type="button" class="action-btn-glow btn-vault-sync" data-vault-id="6" style="background:linear-gradient(135deg, #ff007f, #7928ca); color:#fff; font-size:0.72rem;">
-                                    <i class="fa-solid fa-clapperboard"></i> <span data-i18n="btn_sync_vault_intro">🎬 SYNC TO 3D ARENA</span>
-                                </button>
+                                <button type="button" class="action-btn-glow btn-vault-preview" data-vault-id="6"><i class="fa-solid fa-play"></i> <span data-i18n="btn_preview_vault_song">▶ PREVIEW</span></button>
+                                <button type="button" class="action-btn-glow btn-vault-load" data-vault-id="6" style="background:linear-gradient(135deg, #00f260, #0575e6); color:#050714; font-weight:800;"><i class="fa-solid fa-bolt"></i> <span data-i18n="btn_load_vault_song">⚡ LOAD</span></button>
+                                <button type="button" class="action-btn-glow btn-vault-sync" data-vault-id="6" style="background:linear-gradient(135deg, #ff007f, #7928ca); color:#fff; font-size:0.72rem;"><i class="fa-solid fa-clapperboard"></i> 3D SYNC</button>
                             </div>
                         </div>
-                    
-                        <!-- Track 7: Rio Cyber Ghost -->
+
                         <div class="vault-track-card" data-vault-id="7">
-                            <div class="vault-card-header">
-                                <div class="vault-track-num">07</div>
-                                <div class="vault-track-info">
-                                    <h4 data-i18n="vault_track_7_title">RIO CYBER GHOST</h4>
-                                    <div class="vault-badges-row">
-                                        <span class="vault-badge badge-genre">🥋 BRAZILIAN PHONK</span>
-                                        <span class="vault-badge badge-bpm">138 BPM</span>
-                                        <span class="vault-badge badge-key">A MINOR</span>
-                                        <span class="vault-badge badge-parts">4 PARTS</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <p class="vault-track-desc" data-i18n="vault_track_7_desc">Viral Brazilian Phonk with ultra-distorted 808 sub bass, aggressive cowbell montagem, and drift slides.</p>
-                            <div class="vault-tags-row">
-                                <span class="vault-tag"><i class="fa-solid fa-drum"></i> 808 Montagem</span>
-                                <span class="vault-tag"><i class="fa-solid fa-bell"></i> Phonk Bell Roll</span>
-                                <span class="vault-tag"><i class="fa-solid fa-fire"></i> Viral Drift</span>
-                            </div>
+                            <div class="vault-card-header"><div class="vault-track-num">07</div><div class="vault-track-info"><h4 data-i18n="vault_track_7_title">RIO CYBER GHOST</h4><div class="vault-badges-row"><span class="vault-badge badge-genre">🥋 BRAZILIAN PHONK</span><span class="vault-badge badge-bpm">138 BPM</span><span class="vault-badge badge-key">A MINOR</span></div></div></div>
+                            <p class="vault-track-desc" data-i18n="vault_track_7_desc">High-energy Brazilian Phonk with distorted 808 sub glide, aggressive cowbell montagem and punch.</p>
+                            <div class="vault-tags-row"><span class="vault-tag">808 Montagem</span><span class="vault-tag">Phonk Bell</span><span class="vault-tag">Club Sub</span></div>
                             <div class="vault-actions-row">
-                                <button type="button" class="action-btn-glow btn-vault-preview" data-vault-id="7">
-                                    <i class="fa-solid fa-play"></i> <span data-i18n="btn_preview_vault_song">▶ PREVIEW</span>
-                                </button>
-                                <button type="button" class="action-btn-glow btn-vault-load" data-vault-id="7" style="background:linear-gradient(135deg, #00f260, #0575e6); color:#050714; font-weight:800;">
-                                    <i class="fa-solid fa-bolt"></i> <span data-i18n="btn_load_vault_song">⚡ LOAD TO STUDIO</span>
-                                </button>
-                                <button type="button" class="action-btn-glow btn-vault-sync" data-vault-id="7" style="background:linear-gradient(135deg, #ff007f, #7928ca); color:#fff; font-size:0.72rem;">
-                                    <i class="fa-solid fa-clapperboard"></i> <span data-i18n="btn_sync_vault_intro">🎬 SYNC TO 3D ARENA</span>
-                                </button>
+                                <button type="button" class="action-btn-glow btn-vault-preview" data-vault-id="7"><i class="fa-solid fa-play"></i> <span data-i18n="btn_preview_vault_song">▶ PREVIEW</span></button>
+                                <button type="button" class="action-btn-glow btn-vault-load" data-vault-id="7" style="background:linear-gradient(135deg, #00f260, #0575e6); color:#050714; font-weight:800;"><i class="fa-solid fa-bolt"></i> <span data-i18n="btn_load_vault_song">⚡ LOAD</span></button>
+                                <button type="button" class="action-btn-glow btn-vault-sync" data-vault-id="7" style="background:linear-gradient(135deg, #ff007f, #7928ca); color:#fff; font-size:0.72rem;"><i class="fa-solid fa-clapperboard"></i> 3D SYNC</button>
                             </div>
                         </div>
 
-                        <!-- Track 8: Quantum Singularity -->
                         <div class="vault-track-card" data-vault-id="8">
-                            <div class="vault-card-header">
-                                <div class="vault-track-num">08</div>
-                                <div class="vault-track-info">
-                                    <h4 data-i18n="vault_track_8_title">QUANTUM SINGULARITY</h4>
-                                    <div class="vault-badges-row">
-                                        <span class="vault-badge badge-genre">🌌 INTERSTELLAR BASS</span>
-                                        <span class="vault-badge badge-bpm">112 BPM</span>
-                                        <span class="vault-badge badge-key">D MINOR</span>
-                                        <span class="vault-badge badge-parts">4 PARTS</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <p class="vault-track-desc" data-i18n="vault_track_8_desc">Hans Zimmer inspired interstellar cinematic bass with ticking clock build and colossal sub-gravity drop.</p>
-                            <div class="vault-tags-row">
-                                <span class="vault-tag"><i class="fa-solid fa-clock"></i> Ticking Relativism</span>
-                                <span class="vault-tag"><i class="fa-solid fa-water"></i> Gravitational Sub</span>
-                                <span class="vault-tag"><i class="fa-solid fa-atom"></i> Zimmer Drop</span>
-                            </div>
+                            <div class="vault-card-header"><div class="vault-track-num">08</div><div class="vault-track-info"><h4 data-i18n="vault_track_8_title">QUANTUM SINGULARITY</h4><div class="vault-badges-row"><span class="vault-badge badge-genre">🌌 INTERSTELLAR</span><span class="vault-badge badge-bpm">112 BPM</span><span class="vault-badge badge-key">D HARM. MINOR</span></div></div></div>
+                            <p class="vault-track-desc" data-i18n="vault_track_8_desc">Interstellar cinematic bass with dramatic harmonic minor motifs and colossal sub-gravity drop.</p>
+                            <div class="vault-tags-row"><span class="vault-tag">IMAX Space</span><span class="vault-tag">Sub Impact</span><span class="vault-tag">Analog Choir</span></div>
                             <div class="vault-actions-row">
-                                <button type="button" class="action-btn-glow btn-vault-preview" data-vault-id="8">
-                                    <i class="fa-solid fa-play"></i> <span data-i18n="btn_preview_vault_song">▶ PREVIEW</span>
-                                </button>
-                                <button type="button" class="action-btn-glow btn-vault-load" data-vault-id="8" style="background:linear-gradient(135deg, #00f260, #0575e6); color:#050714; font-weight:800;">
-                                    <i class="fa-solid fa-bolt"></i> <span data-i18n="btn_load_vault_song">⚡ LOAD TO STUDIO</span>
-                                </button>
-                                <button type="button" class="action-btn-glow btn-vault-sync" data-vault-id="8" style="background:linear-gradient(135deg, #ff007f, #7928ca); color:#fff; font-size:0.72rem;">
-                                    <i class="fa-solid fa-clapperboard"></i> <span data-i18n="btn_sync_vault_intro">🎬 SYNC TO 3D ARENA</span>
-                                </button>
+                                <button type="button" class="action-btn-glow btn-vault-preview" data-vault-id="8"><i class="fa-solid fa-play"></i> <span data-i18n="btn_preview_vault_song">▶ PREVIEW</span></button>
+                                <button type="button" class="action-btn-glow btn-vault-load" data-vault-id="8" style="background:linear-gradient(135deg, #00f260, #0575e6); color:#050714; font-weight:800;"><i class="fa-solid fa-bolt"></i> <span data-i18n="btn_load_vault_song">⚡ LOAD</span></button>
+                                <button type="button" class="action-btn-glow btn-vault-sync" data-vault-id="8" style="background:linear-gradient(135deg, #ff007f, #7928ca); color:#fff; font-size:0.72rem;"><i class="fa-solid fa-clapperboard"></i> 3D SYNC</button>
                             </div>
                         </div>
 
-                        <!-- Track 9: Neural Override -->
                         <div class="vault-track-card" data-vault-id="9">
-                            <div class="vault-card-header">
-                                <div class="vault-track-num">09</div>
-                                <div class="vault-track-info">
-                                    <h4 data-i18n="vault_track_9_title">NEURAL OVERRIDE</h4>
-                                    <div class="vault-badges-row">
-                                        <span class="vault-badge badge-genre">🌆 MIDTEMPO BASS</span>
-                                        <span class="vault-badge badge-bpm">100 BPM</span>
-                                        <span class="vault-badge badge-key">E MINOR</span>
-                                        <span class="vault-badge badge-parts">4 PARTS</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <p class="vault-track-desc" data-i18n="vault_track_9_desc">Hypnotic 100 BPM midtempo cyberpunk groove with crushing industrial growls and glitch laser stabs.</p>
-                            <div class="vault-tags-row">
-                                <span class="vault-tag"><i class="fa-solid fa-industry"></i> Industrial Growl</span>
-                                <span class="vault-tag"><i class="fa-solid fa-burst"></i> Cyber Glitch</span>
-                                <span class="vault-tag"><i class="fa-solid fa-headphones"></i> Rezz Pulse</span>
-                            </div>
+                            <div class="vault-card-header"><div class="vault-track-num">09</div><div class="vault-track-info"><h4 data-i18n="vault_track_9_title">NEURAL OVERRIDE</h4><div class="vault-badges-row"><span class="vault-badge badge-genre">🎛️ MIDTEMPO TECHNO</span><span class="vault-badge badge-bpm">100 BPM</span><span class="vault-badge badge-key">E PHRYGIAN</span></div></div></div>
+                            <p class="vault-track-desc" data-i18n="vault_track_9_desc">Hypnotic 100 BPM midtempo cyberpunk groove with squelchy Acid 303 bass and 909 punch.</p>
+                            <div class="vault-tags-row"><span class="vault-tag">Acid 303</span><span class="vault-tag">909 Kit</span><span class="vault-tag">Midtempo Pulse</span></div>
                             <div class="vault-actions-row">
-                                <button type="button" class="action-btn-glow btn-vault-preview" data-vault-id="9">
-                                    <i class="fa-solid fa-play"></i> <span data-i18n="btn_preview_vault_song">▶ PREVIEW</span>
-                                </button>
-                                <button type="button" class="action-btn-glow btn-vault-load" data-vault-id="9" style="background:linear-gradient(135deg, #00f260, #0575e6); color:#050714; font-weight:800;">
-                                    <i class="fa-solid fa-bolt"></i> <span data-i18n="btn_load_vault_song">⚡ LOAD TO STUDIO</span>
-                                </button>
-                                <button type="button" class="action-btn-glow btn-vault-sync" data-vault-id="9" style="background:linear-gradient(135deg, #ff007f, #7928ca); color:#fff; font-size:0.72rem;">
-                                    <i class="fa-solid fa-clapperboard"></i> <span data-i18n="btn_sync_vault_intro">🎬 SYNC TO 3D ARENA</span>
-                                </button>
+                                <button type="button" class="action-btn-glow btn-vault-preview" data-vault-id="9"><i class="fa-solid fa-play"></i> <span data-i18n="btn_preview_vault_song">▶ PREVIEW</span></button>
+                                <button type="button" class="action-btn-glow btn-vault-load" data-vault-id="9" style="background:linear-gradient(135deg, #00f260, #0575e6); color:#050714; font-weight:800;"><i class="fa-solid fa-bolt"></i> <span data-i18n="btn_load_vault_song">⚡ LOAD</span></button>
+                                <button type="button" class="action-btn-glow btn-vault-sync" data-vault-id="9" style="background:linear-gradient(135deg, #ff007f, #7928ca); color:#fff; font-size:0.72rem;"><i class="fa-solid fa-clapperboard"></i> 3D SYNC</button>
                             </div>
                         </div>
 
-                        <!-- Track 10: Supersonic Night Run -->
                         <div class="vault-track-card" data-vault-id="10">
-                            <div class="vault-card-header">
-                                <div class="vault-track-num">10</div>
-                                <div class="vault-track-info">
-                                    <h4 data-i18n="vault_track_10_title">SUPERSONIC NIGHT RUN</h4>
-                                    <div class="vault-badges-row">
-                                        <span class="vault-badge badge-genre">🏎️ INITIAL EUROBEAT</span>
-                                        <span class="vault-badge badge-bpm">156 BPM</span>
-                                        <span class="vault-badge badge-key">C MAJOR</span>
-                                        <span class="vault-badge badge-parts">4 PARTS</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <p class="vault-track-desc" data-i18n="vault_track_10_desc">High-octane anime Eurobeat with fast 156 BPM cascades, soaring brass leads, and midnight energy.</p>
-                            <div class="vault-tags-row">
-                                <span class="vault-tag"><i class="fa-solid fa-gauge-high"></i> 156 Eurobeat</span>
-                                <span class="vault-tag"><i class="fa-solid fa-forward"></i> Anime Cascade</span>
-                                <span class="vault-tag"><i class="fa-solid fa-car-side"></i> Togue Drift</span>
-                            </div>
+                            <div class="vault-card-header"><div class="vault-track-num">10</div><div class="vault-track-info"><h4 data-i18n="vault_track_10_title">SUPERSONIC NIGHT RUN</h4><div class="vault-badges-row"><span class="vault-badge badge-genre">🏎️ EUROBEAT</span><span class="vault-badge badge-bpm">156 BPM</span><span class="vault-badge badge-key">C MAJOR</span></div></div></div>
+                            <p class="vault-track-desc" data-i18n="vault_track_10_desc">High-octane anime Eurobeat with fast 156 BPM SuperSaw cascades and midnight energy.</p>
+                            <div class="vault-tags-row"><span class="vault-tag">156 Eurobeat</span><span class="vault-tag">SuperSaw Arp</span><span class="vault-tag">80s Gated Kit</span></div>
                             <div class="vault-actions-row">
-                                <button type="button" class="action-btn-glow btn-vault-preview" data-vault-id="10">
-                                    <i class="fa-solid fa-play"></i> <span data-i18n="btn_preview_vault_song">▶ PREVIEW</span>
-                                </button>
-                                <button type="button" class="action-btn-glow btn-vault-load" data-vault-id="10" style="background:linear-gradient(135deg, #00f260, #0575e6); color:#050714; font-weight:800;">
-                                    <i class="fa-solid fa-bolt"></i> <span data-i18n="btn_load_vault_song">⚡ LOAD TO STUDIO</span>
-                                </button>
-                                <button type="button" class="action-btn-glow btn-vault-sync" data-vault-id="10" style="background:linear-gradient(135deg, #ff007f, #7928ca); color:#fff; font-size:0.72rem;">
-                                    <i class="fa-solid fa-clapperboard"></i> <span data-i18n="btn_sync_vault_intro">🎬 SYNC TO 3D ARENA</span>
-                                </button>
+                                <button type="button" class="action-btn-glow btn-vault-preview" data-vault-id="10"><i class="fa-solid fa-play"></i> <span data-i18n="btn_preview_vault_song">▶ PREVIEW</span></button>
+                                <button type="button" class="action-btn-glow btn-vault-load" data-vault-id="10" style="background:linear-gradient(135deg, #00f260, #0575e6); color:#050714; font-weight:800;"><i class="fa-solid fa-bolt"></i> <span data-i18n="btn_load_vault_song">⚡ LOAD</span></button>
+                                <button type="button" class="action-btn-glow btn-vault-sync" data-vault-id="10" style="background:linear-gradient(135deg, #ff007f, #7928ca); color:#fff; font-size:0.72rem;"><i class="fa-solid fa-clapperboard"></i> 3D SYNC</button>
                             </div>
                         </div>
 
-                        <!-- Track 11: Gotham Protocol -->
                         <div class="vault-track-card" data-vault-id="11">
-                            <div class="vault-card-header">
-                                <div class="vault-track-num">11</div>
-                                <div class="vault-track-info">
-                                    <h4 data-i18n="vault_track_11_title">GOTHAM PROTOCOL</h4>
-                                    <div class="vault-badges-row">
-                                        <span class="vault-badge badge-genre">🏙️ CYBER DRILL 2088</span>
-                                        <span class="vault-badge badge-bpm">142 BPM</span>
-                                        <span class="vault-badge badge-key">G MINOR</span>
-                                        <span class="vault-badge badge-parts">4 PARTS</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <p class="vault-track-desc" data-i18n="vault_track_11_desc">Futuristic dark cyber drill with sliding 808 sub bends, syncopated ghost snares, and ominous bells.</p>
-                            <div class="vault-tags-row">
-                                <span class="vault-tag"><i class="fa-solid fa-arrow-trend-up"></i> Sliding 808 Glide</span>
-                                <span class="vault-tag"><i class="fa-solid fa-ghost"></i> Ghost Drill Snare</span>
-                                <span class="vault-tag"><i class="fa-solid fa-city"></i> Dark Syndicate</span>
-                            </div>
+                            <div class="vault-card-header"><div class="vault-track-num">11</div><div class="vault-track-info"><h4 data-i18n="vault_track_11_title">GOTHAM PROTOCOL</h4><div class="vault-badges-row"><span class="vault-badge badge-genre">🏙️ CYBER TRAP</span><span class="vault-badge badge-bpm">142 BPM</span><span class="vault-badge badge-key">G HARM. MINOR</span></div></div></div>
+                            <p class="vault-track-desc" data-i18n="vault_track_11_desc">Futuristic dark trap &amp; drill with 808 sub glide, snappy trap hi-hat accents and ominous plucks.</p>
+                            <div class="vault-tags-row"><span class="vault-tag">808 Glide</span><span class="vault-tag">Trap Hi-Hats</span><span class="vault-tag">Dark Pluck</span></div>
                             <div class="vault-actions-row">
-                                <button type="button" class="action-btn-glow btn-vault-preview" data-vault-id="11">
-                                    <i class="fa-solid fa-play"></i> <span data-i18n="btn_preview_vault_song">▶ PREVIEW</span>
-                                </button>
-                                <button type="button" class="action-btn-glow btn-vault-load" data-vault-id="11" style="background:linear-gradient(135deg, #00f260, #0575e6); color:#050714; font-weight:800;">
-                                    <i class="fa-solid fa-bolt"></i> <span data-i18n="btn_load_vault_song">⚡ LOAD TO STUDIO</span>
-                                </button>
-                                <button type="button" class="action-btn-glow btn-vault-sync" data-vault-id="11" style="background:linear-gradient(135deg, #ff007f, #7928ca); color:#fff; font-size:0.72rem;">
-                                    <i class="fa-solid fa-clapperboard"></i> <span data-i18n="btn_sync_vault_intro">🎬 SYNC TO 3D ARENA</span>
-                                </button>
+                                <button type="button" class="action-btn-glow btn-vault-preview" data-vault-id="11"><i class="fa-solid fa-play"></i> <span data-i18n="btn_preview_vault_song">▶ PREVIEW</span></button>
+                                <button type="button" class="action-btn-glow btn-vault-load" data-vault-id="11" style="background:linear-gradient(135deg, #00f260, #0575e6); color:#050714; font-weight:800;"><i class="fa-solid fa-bolt"></i> <span data-i18n="btn_load_vault_song">⚡ LOAD</span></button>
+                                <button type="button" class="action-btn-glow btn-vault-sync" data-vault-id="11" style="background:linear-gradient(135deg, #ff007f, #7928ca); color:#fff; font-size:0.72rem;"><i class="fa-solid fa-clapperboard"></i> 3D SYNC</button>
                             </div>
                         </div>
 
-                        <!-- Track 12: Katana of Light -->
                         <div class="vault-track-card" data-vault-id="12">
-                            <div class="vault-card-header">
-                                <div class="vault-track-num">12</div>
-                                <div class="vault-track-info">
-                                    <h4 data-i18n="vault_track_12_title">KATANA OF LIGHT</h4>
-                                    <div class="vault-badges-row">
-                                        <span class="vault-badge badge-genre">⚔️ SAMURAI DUBSTEP</span>
-                                        <span class="vault-badge badge-bpm">130 BPM</span>
-                                        <span class="vault-badge badge-key">D MINOR</span>
-                                        <span class="vault-badge badge-parts">4 PARTS</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <p class="vault-track-desc" data-i18n="vault_track_12_desc">Cyber Samurai trap with ancient Japanese koto melodies crashing into heavyweight dubstep bass growls.</p>
-                            <div class="vault-tags-row">
-                                <span class="vault-tag"><i class="fa-solid fa-fan"></i> Koto Pentatonic</span>
-                                <span class="vault-tag"><i class="fa-solid fa-volume-high"></i> Cyber Wobble</span>
-                                <span class="vault-tag"><i class="fa-solid fa-hand-fist"></i> Shogun Drop</span>
-                            </div>
+                            <div class="vault-card-header"><div class="vault-track-num">12</div><div class="vault-track-info"><h4 data-i18n="vault_track_12_title">KATANA OF LIGHT</h4><div class="vault-badges-row"><span class="vault-badge badge-genre">⚔️ SAMURAI CYBER</span><span class="vault-badge badge-bpm">130 BPM</span><span class="vault-badge badge-key">D JAPANESE</span></div></div></div>
+                            <p class="vault-track-desc" data-i18n="vault_track_12_desc">Japanese Hirajoshi koto melodies crashing into double-kick industrial metal drums and Reese bass.</p>
+                            <div class="vault-tags-row"><span class="vault-tag">Koto Hirajoshi</span><span class="vault-tag">Double Kick</span><span class="vault-tag">Reese Growl</span></div>
                             <div class="vault-actions-row">
-                                <button type="button" class="action-btn-glow btn-vault-preview" data-vault-id="12">
-                                    <i class="fa-solid fa-play"></i> <span data-i18n="btn_preview_vault_song">▶ PREVIEW</span>
-                                </button>
-                                <button type="button" class="action-btn-glow btn-vault-load" data-vault-id="12" style="background:linear-gradient(135deg, #00f260, #0575e6); color:#050714; font-weight:800;">
-                                    <i class="fa-solid fa-bolt"></i> <span data-i18n="btn_load_vault_song">⚡ LOAD TO STUDIO</span>
-                                </button>
-                                <button type="button" class="action-btn-glow btn-vault-sync" data-vault-id="12" style="background:linear-gradient(135deg, #ff007f, #7928ca); color:#fff; font-size:0.72rem;">
-                                    <i class="fa-solid fa-clapperboard"></i> <span data-i18n="btn_sync_vault_intro">🎬 SYNC TO 3D ARENA</span>
-                                </button>
+                                <button type="button" class="action-btn-glow btn-vault-preview" data-vault-id="12"><i class="fa-solid fa-play"></i> <span data-i18n="btn_preview_vault_song">▶ PREVIEW</span></button>
+                                <button type="button" class="action-btn-glow btn-vault-load" data-vault-id="12" style="background:linear-gradient(135deg, #00f260, #0575e6); color:#050714; font-weight:800;"><i class="fa-solid fa-bolt"></i> <span data-i18n="btn_load_vault_song">⚡ LOAD</span></button>
+                                <button type="button" class="action-btn-glow btn-vault-sync" data-vault-id="12" style="background:linear-gradient(135deg, #ff007f, #7928ca); color:#fff; font-size:0.72rem;"><i class="fa-solid fa-clapperboard"></i> 3D SYNC</button>
                             </div>
                         </div>
                     </div>
 
-                    <!-- 📁 2. MY SAVED VAULT TRACKS -->
                     <div class="vault-section-title" style="margin-top:28px;">
                         <i class="fa-solid fa-folder-open" style="color:var(--accent-cyan);"></i>
                         <span data-i18n="label_user_vault_tracks">MY SAVED VAULT TRACKS</span>
                     </div>
-
-                    <div class="vault-track-grid" id="user-vault-grid">
-                        <!-- Populated dynamically from localStorage -->
-                    </div>
+                    <div class="vault-track-grid" id="user-vault-grid"></div>
                 </div>
             </div>
         </section>
@@ -1622,11 +1395,13 @@
     <!-- 🔔 FLOATING TOAST NOTIFICATION -->
     <div id="toast-container" class="toast-container"></div>
 
-    <script src="i18n.js?v=58"></script>
-    <script src="speakGenerator.js"></script>
-    <script src="intro-creator.js?v=58"></script>
-    <script src="beat-maker.js?v=58"></script>
-    <script src="app.js?v=58"></script>
+    <script src="i18n.js?v=60"></script>
+    <script src="intro-creator.js?v=60"></script>
+    <script src="js/beat-synth-engine.js?v=60"></script>
+    <script src="js/beat-vault-presets.js?v=60"></script>
+    <script src="js/beat-exporters.js?v=60"></script>
+    <script src="beat-maker.js?v=60"></script>
+    <script src="app.js?v=60"></script>
     <!-- MOBILE BOTTOM NAVIGATION (Smartphones & Tablets only) -->
     <nav class="cyber-mobile-nav" id="cyber-mobile-nav">
         <button type="button" class="cyber-mob-btn active" id="cyber-btn-scene" onclick="switchCyberMobileView('scene')">

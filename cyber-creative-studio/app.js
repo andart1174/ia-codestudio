@@ -68,8 +68,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 genreSelect.value = 'cinematic';
                 window.beatEngine.changeGenre('cinematic');
             }
-            // Generate full radio-ready hit song progression
-            window.beatEngine.generateCompleteHitSong();
+            // Generate full radio-ready cinematic hit song progression
+            window.beatEngine.generateCompleteHitSong('cinematic');
             // Start playback
             if (!window.beatEngine.isPlaying) {
                 window.beatEngine.play();
