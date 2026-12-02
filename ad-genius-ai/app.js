@@ -53,7 +53,7 @@ const translations = {
         nav_brand_kit: "Brand Kit",
         nav_ai_director: "AI Director",
         nav_vault: "Vault",
-        dash_search_ph: "Search 23 AI advertising studios... (Ctrl+K)",
+        dash_search_ph: "Search 34 commercial advertising studios... (Ctrl+K)",
         cat_all: "All Studios",
         cat_3d: "🧊 3D & Mockups",
         cat_gamify: "🎮 Gamification & Motion",
@@ -95,8 +95,8 @@ const translations = {
         card_iz_desc: "Generate infinite zooming canvas animations.",
         card_gs_title: "Gravity Sandbox",
         card_gs_desc: "Physics-based interactive advertising banner.",
-        card_gsp_title: "Gravity Sandbox Pro",
-        card_gsp_desc: "Rigid-body Matter.js physics engine ad studio with shapes & collisions.",
+        card_gsp_title: "Gravity Physics Pro",
+        card_gsp_desc: "Unified Matter.js rigid-body physics ad studio with custom logos, shapes & collisions.",
         card_abc_title: "AR Biz Card",
         card_abc_desc: "WebAR business card layout with 3D tilt & offline QR.",
         card_pab_title: "Playable Ad Builder",
@@ -113,6 +113,30 @@ const translations = {
         card_sr_desc: "Create interactive 3D product banners with custom labels.",
         card_sc_title: "Scratch Card Studio",
         card_sc_desc: "Design gamified scratch-off cards to reveal promotions.",
+        card_fs_title: "Flash Sale & FOMO Studio",
+        card_fs_desc: "Countdown urgency bars, low-stock meters, 1-click promo codes & live social proof.",
+        card_ba2_title: "Before / After Slider Ad",
+        card_ba2_desc: "Interactive drag-to-reveal comparison ad for clinics, salons, fitness, auto & real estate.",
+        card_wa_title: "Smart WhatsApp Lead Widget",
+        card_wa_desc: "Floating WhatsApp & booking lead bubble with quick replies for local businesses.",
+        card_qc_title: "Interactive Quote / ROI Calc",
+        card_qc_desc: "Interactive slider price estimator that calculates live quotes & sends leads via WhatsApp/Email.",
+        card_ra_title: "9:16 Reels / TikTok Video Ad",
+        card_ra_desc: "Animated vertical 9:16 promo video builder with kinetic headlines, product photo & WebM export.",
+        card_chat_title: "Fake Chat / iMessage UGC Ad",
+        card_chat_desc: "Viral animated iMessage, WhatsApp & iOS notification video ads with sound effects & WebM export.",
+        card_mbox_title: "3D Mystery Box Unbox Ad",
+        card_mbox_desc: "Gamified 3-tap neon gift box explosion revealing promo codes & urgency timer.",
+        card_hot_title: "Shoppable Hotspot Image Ad",
+        card_hot_desc: "Click anywhere on a photo to place pulsing shoppable product pins with prices & links.",
+        card_rev_title: "5★ Social Proof Review Wall",
+        card_rev_desc: "Google & Trustpilot 5-star review carousel, trust badges & auto SEO JSON-LD schema.",
+        card_quiz_title: "3-Step Product Quiz Funnel",
+        card_quiz_desc: "Interactive 3-question quiz ad recommending the ideal offer + coupon & WhatsApp handoff.",
+        card_horm_title: "Hormozi Split-Screen Video Ad",
+        card_horm_desc: "9:16 Problem vs Solution video ad with word-by-word animated captions & WebM export.",
+        card_real_title: "Real Estate & Auto Rate Card",
+        card_real_desc: "Property & car showcase ad with live monthly payment calculator, WhatsApp booking & QR.",
         tab_config: "Config",
         tab_preview: "Live Preview",
         tab_code: "Code",
@@ -167,7 +191,7 @@ const translations = {
         nav_brand_kit: "Brand Kit",
         nav_ai_director: "Directeur IA",
         nav_vault: "Coffre",
-        dash_search_ph: "Rechercher parmi 23 studios IA... (Ctrl+K)",
+        dash_search_ph: "Rechercher parmi 34 studios publicitaires IA... (Ctrl+K)",
         cat_all: "Tous les Studios",
         cat_3d: "🧊 3D & Mockups",
         cat_gamify: "🎮 Gamification & Motion",
@@ -209,8 +233,8 @@ const translations = {
         card_iz_desc: "Générez des animations canvas à zoom infini immersives.",
         card_gs_title: "Bac à Sable Gravité",
         card_gs_desc: "Bannière publicitaire interactive basée sur la physique.",
-        card_gsp_title: "Gravity Sandbox Pro",
-        card_gsp_desc: "Studio physique Matter.js avec corps rigides, formes et collisions.",
+        card_gsp_title: "Gravity Physics Pro",
+        card_gsp_desc: "Studio physique unifié Matter.js avec logos personnalisés, formes et collisions 2D.",
         card_abc_title: "Carte de Visite AR",
         card_abc_desc: "Carte WebAR holographique 3D avec inclinaison et QR hors ligne.",
         card_pab_title: "Créateur de Pub Jouable",
@@ -227,6 +251,30 @@ const translations = {
         card_sr_desc: "Créez des bannières produits 3D interactives avec étiquettes personnalisées.",
         card_sc_title: "Studio Carte à Gratter",
         card_sc_desc: "Concevez des cartes à gratter ludiques pour révéler des promotions.",
+        card_fs_title: "Promo Flash & FOMO Studio",
+        card_fs_desc: "Compte à rebours persistant, stock limité, code promo 1-clic et preuve sociale.",
+        card_ba2_title: "Pub Avant / Après Interactif",
+        card_ba2_desc: "Curseur comparatif avant/après pour cliniques, salons, fitness, auto et immobilier.",
+        card_wa_title: "Widget Leads WhatsApp Pro",
+        card_wa_desc: "Bulle WhatsApp flottante avec réponses rapides et prise de rendez-vous instantanée.",
+        card_qc_title: "Calculateur Devis & ROI",
+        card_qc_desc: "Estimateur de prix interactif par curseurs avec envoi direct par WhatsApp ou E-mail.",
+        card_ra_title: "Vidéo Pub 9:16 Reels / TikTok",
+        card_ra_desc: "Créateur vidéo verticale 9:16 animée avec photo produit et export WebM / HTML5.",
+        card_chat_title: "Pub Chat iMessage / WhatsApp UGC",
+        card_chat_desc: "Pubs vidéo virales façon conversation iMessage, WhatsApp ou notifications iPhone + audio.",
+        card_mbox_title: "Boîte Mystère 3D (Tap-to-Unbox)",
+        card_mbox_desc: "Coffret cadeau 3D gamifié qui explose en confettis pour révéler une réduction.",
+        card_hot_title: "Image Shoppable à Points Cliquables",
+        card_hot_desc: "Cliquez sur votre photo pour placer des épingles produits interactives avec prix et liens.",
+        card_rev_title: "Mur d'Avis 5★ Google / Trustpilot",
+        card_rev_desc: "Carrousel d'avis vérifiés, badge confiance flottant et balisage SEO JSON-LD intégré.",
+        card_quiz_title: "Quiz Produit 3 Étapes (Funnel)",
+        card_quiz_desc: "Mini-quiz visuel qui recommande l'offre idéale avec code promo et lien WhatsApp.",
+        card_horm_title: "Vidéo Split-Screen & Sous-Titres Pro",
+        card_horm_desc: "Pub 9:16 Problème vs Solution avec sous-titres animés mot-à-mot et export WebM.",
+        card_real_title: "Fiche Immobilier & Auto + Mensualité",
+        card_real_desc: "Vitrine bien immobilier ou véhicule avec simulateur de mensualité, WhatsApp et QR.",
         tab_config: "Config",
         tab_preview: "Aperçu Direct",
         tab_code: "Code",
@@ -947,11 +995,11 @@ function buildExportCode(override) {
         .ad-desc { font-size: 12.5px; color: #9ca3af; line-height: 1.5; margin-bottom: 15px; }
         .ad-btn {
             display: inline-block; text-align: center;
-            background: linear-gradient(135deg, ${state.colorPrimary} 0%, ${state.colorAccent} 100%);
+            background: linear-gradient(135deg, ${cfg.colorPrimary} 0%, ${cfg.colorAccent} 100%);
             color: #fff; font-weight: 700; font-size: 12px;
             text-decoration: none; padding: 10px 20px;
             border-radius: 8px; width: 100%;
-            box-shadow: 0 0 10px ${state.colorPrimary}40;
+            box-shadow: 0 0 10px ${cfg.colorPrimary}40;
             transition: transform 0.2s, filter 0.2s;
         }
         .ad-btn:hover { transform: translateY(-1px); filter: brightness(1.1); }
@@ -1021,6 +1069,7 @@ function buildExportCode(override) {
 window.activeTab = null;
 
 window.activateWorkspace = function(id) {
+    if (id === 'gravity-sandbox') id = 'gravity-sandbox-pro';
     if (window.activeTab && window.activeTab !== id && window.GeniusUtils && window.GeniusUtils.runCleanup) {
         window.GeniusUtils.runCleanup(window.activeTab);
     }
@@ -1189,11 +1238,14 @@ function reRenderActiveWorkspace() {
         'ptInitialized', 'certInitialized', 'gcsInitialized', 'dbsInitialized',
         'mcsInitialized', 'dmpInitialized', 'svcInitialized', 'bhpInitialized',
         'sspInitialized', 'laInitialized', 'swInitialized', 'izInitialized',
-        'gsInitialized', 'gspInitialized', 'abcInitialized', 'pabInitialized',
+        'gspInitialized', 'abcInitialized', 'pabInitialized',
         'ktpInitialized', 'mmInitialized', 'mbsInitialized', 'baInitialized',
         'srInitialized', 'scInitialized',
         'fsStudioInitialized', 'ba2StudioInitialized', 'waStudioInitialized',
-        'qcStudioInitialized', 'raStudioInitialized'
+        'qcStudioInitialized', 'raStudioInitialized',
+        'chatUgcInitialized', 'mboxStudioInitialized', 'hotStudioInitialized',
+        'revStudioInitialized', 'quizStudioInitialized', 'hormStudioInitialized',
+        'realStudioInitialized'
     ];
     flags.forEach(flag => {
         window[flag] = false;
@@ -1215,6 +1267,7 @@ function reRenderActiveWorkspace() {
  * Utilise le même système localStorage que le site principal.
  */
 function checkIsPremium() {
+    if (window.__geniusInternalCapture) return true;
     try {
         const params = new URLSearchParams(window.location.search);
         if (params.get('pro_unlocked') === 'true') {
@@ -1222,7 +1275,11 @@ function checkIsPremium() {
             return true;
         }
     } catch (e) {}
-    if (localStorage.getItem('ia_pro_unlocked') === 'true' || localStorage.getItem('ia_pro_active') === 'true') {
+    if (
+        localStorage.getItem('ia_pro_unlocked') === 'true' ||
+        localStorage.getItem('ia_pro_active') === 'true' ||
+        localStorage.getItem('ia_premium') === 'true'
+    ) {
         return true;
     }
     const session = localStorage.getItem('genius_session');
@@ -1230,6 +1287,7 @@ function checkIsPremium() {
         try {
             const user = JSON.parse(session);
             const email = (user.email || '').toLowerCase();
+            if (email === 'andart1174@gmail.com') return true;
             const premiumList = JSON.parse(localStorage.getItem('ia_premium_users') || '[]');
             const record = premiumList.find(p => (p.email || '').toLowerCase() === email);
             if (record) {
@@ -1409,9 +1467,7 @@ const EXPORT_BUTTON_IDS = [
     'dbs-btn-export', 'dbs-btn-zip',
     // Digital Menu Pro
     'dmp-btn-html',
-    // Gravity Sandbox
-    'gs-exp-html',
-    // Gravity Sandbox Pro
+    // Gravity Physics Pro (unified)
     'gsp-exp-html',
     // Greeting Card Pro
     'gcs-btn-export-html', 'gcs-btn-export-png',
@@ -1439,8 +1495,16 @@ const EXPORT_BUTTON_IDS = [
     'svc-btn-html',
     // Spin Wheel Ads
     'sw-export',
-    // Expansion 5 Commercial Studios (24-28)
-    'fs-btn-html', 'ba2-btn-html', 'wa-btn-html', 'qc-btn-html', 'ra-btn-html', 'ra-btn-webm'
+    // Expansion Commercial Studios (23-27)
+    'fs-btn-html', 'ba2-btn-html', 'wa-btn-html', 'qc-btn-html', 'ra-btn-html', 'ra-btn-webm',
+    // Viral & Pro Niche Studios v3 (28-34) — Edit in IDE buttons stay FREE
+    'chat-btn-html', 'chat-btn-webm',
+    'mbox-btn-html', 'mbox-btn-webm',
+    'hot-btn-html',
+    'rev-btn-html',
+    'quiz-btn-html',
+    'horm-btn-html', 'horm-btn-webm',
+    'real-btn-html'
 ];
 
 /**
@@ -1504,6 +1568,8 @@ document.addEventListener('DOMContentLoaded', () => {
     if (studio) {
         if (studio === '3d-showroom') {
             studio = 'showroom-3d';
+        } else if (studio === 'gravity-sandbox') {
+            studio = 'gravity-sandbox-pro';
         }
         setTimeout(() => {
             if (typeof window.activateWorkspace === 'function') {

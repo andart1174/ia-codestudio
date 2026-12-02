@@ -1,6 +1,6 @@
 /**
  * IA Code Studio — Instant Smart Ad & App Finder (100% Local · 0ms · $0 API Cost)
- * Indexes ALL 28 Ad-Genius Commercial Advertising Studios, 9 3D Marketing Lab Generators,
+ * Indexes ALL 34 Ad-Genius Commercial Advertising Studios, 9 3D Marketing Lab Generators,
  * 10 App Hub Starter Apps, 28 Studio Ultra Editable Web Apps, 6 3D Studios & 10 Free Dev Tools.
  * Every app & studio connects directly to IA Architecte Studio Pro / Ultra IDE for live code editing!
  */
@@ -18,7 +18,64 @@
       url: '/studio-3d-4d-pro/index.html?tool=clock-ultra&preset=luxury',
       ideUrl: '/studio-3d-4d-pro/index.html?tool=clock-ultra&preset=luxury&edit=1'
     },
-    // === NEW 5 HIGH-ROI COMMERCIAL AD STUDIOS (Ad-Genius 24-28) ===
+    // === NEW 7 VIRAL & HIGH-TICKET COMMERCIAL AD STUDIOS (Ad-Genius 28-34) ===
+    {
+      id: 'ad-chat-ugc', cat: 'ads', isNew: true, icon: '📱',
+      en: 'Fake Chat / iMessage & iOS Notification UGC Ad', fr: 'Pub UGC Fake Chat / iMessage & Notif iOS',
+      descEn: 'Animated iMessage, WhatsApp & iOS lockscreen notification video ads with WebM & HTML5 export.',
+      descFr: 'Pubs vidéo UGC animées style iMessage, WhatsApp & écran verrouillé iOS (WebM + HTML5).',
+      tags: 'imessage whatsapp fake chat sms notification ios lockscreen ugc tiktok reels video ad pub viral',
+      url: '/ad-genius-ai/index.html?studio=chat-ugc-ad', ideUrl: '/ad-genius-ai/index.html?studio=chat-ugc-ad&edit=1'
+    },
+    {
+      id: 'ad-mystery-box', cat: 'ads', isNew: true, icon: '🎁',
+      en: '3D Mystery Box / Tap-to-Unbox Promo Ad', fr: 'Boîte Mystère 3D (Tap-to-Unbox Promo)',
+      descEn: 'Interactive 3-tap glowing 3D gift box with confetti explosion, secret promo code & WebM video.',
+      descFr: 'Boîte cadeau 3D interactive en 3 clics avec confettis, code promo secret et vidéo WebM.',
+      tags: 'mystery box gift unbox gamified promo coupon confetti 3d ad pub ecommerce',
+      url: '/ad-genius-ai/index.html?studio=mystery-box-3d', ideUrl: '/ad-genius-ai/index.html?studio=mystery-box-3d&edit=1'
+    },
+    {
+      id: 'ad-shoppable-hotspot', cat: 'ads', isNew: true, icon: '🛍️',
+      en: 'Shoppable Hotspot Image Ad', fr: 'Image Pub Shoppable Hotspots',
+      descEn: 'Click anywhere on any lookbook or room photo to place pulsing shoppable product pins & cards.',
+      descFr: 'Cliquez sur une photo pour poser des pastilles produits interactives avec prix et lien d’achat.',
+      tags: 'shoppable hotspot tag pin lookbook fashion interior furniture ecommerce photo ad pub',
+      url: '/ad-genius-ai/index.html?studio=shoppable-hotspot', ideUrl: '/ad-genius-ai/index.html?studio=shoppable-hotspot&edit=1'
+    },
+    {
+      id: 'ad-review-wall', cat: 'ads', isNew: true, icon: '⭐',
+      en: '5-Star Google / Trustpilot Review Proof Wall', fr: 'Mur d’Avis 5★ Google / Trustpilot (SEO)',
+      descEn: 'Animated 5-star review carousel, grid & trust badge with automatic JSON-LD SEO schema.',
+      descFr: 'Carrousel, grille et badge d’avis 5★ Google/Trustpilot avec schéma SEO JSON-LD automatique.',
+      tags: 'review reviews google trustpilot 5 star testimonial social proof seo json-ld widget ad pub',
+      url: '/ad-genius-ai/index.html?studio=review-proof-wall', ideUrl: '/ad-genius-ai/index.html?studio=review-proof-wall&edit=1'
+    },
+    {
+      id: 'ad-quiz-funnel', cat: 'ads', isNew: true, icon: '🧠',
+      en: 'Interactive 3-Step Product Quiz Funnel Ad', fr: 'Quiz Produit 3 Étapes (Funnel Leads)',
+      descEn: '3-question interactive quiz funnel unlocking personalized promo codes & pre-filled WhatsApp leads.',
+      descFr: 'Quiz interactif 3 questions avec offre sur mesure, code promo et profil envoyé sur WhatsApp.',
+      tags: 'quiz funnel interactive lead magnet recommendation survey whatsapp ad pub marketing',
+      url: '/ad-genius-ai/index.html?studio=quiz-funnel-ad', ideUrl: '/ad-genius-ai/index.html?studio=quiz-funnel-ad&edit=1'
+    },
+    {
+      id: 'ad-hormozi-video', cat: 'ads', isNew: true, icon: '🔥',
+      en: 'Hormozi Split-Screen Hook & Captions 9:16 Video', fr: 'Pub Vidéo Hormozi Split-Screen 9:16',
+      descEn: 'Viral Problem vs Solution split-screen 9:16 video with word-by-word bold captions & WebM export.',
+      descFr: 'Vidéo virale 9:16 Problème vs Solution avec sous-titres animés mot-à-mot et export WebM.',
+      tags: 'hormozi captions subtitles split screen tiktok reels shorts video hook viral 9:16 ad pub',
+      url: '/ad-genius-ai/index.html?studio=hormozi-video-ad', ideUrl: '/ad-genius-ai/index.html?studio=hormozi-video-ad&edit=1'
+    },
+    {
+      id: 'ad-realty-auto', cat: 'ads', isNew: true, icon: '🏠',
+      en: 'Real Estate & Auto Showcase + Monthly Payment Calc', fr: 'Vitrine Immo & Auto + Calculateur Mensualité',
+      descEn: 'Interactive property & dealership listing card with live mortgage/loan calculator, WhatsApp & QR.',
+      descFr: 'Fiche interactive immobilier ou auto avec simulateur de mensualité, visite WhatsApp et QR code.',
+      tags: 'real estate immobilier auto car dealer mortgage loan monthly payment qr whatsapp listing ad pub',
+      url: '/ad-genius-ai/index.html?studio=realty-auto-card', ideUrl: '/ad-genius-ai/index.html?studio=realty-auto-card&edit=1'
+    },
+    // === COMMERCIAL AD STUDIOS (Ad-Genius 23-27) ===
     {
       id: 'ad-flash-sale', cat: 'ads', isNew: true, icon: '⏳',
       en: 'Flash Sale & FOMO Banner Studio', fr: 'Studio Promo Flash & FOMO',
@@ -466,10 +523,10 @@
     if (!topItems.length) {
       cardsHtml = `<div class="sf-empty">
         ${fr
-          ? 'Aucun modèle exact trouvé — ouvrez directement <strong>IA Architecte Studio Pro</strong> ou <strong>Ad-Genius (28 Studios)</strong> pour créer sur mesure !'
-          : 'No exact preset found — jump straight into <strong>IA Architecte Studio Pro</strong> or <strong>Ad-Genius (28 Studios)</strong> to customize freely!'}
+          ? 'Aucun modèle exact trouvé — ouvrez directement <strong>IA Architecte Studio Pro</strong> ou <strong>Ad-Genius (34 Studios)</strong> pour créer sur mesure !'
+          : 'No exact preset found — jump straight into <strong>IA Architecte Studio Pro</strong> or <strong>Ad-Genius (34 Studios)</strong> to customize freely!'}
         <div style="margin-top:12px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
-          <a href="/ad-genius-ai/index.html" class="sf-btn-launch" style="flex:0 1 auto;padding:9px 16px;">⚡ ${fr ? 'Ouvrir les 28 Studios Pub' : 'Browse 28 Ad Studios'}</a>
+          <a href="/ad-genius-ai/index.html" class="sf-btn-launch" style="flex:0 1 auto;padding:9px 16px;">⚡ ${fr ? 'Ouvrir les 34 Studios Pub' : 'Browse 34 Ad Studios'}</a>
           <a href="/ia-architecte-app/index.html?lang=${getLang()}" class="sf-btn-ide" style="padding:9px 16px;">💻 ${fr ? 'Ouvrir Studio Pro IDE' : 'Open Studio Pro IDE'}</a>
         </div>
       </div>`;

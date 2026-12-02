@@ -350,11 +350,93 @@
         ];
     }
 
+    function buildSixFormatCampaignFiles(cfg, fr) {
+        var brand = esc(cfg.brand || 'IA CODE STUDIO');
+        var headline = esc(cfg.headline || (fr ? 'OFFRE FLASH -30% !' : 'FLASH SALE — 30% OFF!'));
+        var sub = esc(cfg.sub || (fr ? 'Offre limitée — Profitez-en dès maintenant.' : 'Limited-time offer — Claim yours today.'));
+        var code = esc(cfg.code || 'FLASH30');
+        var oldP = esc(cfg.oldPrice || (fr ? '99€' : '$99'));
+        var newP = esc(cfg.newPrice || (fr ? '69€' : '$69'));
+        var cta = esc(cfg.cta || (fr ? 'Profiter de l\'offre →' : 'Claim Offer Now →'));
+        var url = esc(cfg.url || 'https://ia-codestudio.com');
+        var waDigits = String(cfg.phone || '33600000000').replace(/[^0-9]/g, '') || '33600000000';
+        var p = cfg.primary || '#8b5cf6';
+        var a = cfg.accent || '#ec4899';
+        var lang = fr ? 'fr' : 'en';
+        var baseHead = '<!DOCTYPE html><html lang="' + lang + '"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">';
+
+        var f1 = baseHead + '<title>' + brand + ' — 728×90 Leaderboard</title><style>*{box-sizing:border-box;margin:0;padding:0;font-family:Inter,system-ui,sans-serif}body{background:#020617;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:12px}.ad{width:728px;max-width:100%;height:90px;border-radius:14px;background:linear-gradient(115deg,#0f172a,' + p + '33,' + a + '33);border:1px solid ' + p + '88;padding:0 22px;display:flex;align-items:center;justify-content:space-between;gap:14px;color:#fff;box-shadow:0 16px 40px rgba(0,0,0,.5)}.b{font-size:10px;font-weight:900;letter-spacing:.1em;color:' + a + ';text-transform:uppercase}.t{font-size:17px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.s{font-size:12px;color:#cbd5e1}.pr{text-align:right}.old{font-size:11px;color:#94a3b8;text-decoration:line-through;display:block}.new{font-size:22px;font-weight:900;color:#34d399}.cta{padding:11px 18px;border-radius:10px;background:linear-gradient(135deg,' + p + ',' + a + ');color:#fff;text-decoration:none;font-weight:900;font-size:12px;white-space:nowrap}</style></head><body><div class="ad"><div style="min-width:0;flex:1"><div class="b">⚡ ' + brand + ' · CODE ' + code + '</div><div class="t">' + headline + '</div><div class="s">' + sub + '</div></div><div class="pr"><span class="old">' + oldP + '</span><span class="new">' + newP + '</span></div><a class="cta" href="' + url + '" target="_blank" rel="noopener">' + cta + '</a></div></body></html>';
+
+        var f2 = baseHead + '<title>' + brand + ' — 300×250 Display</title><style>*{box-sizing:border-box;margin:0;padding:0;font-family:Inter,system-ui,sans-serif}body{background:#020617;min-height:100vh;display:flex;align-items:center;justify-content:center}.ad{width:300px;height:250px;border-radius:18px;background:radial-gradient(circle at 20% 20%,' + p + '55,#0f172a 70%);border:1px solid ' + a + '66;padding:20px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.6)}.tag{align-self:center;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.1);font-size:10px;font-weight:800;color:#fde047}h2{font-size:18px;font-weight:900;line-height:1.2}.pr{display:flex;justify-content:center;align-items:baseline;gap:10px}.old{color:#94a3b8;text-decoration:line-through;font-size:14px}.new{color:#34d399;font-size:28px;font-weight:900}.cta{display:block;padding:11px;border-radius:10px;background:linear-gradient(135deg,' + p + ',' + a + ');color:#fff;text-decoration:none;font-weight:900;font-size:13px}</style></head><body><div class="ad"><span class="tag">⚡ ' + brand + ' · ' + code + '</span><div><h2>' + headline + '</h2><p style="font-size:11px;color:#cbd5e1;margin-top:6px">' + sub + '</p></div><div class="pr"><span class="old">' + oldP + '</span><span class="new">' + newP + '</span></div><a class="cta" href="' + url + '" target="_blank" rel="noopener">' + cta + '</a></div></body></html>';
+
+        var f3 = baseHead + '<title>' + brand + ' — 1:1 Social Post</title><style>*{box-sizing:border-box;margin:0;padding:0;font-family:Inter,system-ui,sans-serif}body{background:#020617;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px}.sq{width:540px;max-width:100%;aspect-ratio:1/1;border-radius:26px;background:linear-gradient(145deg,#0f172a,' + p + '38,' + a + '30);border:2px solid ' + p + '77;padding:38px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;text-align:center;box-shadow:0 28px 70px rgba(0,0,0,.65)}.pill{align-self:center;padding:7px 18px;border-radius:99px;background:rgba(255,255,255,.1);font-weight:800;font-size:12px;letter-spacing:.1em;color:#fde047}h1{font-size:2.1rem;font-weight:900;line-height:1.12}.sub{font-size:1rem;color:#cbd5e1;margin-top:10px}.code{align-self:center;padding:10px 22px;border-radius:12px;border:2px dashed ' + a + ';background:rgba(255,255,255,.06);color:#fff;font-weight:900;letter-spacing:.1em;cursor:pointer}.pr{display:flex;justify-content:center;align-items:baseline;gap:14px}.old{color:#94a3b8;text-decoration:line-through;font-size:1.3rem}.new{color:#34d399;font-size:2.8rem;font-weight:900}.cta{display:block;padding:16px;border-radius:14px;background:linear-gradient(135deg,' + p + ',' + a + ');color:#fff;text-decoration:none;font-weight:900;font-size:1.05rem}</style></head><body><div class="sq"><span class="pill">★ ' + brand + '</span><div><h1>' + headline + '</h1><p class="sub">' + sub + '</p></div><div class="pr"><span class="old">' + oldP + '</span><span class="new">' + newP + '</span></div><button class="code" onclick="if(navigator.clipboard)navigator.clipboard.writeText(\'' + code + '\');this.textContent=\'✓ COPIED: ' + code + '\'">🏷️ CODE: ' + code + '</button><a class="cta" href="' + url + '" target="_blank" rel="noopener">' + cta + '</a></div></body></html>';
+
+        var f4 = baseHead + '<title>' + brand + ' — 9:16 Reels / Story</title><style>*{box-sizing:border-box;margin:0;padding:0;font-family:Inter,system-ui,sans-serif}body{background:#020617;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px}.reel{width:360px;height:640px;border-radius:30px;background:linear-gradient(165deg,#090d16,' + p + '55,' + a + '40);border:2px solid rgba(255,255,255,.18);padding:42px 24px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;box-shadow:0 28px 70px rgba(0,0,0,.75)}.pill{padding:7px 16px;border-radius:99px;background:rgba(255,255,255,.12);font-weight:800;font-size:12px;color:#fde047}.orb{width:150px;height:150px;border-radius:34px;background:linear-gradient(135deg,' + p + ',' + a + ');display:flex;align-items:center;justify-content:center;font-size:4rem;box-shadow:0 18px 50px ' + p + '66;animation:fl 2.2s ease-in-out infinite alternate}@keyframes fl{from{transform:translateY(-9px)}to{transform:translateY(9px)}}h1{font-size:1.7rem;font-weight:900;line-height:1.15}.pr{display:flex;gap:14px;align-items:baseline;justify-content:center;margin-top:10px}.old{color:#94a3b8;text-decoration:line-through;font-size:1.1rem}.new{color:#34d399;font-size:2.3rem;font-weight:900}.cta{display:block;width:100%;padding:16px;border-radius:99px;background:linear-gradient(135deg,' + p + ',' + a + ');color:#fff;text-decoration:none;font-weight:900;font-size:1rem}</style></head><body><div class="reel"><span class="pill">🔥 ' + brand + ' · ' + code + '</span><div class="orb">⚡</div><div><h1>' + headline + '</h1><p style="font-size:.86rem;color:#cbd5e1;margin-top:8px">' + sub + '</p><div class="pr"><span class="old">' + oldP + '</span><span class="new">' + newP + '</span></div></div><a class="cta" href="' + url + '" target="_blank" rel="noopener">' + cta + '</a></div></body></html>';
+
+        var f5 = baseHead + '<title>' + brand + ' — Flash Sale FOMO Bar</title><style>*{box-sizing:border-box;margin:0;padding:0;font-family:Inter,system-ui,sans-serif}body{background:#020617;color:#fff;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:18px}.bar{width:100%;max-width:780px;background:linear-gradient(135deg,' + p + '28,' + a + '22,#0f172a);border:1px solid ' + p + '77;border-radius:20px;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.6)}.top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px}.tm{display:flex;gap:8px}.tb{background:#020617;border:1px solid rgba(255,255,255,.15);padding:7px 12px;border-radius:10px;text-align:center}.tb b{display:block;font-size:1.1rem;color:' + a + '}.tb span{font-size:10px;color:#94a3b8}.act{display:flex;gap:10px;flex-wrap:wrap}.cp{background:rgba(255,255,255,.07);border:1px dashed ' + a + ';color:#fff;padding:11px 16px;border-radius:12px;font-weight:800;cursor:pointer}.cta{flex:1;text-align:center;background:linear-gradient(135deg,' + p + ',' + a + ');color:#fff;text-decoration:none;padding:12px 20px;border-radius:12px;font-weight:900}</style></head><body><div class="bar"><div class="top"><div><div style="font-size:11px;font-weight:800;color:#fde047;margin-bottom:4px">' + brand + ' · ' + oldP + ' → ' + newP + '</div><h2 style="font-size:1.25rem;font-weight:900">' + headline + '</h2></div><div class="tm"><div class="tb"><b id="h">03</b><span>HRS</span></div><div class="tb"><b id="m">45</b><span>MIN</span></div><div class="tb"><b id="s">00</b><span>SEC</span></div></div></div><div class="act"><button class="cp" onclick="if(navigator.clipboard)navigator.clipboard.writeText(\'' + code + '\');this.textContent=\'✓ ' + code + '\'">🏷️ ' + code + '</button><a class="cta" href="' + url + '" target="_blank" rel="noopener">' + cta + '</a></div></div><script>(function(){var k="ag_kit_' + code + '",e=0;try{e=parseInt(localStorage.getItem(k)||"0",10);if(!e||e<=Date.now()){e=Date.now()+13500000;localStorage.setItem(k,String(e));}}catch(x){e=Date.now()+13500000;}function t(){var d=Math.max(0,Math.floor((e-Date.now())/1000));document.getElementById("h").textContent=String(Math.floor(d/3600)).padStart(2,"0");document.getElementById("m").textContent=String(Math.floor((d%3600)/60)).padStart(2,"0");document.getElementById("s").textContent=String(d%60).padStart(2,"0");}t();setInterval(t,1000);})();<\/script></body></html>';
+
+        var f6 = baseHead + '<title>' + brand + ' — WhatsApp Lead Widget</title><style>*{box-sizing:border-box;margin:0;padding:0;font-family:Inter,system-ui,sans-serif}body{background:#020617;color:#fff;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:18px}.box{width:340px;max-width:100%;background:#0f172a;border:1px solid rgba(255,255,255,.14);border-radius:22px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.6)}.hd{background:linear-gradient(135deg,#10b981,' + p + ');padding:18px;display:flex;align-items:center;gap:12px}.av{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;font-size:1.3rem}.bd{padding:18px;display:flex;flex-direction:column;gap:10px}.bbl{background:rgba(255,255,255,.07);border-radius:14px 14px 14px 4px;padding:12px;font-size:.86rem;line-height:1.45;color:#e2e8f0}.qb{display:block;padding:11px 14px;border-radius:11px;background:#10b98122;border:1px solid #10b98166;color:#fff;text-decoration:none;font-weight:800;font-size:.82rem}.qb:hover{background:#10b981;color:#022c22}</style></head><body><div class="box"><div class="hd"><div class="av">💬</div><div><h3 style="font-size:1rem;font-weight:900">' + brand + '</h3><p style="font-size:.75rem;opacity:.92">● Online · ' + code + '</p></div></div><div class="bd"><div class="bbl">👋 ' + headline + ' (' + newP + ') — ' + sub + '</div><a class="qb" target="_blank" rel="noopener" href="https://wa.me/' + waDigits + '?text=' + encodeURIComponent(brand + ' — ' + headline + ' (' + code + ')') + '">🔥 ' + cta + '</a><a class="qb" target="_blank" rel="noopener" href="https://wa.me/' + waDigits + '?text=' + encodeURIComponent((fr ? 'Bonjour, je souhaite un devis pour ' : 'Hi, I want more info about ') + brand) + '">💬 ' + (fr ? 'Poser une question' : 'Ask a Quick Question') + '</a></div></div></body></html>';
+
+        return {
+            '01-leaderboard-728x90.html': f1,
+            '02-display-rectangle-300x250.html': f2,
+            '03-social-post-1080x1080.html': f3,
+            '04-reels-story-1080x1920.html': f4,
+            '05-flash-sale-fomo-bar.html': f5,
+            '06-whatsapp-lead-widget.html': f6
+        };
+    }
+
+    function downloadSixFormatKitZip(cfg, fr) {
+        if (typeof window.requirePremium === 'function' && !window.checkIsPremium()) {
+            window.showPremiumModal();
+            return;
+        }
+        if (typeof JSZip === 'undefined') {
+            if (U().showToast) U().showToast(fr ? 'JSZip indisponible hors ligne.' : 'JSZip is not loaded.', 'error');
+            return;
+        }
+        var zip = new JSZip();
+        var files = buildSixFormatCampaignFiles(cfg, fr);
+        Object.keys(files).forEach(function (fname) { zip.file(fname, files[fname]); });
+        zip.file('README.txt',
+            'AD-GENIUS AI PRO — 1-CLICK 6-FORMAT FULL CAMPAIGN KIT\n' +
+            '====================================================\n' +
+            'Brand / Offer : ' + (cfg.brand || '') + ' — ' + (cfg.headline || '') + '\n' +
+            'Promo Code    : ' + (cfg.code || '') + '\n' +
+            'Pricing       : ' + (cfg.oldPrice || '') + ' -> ' + (cfg.newPrice || '') + '\n' +
+            'Target URL    : ' + (cfg.url || '') + '\n\n' +
+            'Included Ready-to-Publish HTML5 Creatives:\n' +
+            '  1. 01-leaderboard-728x90.html       (Google Display Leaderboard)\n' +
+            '  2. 02-display-rectangle-300x250.html (Display Medium Rectangle)\n' +
+            '  3. 03-social-post-1080x1080.html     (Instagram / Facebook 1:1 Post)\n' +
+            '  4. 04-reels-story-1080x1920.html     (TikTok / Reels / Shorts 9:16)\n' +
+            '  5. 05-flash-sale-fomo-bar.html       (Persistent FOMO Countdown Bar)\n' +
+            '  6. 06-whatsapp-lead-widget.html      (Branded WhatsApp Quick-Lead)\n'
+        );
+        zip.generateAsync({ type: 'blob' }).then(function (blob) {
+            U().safeDownloadBlob(blob, 'ad-genius-6format-campaign-kit.zip');
+            if (U().showToast) U().showToast(fr ? '🚀 Pack Campagne 6 Formats ZIP téléchargé !' : '🚀 6-Format Full Campaign Kit ZIP downloaded!', 'success');
+        });
+    }
+
     function openAIDirectorModal() {
         var fr = isFr();
+        var kit = getBrandKit();
         var html =
+            '<div style="background:linear-gradient(135deg,rgba(245,158,11,0.14),rgba(236,72,153,0.12));border:1px solid rgba(245,158,11,0.38);border-radius:14px;padding:14px;margin-bottom:16px;">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">' +
+            '<strong style="font-size:13.5px;color:#fde047;">🚀 ' + (fr ? '1-Click Kit Campagne Complet (6 Formats ZIP)' : '1-Click Full 6-Format Campaign Kit (ZIP)') + '</strong>' +
+            '<span style="font-size:11px;color:#cbd5e1;">728×90 · 300×250 · 1:1 · 9:16 · FOMO · WhatsApp</span>' +
+            '</div>' +
+            '<div class="gs-modal-grid" style="margin-bottom:10px;">' +
+            '<div><label>' + (fr ? 'Code Promo' : 'Promo Code') + '</label><input id="aid-kit-code" type="text" value="LAUNCH30"></div>' +
+            '<div><label>' + (fr ? 'Ancien → Nouveau Prix' : 'Old → Promo Price') + '</label><div style="display:flex;gap:6px;"><input id="aid-kit-old" type="text" value="' + (fr ? '99€' : '$99') + '" style="width:50%;"><input id="aid-kit-new" type="text" value="' + (fr ? '69€' : '$69') + '" style="width:50%;"></div></div>' +
+            '<div><label>' + (fr ? 'WhatsApp (chiffres)' : 'WhatsApp # (digits)') + '</label><input id="aid-kit-wa" type="text" value="33600000000"></div>' +
+            '<div style="display:flex;align-items:flex-end;"><button type="button" id="aid-dl-6kit" class="gs-btn-pri" style="width:100%;background:linear-gradient(135deg,#f59e0b,#ec4899);">📦 ' + (fr ? 'Générer Pack 6 Formats ZIP' : 'Export 6-Format Kit ZIP') + '</button></div>' +
+            '</div></div>' +
             '<div class="gs-modal-grid">' +
-            '<div><label>' + (fr ? 'Produit / Offre' : 'Product / Offer') + '</label><input id="aid-prod" type="text" placeholder="' + (fr ? 'Ex: Sneakers Aero X, Formation IA...' : 'e.g., Aero X Sneakers, SaaS Suite...') + '"></div>' +
+            '<div><label>' + (fr ? 'Produit / Offre' : 'Product / Offer') + '</label><input id="aid-prod" type="text" value="' + esc(kit.name) + '" placeholder="' + (fr ? 'Ex: Sneakers Aero X, Formation IA...' : 'e.g., Aero X Sneakers, SaaS Suite...') + '"></div>' +
             '<div><label>' + (fr ? 'Audience cible' : 'Target Audience') + '</label><input id="aid-aud" type="text" placeholder="' + (fr ? 'Ex: créateurs, entrepreneurs' : 'e.g., founders, gamers, shoppers') + '"></div>' +
             '<div><label>' + (fr ? 'Ton & Style' : 'Tone & Mood') + '</label><select id="aid-tone">' +
             '<option value="urgency">' + (fr ? '🔥 Urgence & Flash Sale' : '🔥 Urgency & Flash Sale') + '</option>' +
@@ -362,11 +444,33 @@
             '<option value="playful">' + (fr ? '🎉 Ludique & Viral' : '🎉 Playful & Viral') + '</option>' +
             '<option value="b2b">' + (fr ? '💼 B2B & SaaS Pro' : '💼 B2B & SaaS Authority') + '</option>' +
             '</select></div>' +
-            '<div style="display:flex;align-items:flex-end;"><button type="button" id="aid-gen" class="gs-btn-pri" style="width:100%;">✨ ' + (fr ? 'Générer 5 Campagnes IA' : 'Generate 5 AI Variants') + '</button></div>' +
+            '<div style="display:flex;align-items:flex-end;"><button type="button" id="aid-gen" class="gs-btn-sec" style="width:100%;">✨ ' + (fr ? 'Générer 5 Variantes IA' : 'Generate 5 AI Variants') + '</button></div>' +
             '</div>' +
             '<div id="aid-results" class="aid-results"></div>';
 
-        var modal = openSuiteModal('🧠 ' + (fr ? 'Directeur de Campagne IA' : 'AI Campaign Director'), html);
+        var modal = openSuiteModal('🧠 ' + (fr ? 'Directeur de Campagne IA & Kit 6 Formats' : 'AI Campaign Director & 6-Format Kit'), html);
+
+        function readKitBase() {
+            var prod = modal.querySelector('#aid-prod').value.trim() || kit.name;
+            var aud = modal.querySelector('#aid-aud').value.trim();
+            return {
+                brand: prod,
+                headline: (fr ? 'OFFRE FLASH : ' : 'FLASH DEAL: ') + prod.toUpperCase(),
+                sub: aud ? ((fr ? 'Offre exclusive pour ' : 'Exclusive offer for ') + aud) : kit.tagline,
+                code: modal.querySelector('#aid-kit-code').value.trim() || 'LAUNCH30',
+                oldPrice: modal.querySelector('#aid-kit-old').value.trim() || (fr ? '99€' : '$99'),
+                newPrice: modal.querySelector('#aid-kit-new').value.trim() || (fr ? '69€' : '$69'),
+                cta: kit.cta,
+                url: kit.url,
+                phone: modal.querySelector('#aid-kit-wa').value.trim(),
+                primary: kit.primary,
+                accent: kit.accent
+            };
+        }
+
+        modal.querySelector('#aid-dl-6kit').onclick = function () {
+            downloadSixFormatKitZip(readKitBase(), fr);
+        };
 
         function renderVariants() {
             var prod = modal.querySelector('#aid-prod').value.trim();
@@ -385,9 +489,24 @@
                     '<div class="aid-card-foot">' +
                     '<span class="aid-chip">CTA: ' + esc(v.cta) + '</span>' +
                     '<span class="aid-chip">CODE: ' + esc(v.code) + '</span>' +
-                    '<button type="button" class="gs-btn-mini" data-vidx="' + idx + '">⚡ ' + (fr ? 'Injecter dans le Studio' : 'Apply to Active Studio') + '</button>' +
+                    '<button type="button" class="gs-btn-mini" data-vzip="' + idx + '" style="background:linear-gradient(135deg,#f59e0b,#ec4899);color:#fff;border:none;">📦 6-Format ZIP</button>' +
+                    '<button type="button" class="gs-btn-mini" data-vidx="' + idx + '">⚡ ' + (fr ? 'Injecter Studio' : 'Apply Studio') + '</button>' +
                     '</div></div>';
             }).join('');
+
+            box.querySelectorAll('[data-vzip]').forEach(function (btn) {
+                btn.onclick = function () {
+                    var v = variants[parseInt(btn.getAttribute('data-vzip'), 10)];
+                    var base = readKitBase();
+                    base.headline = v.title;
+                    base.sub = v.sub;
+                    base.cta = v.cta;
+                    base.code = v.code;
+                    base.primary = v.p;
+                    base.accent = v.a;
+                    downloadSixFormatKitZip(base, fr);
+                };
+            });
 
             box.querySelectorAll('[data-vidx]').forEach(function (btn) {
                 btn.onclick = function () {
@@ -466,14 +585,68 @@
     }
 
     /* ================================================================
-       5. CAMPAIGN BUNDLE ZIP + UTM/PIXEL + MULTI-LANG BULK EXPORT (PRO)
+       5. UNIVERSAL REAL HTML CAPTURE (ALL 34 STUDIOS) + BUNDLE ZIP
        ================================================================ */
+    var STUDIO_HTML_BTN_MAP = {
+        'showroom-3d': 'sr-btn-html',
+        'ar-business-card': 'abc-exp-html',
+        'biolink-hub': 'bhp-btn-html',
+        'brand-ad': 'ba-exp-html',
+        'certificate-studio': 'cert-btn-html',
+        'digital-book': 'dbs-btn-export',
+        'digital-menu': 'dmp-btn-html',
+        'gravity-sandbox-pro': 'gsp-exp-html',
+        'greeting-card': 'gcs-btn-export-html',
+        'infinite-zoom': 'iz-exp-zip',
+        'kinetic-typography': 'kt-exp-html',
+        'localized-ad': 'la-export',
+        'magazine-cover': 'mcs-btn-html',
+        'mockup-box': 'mbs-btn-html',
+        'mockup-master': 'mm-exp-html',
+        'playable-ad-builder': 'pab-exp-html',
+        'pricing-table': 'pt-btn-export',
+        'scratch-card': 'sc-btn-html',
+        'smart-signage': 'ssp-btn-html',
+        'smart-vcard': 'svc-btn-html',
+        'spin-wheel': 'sw-export'
+    };
+
+    function decorateAdHTML(htmlCode, studioId, utmQuery, gaId, fbId) {
+        if (!htmlCode) return '';
+        if (utmQuery) {
+            htmlCode = htmlCode.replace(/href="(https?:\/\/[^"]+)"/g, function (m, url) {
+                if (url.indexOf('ia-codestudio.com') !== -1 && url.indexOf('utm_') === -1 && htmlCode.indexOf('Made with IA Code Studio') !== -1 && m.indexOf('ia-codestudio.com"') !== -1) {
+                    return m;
+                }
+                var sep = url.indexOf('?') === -1 ? '?' : '&';
+                return 'href="' + url + sep + utmQuery.replace(/^\?/, '') + '"';
+            });
+        }
+
+        var pixelSnippets = '';
+        if (gaId) {
+            pixelSnippets += '\n<script async src="https://www.googletagmanager.com/gtag/js?id=' + esc(gaId) + '"></script>' +
+                '<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","' + esc(gaId) + '");document.addEventListener("click",function(e){if(e.target.closest("a,button"))gtag("event","ad_cta_click",{studio:"' + esc(studioId) + '"});});</script>';
+        }
+        if (fbId) {
+            pixelSnippets += '\n<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");fbq("init","' + esc(fbId) + '");fbq("track","PageView");document.addEventListener("click",function(e){if(e.target.closest("a,button"))fbq("track","Lead");});</script>';
+        }
+        if (pixelSnippets && htmlCode.indexOf('</head>') !== -1) {
+            htmlCode = htmlCode.replace('</head>', pixelSnippets + '\n</head>');
+        }
+        return htmlCode;
+    }
+
     function buildActiveAdHTMLSnapshot(utmQuery, gaId, fbId, langOverride) {
         var activeWs = document.querySelector('.workspace.active-workspace');
         var studioId = window.activeTab || 'core-ad-genius';
         var htmlCode = '';
 
-        if (typeof window.__getExpandedStudioHTML === 'function') {
+        if (U().getRegisteredStudioHTML) {
+            var regCode = U().getRegisteredStudioHTML(studioId);
+            if (regCode) htmlCode = regCode;
+        }
+        if (!htmlCode && typeof window.__getExpandedStudioHTML === 'function') {
             var expandedCode = window.__getExpandedStudioHTML(studioId);
             if (expandedCode) htmlCode = expandedCode;
         }
@@ -496,29 +669,114 @@
                     '<div class="card-body"><h2>' + esc(kit.name) + '</h2><p style="color:#94a3b8">' + esc(kit.tagline) + '</p><a class="btn" href="' + esc(ctaUrl) + '" target="_blank" rel="noopener">' + esc(kit.cta) + '</a></div></div></body></html>';
             }
         }
+        return decorateAdHTML(htmlCode, studioId, utmQuery, gaId, fbId);
+    }
 
-        if (utmQuery && htmlCode) {
-            htmlCode = htmlCode.replace(/href="(https?:\/\/[^"]+)"/g, function (m, url) {
-                if (url.indexOf('ia-codestudio.com') !== -1 && url.indexOf('utm_') === -1 && htmlCode.indexOf('Made with IA Code Studio') !== -1 && m.indexOf('ia-codestudio.com"') !== -1) {
-                    return m;
+    function captureActiveStudioHTMLAsync(utmQuery, gaId, fbId, langOverride) {
+        var studioId = window.activeTab || 'core-ad-genius';
+        // 1. Direct registered exporter (12 modern studios)
+        var direct = (U().getRegisteredStudioHTML && U().getRegisteredStudioHTML(studioId)) ||
+                     (typeof window.__getExpandedStudioHTML === 'function' ? window.__getExpandedStudioHTML(studioId) : '');
+        if (direct) return Promise.resolve(decorateAdHTML(direct, studioId, utmQuery, gaId, fbId));
+
+        // 2. Core Ad-Genius Builder
+        if (studioId === 'core-ad-genius') {
+            var ta = document.getElementById('code-output');
+            return Promise.resolve(decorateAdHTML(ta ? ta.value : '', studioId, utmQuery, gaId, fbId));
+        }
+
+        // 3. Iframe srcdoc studios (instant real HTML)
+        var activeWs = document.querySelector('.workspace.active-workspace');
+        var iframe = activeWs ? activeWs.querySelector('iframe') : null;
+        if (iframe && iframe.srcdoc && iframe.srcdoc.length > 80) {
+            return Promise.resolve(decorateAdHTML(iframe.srcdoc, studioId, utmQuery, gaId, fbId));
+        }
+
+        // 4. Silent real export capture for all 21 classic canvas/WebGL/Matter.js studios!
+        var btnId = STUDIO_HTML_BTN_MAP[studioId];
+        var btn = btnId ? document.getElementById(btnId) : null;
+        if (!btn) {
+            return Promise.resolve(buildActiveAdHTMLSnapshot(utmQuery, gaId, fbId, langOverride));
+        }
+
+        return new Promise(function (resolve) {
+            var capturedBlob = null;
+            var capturedName = '';
+            var origCreateObj = URL.createObjectURL;
+            var origAnchorClick = HTMLAnchorElement.prototype.click;
+
+            function cleanupHooks() {
+                window.__geniusInternalCapture = false;
+                try { delete window.__geniusSilentCapture; } catch (e) { window.__geniusSilentCapture = null; }
+                URL.createObjectURL = origCreateObj;
+                HTMLAnchorElement.prototype.click = origAnchorClick;
+            }
+
+            window.__geniusInternalCapture = true;
+            window.__geniusSilentCapture = function (blob, filename) {
+                if (!capturedBlob && blob) {
+                    capturedBlob = blob;
+                    capturedName = filename || '';
                 }
-                var sep = url.indexOf('?') === -1 ? '?' : '&';
-                return 'href="' + url + sep + utmQuery.replace(/^\?/, '') + '"';
-            });
-        }
+            };
+            URL.createObjectURL = function (obj) {
+                if (!capturedBlob && obj && typeof Blob !== 'undefined' && obj instanceof Blob) {
+                    capturedBlob = obj;
+                    return 'blob:genius-silent-capture';
+                }
+                return origCreateObj.apply(URL, arguments);
+            };
+            HTMLAnchorElement.prototype.click = function () {
+                if (this && this.hasAttribute && this.hasAttribute('download')) {
+                    if (!capturedName && this.download) capturedName = this.download;
+                    return;
+                }
+                return origAnchorClick.apply(this, arguments);
+            };
 
-        var pixelSnippets = '';
-        if (gaId) {
-            pixelSnippets += '\n<script async src="https://www.googletagmanager.com/gtag/js?id=' + esc(gaId) + '"></script>' +
-                '<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","' + esc(gaId) + '");document.addEventListener("click",function(e){if(e.target.closest("a,button"))gtag("event","ad_cta_click",{studio:"' + esc(studioId) + '"});});</script>';
-        }
-        if (fbId) {
-            pixelSnippets += '\n<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");fbq("init","' + esc(fbId) + '");fbq("track","PageView");document.addEventListener("click",function(e){if(e.target.closest("a,button"))fbq("track","Lead");});</script>';
-        }
-        if (pixelSnippets && htmlCode.indexOf('</head>') !== -1) {
-            htmlCode = htmlCode.replace('</head>', pixelSnippets + '\n</head>');
-        }
-        return htmlCode;
+            try { btn.click(); } catch (e) {}
+
+            var waited = 0;
+            var timer = setInterval(function () {
+                waited += 40;
+                if (!capturedBlob && waited < 900) return;
+                clearInterval(timer);
+                cleanupHooks();
+
+                if (!capturedBlob) {
+                    resolve(buildActiveAdHTMLSnapshot(utmQuery, gaId, fbId, langOverride));
+                    return;
+                }
+
+                var isZip = /\.zip$/i.test(capturedName) || (capturedBlob.type && capturedBlob.type.indexOf('zip') !== -1);
+                if (isZip && typeof JSZip !== 'undefined') {
+                    JSZip.loadAsync(capturedBlob).then(function (zipObj) {
+                        var htmlEntry = zipObj.file('index.html') || Object.keys(zipObj.files).map(function (k) { return zipObj.files[k]; }).find(function (f) { return !f.dir && /\.html?$/i.test(f.name); });
+                        if (htmlEntry) return htmlEntry.async('string');
+                        return '';
+                    }).then(function (txt) {
+                        resolve(txt ? decorateAdHTML(txt, studioId, utmQuery, gaId, fbId) : buildActiveAdHTMLSnapshot(utmQuery, gaId, fbId, langOverride));
+                    }).catch(function () {
+                        resolve(buildActiveAdHTMLSnapshot(utmQuery, gaId, fbId, langOverride));
+                    });
+                } else {
+                    var readPromise = typeof capturedBlob.text === 'function'
+                        ? capturedBlob.text()
+                        : new Promise(function (res) {
+                            var r = new FileReader();
+                            r.onload = function () { res(String(r.result || '')); };
+                            r.onerror = function () { res(''); };
+                            r.readAsText(capturedBlob);
+                        });
+                    readPromise.then(function (txt) {
+                        var validHtml = txt && (txt.indexOf('<html') !== -1 || txt.indexOf('<!DOCTYPE') !== -1 || txt.indexOf('<body') !== -1);
+                        resolve(validHtml ? decorateAdHTML(txt, studioId, utmQuery, gaId, fbId) : buildActiveAdHTMLSnapshot(utmQuery, gaId, fbId, langOverride));
+                    }).catch(function () {
+                        resolve(buildActiveAdHTMLSnapshot(utmQuery, gaId, fbId, langOverride));
+                    });
+                }
+            }, 40);
+        });
     }
 
     function openBundleExportModal() {
@@ -565,26 +823,27 @@
                 return;
             }
             var tr = readTracking();
-            var zip = new JSZip();
-            var adHtml = buildActiveAdHTMLSnapshot(tr.utm, tr.ga, tr.fb);
-            zip.file('index.html', adHtml);
-            var dims = tr.slot === 'responsive' ? 'width="100%" height="420"' : ('width="' + tr.slot.split('x')[0] + '" height="' + tr.slot.split('x')[1] + '"');
-            zip.file('embed-snippet.txt', '<iframe src="index.html" ' + dims + ' style="border:0;overflow:hidden;border-radius:12px;" loading="lazy"></iframe>');
-            zip.file('README.txt', 'AD-GENIUS AI PRO Campaign Bundle\nStudio: ' + (window.activeTab || 'core') + '\nSlot: ' + tr.slot + '\nUTM: ' + (tr.utm || 'none') + '\nGA4: ' + (tr.ga || 'none') + '\nMeta Pixel: ' + (tr.fb || 'none') + '\n\nUpload this ZIP directly to Google Display Network, Meta Ads, or your web server.');
+            captureActiveStudioHTMLAsync(tr.utm, tr.ga, tr.fb).then(function (adHtml) {
+                var zip = new JSZip();
+                zip.file('index.html', adHtml);
+                var dims = tr.slot === 'responsive' ? 'width="100%" height="420"' : ('width="' + tr.slot.split('x')[0] + '" height="' + tr.slot.split('x')[1] + '"');
+                zip.file('embed-snippet.txt', '<iframe src="index.html" ' + dims + ' style="border:0;overflow:hidden;border-radius:12px;" loading="lazy"></iframe>');
+                zip.file('README.txt', 'AD-GENIUS AI PRO Campaign Bundle\nStudio: ' + (window.activeTab || 'core') + '\nSlot: ' + tr.slot + '\nUTM: ' + (tr.utm || 'none') + '\nGA4: ' + (tr.ga || 'none') + '\nMeta Pixel: ' + (tr.fb || 'none') + '\n\nUpload this ZIP directly to Google Display Network, Meta Ads, or your web server.');
 
-            var activeWs = document.querySelector('.workspace.active-workspace');
-            var cvs = activeWs ? activeWs.querySelector('canvas') : null;
-            if (cvs) {
-                try {
-                    var png = cvs.toDataURL('image/png').split(',')[1];
-                    if (png) zip.file('backup-fallback.png', png, { base64: true });
-                } catch (e) {}
-            }
+                var activeWs = document.querySelector('.workspace.active-workspace');
+                var cvs = activeWs ? activeWs.querySelector('canvas') : null;
+                if (cvs) {
+                    try {
+                        var png = cvs.toDataURL('image/png').split(',')[1];
+                        if (png) zip.file('backup-fallback.png', png, { base64: true });
+                    } catch (e) {}
+                }
 
-            zip.generateAsync({ type: 'blob' }).then(function (blob) {
-                U().safeDownloadBlob(blob, 'ad-genius-campaign-' + (window.activeTab || 'bundle') + '.zip');
-                U().showToast(fr ? '📦 Pack Campagne ZIP téléchargé !' : '📦 Campaign Bundle ZIP downloaded!', 'success');
-                modal.remove();
+                return zip.generateAsync({ type: 'blob' }).then(function (blob) {
+                    U().safeDownloadBlob(blob, 'ad-genius-campaign-' + (window.activeTab || 'bundle') + '.zip');
+                    U().showToast(fr ? '📦 Pack Campagne ZIP téléchargé !' : '📦 Campaign Bundle ZIP downloaded!', 'success');
+                    modal.remove();
+                });
             });
         };
 
@@ -594,7 +853,6 @@
                 return;
             }
             var tr = readTracking();
-            var zip = new JSZip();
             var locales = [
                 { code: 'en', cta: 'Claim Offer Now', badge: 'LIMITED OFFER' },
                 { code: 'fr', cta: 'Profiter de l\'Offre', badge: 'OFFRE LIMITÉE' },
@@ -602,17 +860,19 @@
                 { code: 'de', cta: 'Angebot Sichern', badge: 'LIMITIERTES ANGEBOT' },
                 { code: 'ro', cta: 'Revendică Oferta', badge: 'OFERTĂ LIMITATĂ' }
             ];
-            var baseHtml = buildActiveAdHTMLSnapshot(tr.utm, tr.ga, tr.fb);
-            locales.forEach(function (loc) {
-                var localized = baseHtml
-                    .replace(/<html lang="[^"]*"/i, '<html lang="' + loc.code + '"')
-                    .replace(/Claim Offer|Profiter de l'Offre/gi, loc.cta);
-                zip.file('ad-' + loc.code + '.html', localized);
-            });
-            zip.generateAsync({ type: 'blob' }).then(function (blob) {
-                U().safeDownloadBlob(blob, 'ad-genius-multilang-5x.zip');
-                U().showToast(fr ? '🌍 Pack 5 langues exporté !' : '🌍 5-Language Bulk ZIP exported!', 'success');
-                modal.remove();
+            captureActiveStudioHTMLAsync(tr.utm, tr.ga, tr.fb).then(function (baseHtml) {
+                var zip = new JSZip();
+                locales.forEach(function (loc) {
+                    var localized = baseHtml
+                        .replace(/<html lang="[^"]*"/i, '<html lang="' + loc.code + '"')
+                        .replace(/Claim Offer|Profiter de l'Offre/gi, loc.cta);
+                    zip.file('ad-' + loc.code + '.html', localized);
+                });
+                return zip.generateAsync({ type: 'blob' }).then(function (blob) {
+                    U().safeDownloadBlob(blob, 'ad-genius-multilang-5x.zip');
+                    U().showToast(fr ? '🌍 Pack 5 langues exporté !' : '🌍 5-Language Bulk ZIP exported!', 'success');
+                    modal.remove();
+                });
             });
         };
     }
@@ -826,22 +1086,28 @@
         var editIdeBtn = bar.querySelector('#spb-edit-ide-btn');
         if (editIdeBtn) {
             editIdeBtn.onclick = function () {
-                var htmlSnap = buildActiveAdHTMLSnapshot('', '', '', window.lang || 'en');
-                if (!htmlSnap) {
-                    if (U().showToast) U().showToast(fr ? 'Générez d’abord un aperçu dans ce studio.' : 'Configure the studio first before sending to IDE.', 'warn');
-                    return;
-                }
-                try {
-                    localStorage.setItem('ia_forge_handoff', JSON.stringify({
-                        title: 'Ad-Genius — ' + (window.activeTab || 'Ad'),
-                        html: htmlSnap,
-                        css: '',
-                        js: '',
-                        combinedHtml: htmlSnap,
-                        ts: Date.now()
-                    }));
-                } catch (e) {}
-                window.location.href = '/ia-architecte-app/index.html?from=forge&lang=' + (fr ? 'fr' : 'en');
+                var origLabel = editIdeBtn.textContent;
+                editIdeBtn.disabled = true;
+                editIdeBtn.textContent = fr ? '⏳ Préparation...' : '⏳ Capturing HTML...';
+                captureActiveStudioHTMLAsync('', '', '', window.lang || 'en').then(function (htmlSnap) {
+                    editIdeBtn.disabled = false;
+                    editIdeBtn.textContent = origLabel;
+                    if (!htmlSnap) {
+                        if (U().showToast) U().showToast(fr ? 'Générez d’abord un aperçu dans ce studio.' : 'Configure the studio first before sending to IDE.', 'warn');
+                        return;
+                    }
+                    try {
+                        localStorage.setItem('ia_forge_handoff', JSON.stringify({
+                            title: 'Ad-Genius — ' + (window.activeTab || 'Ad'),
+                            html: htmlSnap,
+                            css: '',
+                            js: '',
+                            combinedHtml: htmlSnap,
+                            ts: Date.now()
+                        }));
+                    } catch (e) {}
+                    window.location.href = '/ia-architecte-app/index.html?from=forge&lang=' + (fr ? 'fr' : 'en');
+                });
             };
         }
         bar.querySelector('#spb-apply-brand').onclick = function () { applyBrandKitToActiveStudio(); };

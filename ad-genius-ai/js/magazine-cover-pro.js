@@ -28,7 +28,7 @@
     };
 
     var state = {
-        bgImage: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=800&q=80',
+        bgImage: (window.GeniusUtils && window.GeniusUtils.placeholderImageSVG) ? window.GeniusUtils.placeholderImageSVG('COVER PHOTO', '#1e1b4b', '#312e81') : '',
         magazineName: 'FORBES',
         magColor: '#ffffff',
         magBehind: false,

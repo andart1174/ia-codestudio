@@ -66,6 +66,10 @@
 
     function safeDownloadBlob(blob, filename) {
         if (!blob) return;
+        if (typeof global.__geniusSilentCapture === 'function') {
+            global.__geniusSilentCapture(blob, filename || 'ad-genius-export.html');
+            return;
+        }
         var url = URL.createObjectURL(blob);
         var a = document.createElement('a');
         a.href = url;
@@ -834,6 +838,14 @@
         }
     }
 
+    var _studioExporters = {};
+    function registerStudioExporter(studioId, fn) {
+        if (studioId && typeof fn === 'function') _studioExporters[studioId] = fn;
+    }
+    function getRegisteredStudioHTML(studioId) {
+        return typeof _studioExporters[studioId] === 'function' ? _studioExporters[studioId]() : '';
+    }
+
     global.GeniusUtils = {
         escapeHtml: escapeHtml,
         escapeAttr: escapeAttr,
@@ -846,6 +858,8 @@
         registerCleanup: registerCleanup,
         runCleanup: runCleanup,
         safeThreeDispose: safeThreeDispose,
+        registerStudioExporter: registerStudioExporter,
+        getRegisteredStudioHTML: getRegisteredStudioHTML,
         generateQRMatrix: QR.encode,
         generateQRSVGDataURI: generateQRSVGDataURI,
         generateQRDataURL: generateQRDataURL,

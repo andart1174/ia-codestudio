@@ -33,7 +33,7 @@
         pages: [
             {
                 id: 'cover',
-                bgImage: 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=800&q=80',
+                bgImage: (window.GeniusUtils && window.GeniusUtils.placeholderImageSVG) ? window.GeniusUtils.placeholderImageSVG('DIGITAL EDITION', '#0f172a', '#4c1d95') : '',
                 bgColor: '#111',
                 items: [
                     { id: 'i1', type: 'text', content: 'MY DIGITAL BOOK', x: 40, y: 150, size: 50, color: '#ffffff', font: 'Georgia', bold: true, dropCap: false },

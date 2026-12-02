@@ -15,12 +15,24 @@
   const exporters = {};
 
   function dlFile(content, filename, mime) {
+    const blob = new Blob([content], { type: mime || 'text/html;charset=utf-8' });
+    if (window.GeniusUtils && typeof window.GeniusUtils.safeDownloadBlob === 'function') {
+      window.GeniusUtils.safeDownloadBlob(blob, filename);
+      return;
+    }
     const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([content], { type: mime || 'text/html;charset=utf-8' }));
+    a.href = URL.createObjectURL(blob);
     a.download = filename;
     document.body.appendChild(a);
     a.click();
     setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  }
+
+  function registerExp(studioId, fn) {
+    exporters[studioId] = fn;
+    if (window.GeniusUtils && typeof window.GeniusUtils.registerStudioExporter === 'function') {
+      window.GeniusUtils.registerStudioExporter(studioId, fn);
+    }
   }
 
   function sendToIde(title, htmlCode) {
@@ -60,10 +72,16 @@
       hours: 3,
       primary: '#f59e0b',
       accent: '#ec4899',
-      socialProof: true
+      socialProof: true,
+      buyers: fr ? 'Sophie · Paris, Marc · Lyon, Emma · Bruxelles, Liam · Genève' : 'Alex · New York, Emma · London, Liam · Toronto, Maya · Austin'
     };
 
-    const buildHtml = () => `<!DOCTYPE html>
+    const buildHtml = () => {
+      const buyerList = (st.buyers || '').split(',').map(s => s.trim()).filter(Boolean);
+      const safeBuyers = buyerList.length ? buyerList : ['Alex · New York', 'Emma · London'];
+      const firstBuyer = safeBuyers[0];
+      const storageKey = 'ag_fomo_' + String(st.code || 'SALE').replace(/[^a-zA-Z0-9]/g, '').slice(0, 16) + '_' + st.hours;
+      return `<!DOCTYPE html>
 <html lang="${fr ? 'fr' : 'en'}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>${esc(st.headline)}</title>
 <style>*{box-sizing:border-box;margin:0;padding:0;font-family:Inter,system-ui,sans-serif}body{background:#030712;color:#fff;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px}
@@ -80,17 +98,20 @@
 </style></head><body>
 <div class="fomo-bar">
   <div class="top"><h2>${esc(st.headline)}</h2>
-    <div class="timer"><div class="tbox"><b id="fh">0${st.hours}</b><span>HRS</span></div><div class="tbox"><b id="fm">42</b><span>MIN</span></div><div class="tbox"><b id="fs">19</b><span>SEC</span></div></div>
+    <div class="timer"><div class="tbox"><b id="fh">${String(st.hours).padStart(2, '0')}</b><span>HRS</span></div><div class="tbox"><b id="fm">00</b><span>MIN</span></div><div class="tbox"><b id="fs">00</b><span>SEC</span></div></div>
   </div>
   <div class="stock"><div class="stock-lbl"><span>⚡ ${fr ? 'Stock limité' : 'Low Stock Alert'}</span><span>${fr ? 'Plus que ' + st.stockLeft + ' disponibles !' : 'Only ' + st.stockLeft + ' left in stock!'}</span></div><div class="track"><div class="fill"></div></div></div>
   <div class="actions"><button class="coupon" id="cp-btn">🏷️ ${esc(st.code)} (${fr ? 'Copier' : 'Copy'})</button><a class="cta" href="${esc(st.url)}" target="_blank" rel="noopener">${esc(st.cta)}</a></div>
-  <div class="proof" id="sp-pill">🟢 ${fr ? 'Sophie (Paris) vient d’utiliser ' + esc(st.code) : 'Alex (New York) just claimed ' + esc(st.code)}</div>
+  <div class="proof" id="sp-pill">🟢 ${esc(firstBuyer)} ${fr ? 'vient d’utiliser ' + esc(st.code) : 'just claimed ' + esc(st.code)}</div>
 </div>
-<script>let sec=${st.hours}*3600+2539;setInterval(()=>{if(sec>0)sec--;const h=Math.floor(sec/3600),m=Math.floor((sec%3600)/60),s=sec%60;document.getElementById('fh').textContent=String(h).padStart(2,'0');document.getElementById('fm').textContent=String(m).padStart(2,'0');document.getElementById('fs').textContent=String(s).padStart(2,'0');},1000);
+<script>(function(){var key='${storageKey}',dur=(${Math.max(1, Number(st.hours) || 3)}*3600+2539)*1000,end=0;try{end=parseInt(localStorage.getItem(key)||'0',10);if(!end||end<=Date.now()){end=Date.now()+dur;localStorage.setItem(key,String(end));}}catch(e){end=Date.now()+dur;}
+function tick(){var sec=Math.max(0,Math.floor((end-Date.now())/1000));var h=Math.floor(sec/3600),m=Math.floor((sec%3600)/60),s=sec%60;document.getElementById('fh').textContent=String(h).padStart(2,'0');document.getElementById('fm').textContent=String(m).padStart(2,'0');document.getElementById('fs').textContent=String(s).padStart(2,'0');}
+tick();setInterval(tick,1000);
 document.getElementById('cp-btn').onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText('${esc(st.code)}');this.textContent='✓ ${fr ? 'Copié :' : 'Copied:'} ${esc(st.code)}';};
-const buyers=['Sophie · Paris','Marc · Lyon','Emma · London','Liam · Toronto'];let bi=0;setInterval(()=>{bi=(bi+1)%buyers.length;const p=document.getElementById('sp-pill');if(p)p.textContent='🟢 '+buyers[bi]+' ${fr ? 'vient de commander' : 'just claimed'} ${esc(st.code)}';},4500);<\/script></body></html>`;
+var buyers=${JSON.stringify(safeBuyers)};var bi=0;setInterval(function(){bi=(bi+1)%buyers.length;var p=document.getElementById('sp-pill');if(p)p.textContent='🟢 '+buyers[bi]+' ${fr ? 'vient de commander' : 'just claimed'} ${esc(st.code)}';},4500);})();<\/script></body></html>`;
+    };
 
-    exporters['flash-sale'] = buildHtml;
+    registerExp('flash-sale', buildHtml);
     const render = () => {
       center.innerHTML = `<iframe style="width:100%;height:100%;border:none;" srcdoc="${buildHtml().replace(/"/g, '&quot;')}"></iframe>`;
     };
@@ -102,7 +123,8 @@ const buyers=['Sophie · Paris','Marc · Lyon','Emma · London','Liam · Toronto
       ${ctl(fr ? 'Bouton CTA' : 'CTA Button', `<input id="fs-in-cta" style="${INP_S}" value="${esc(st.cta)}">`)}
       ${ctl('Target URL', `<input id="fs-in-u" style="${INP_S}" value="${esc(st.url)}">`)}
       ${ctl(fr ? 'Stock restant' : 'Items Left in Stock', `<input id="fs-in-st" type="range" min="1" max="10" value="${st.stockLeft}">`)}
-      ${ctl(fr ? 'Heures restantes' : 'Countdown Hours', `<input id="fs-in-hr" type="number" min="1" max="48" style="${INP_S}" value="${st.hours}">`)}
+      ${ctl(fr ? 'Heures restantes (Persistant)' : 'Countdown Hours (Persistent)', `<input id="fs-in-hr" type="number" min="1" max="48" style="${INP_S}" value="${st.hours}">`)}
+      ${ctl(fr ? 'Acheteurs récents (séparés par ,)' : 'Live Buyers List (comma-separated)', `<input id="fs-in-buyers" style="${INP_S}" value="${esc(st.buyers)}">`)}
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
         ${ctl('Primary', `<input id="fs-in-p" type="color" value="${st.primary}" style="width:100%;height:34px;border:none;border-radius:6px;">`)}
         ${ctl('Accent', `<input id="fs-in-a" type="color" value="${st.accent}" style="width:100%;height:34px;border:none;border-radius:6px;">`)}
@@ -121,6 +143,7 @@ const buyers=['Sophie · Paris','Marc · Lyon','Emma · London','Liam · Toronto
     };
     bind('fs-in-h', 'headline'); bind('fs-in-c', 'code'); bind('fs-in-cta', 'cta');
     bind('fs-in-u', 'url'); bind('fs-in-st', 'stockLeft', true); bind('fs-in-hr', 'hours', true);
+    bind('fs-in-buyers', 'buyers');
     bind('fs-in-p', 'primary'); bind('fs-in-a', 'accent'); bind('fs-in-sp', 'socialProof', false, true);
     document.getElementById('fs-btn-ide').onclick = () => sendToIde('Flash Sale FOMO Banner', buildHtml());
     document.getElementById('fs-btn-html').onclick = () => dlFile(buildHtml(), 'flash-sale-fomo-ad.html');
@@ -186,7 +209,7 @@ const buyers=['Sophie · Paris','Marc · Lyon','Emma · London','Liam · Toronto
 r.oninput=()=>{const v=r.value;b.style.clipPath='inset(0 '+(100-v)+'% 0 0)';h.style.left=v+'%';};<\/script></body></html>`;
     };
 
-    exporters['before-after'] = buildHtml;
+    registerExp('before-after', buildHtml);
     const render = () => {
       center.innerHTML = `<iframe style="width:100%;height:100%;border:none;" srcdoc="${buildHtml().replace(/"/g, '&quot;')}"></iframe>`;
     };
@@ -273,7 +296,7 @@ r.oninput=()=>{const v=r.value;b.style.clipPath='inset(0 '+(100-v)+'% 0 0)';h.st
   </form>
 </div></body></html>`;
 
-    exporters['whatsapp-lead'] = buildHtml;
+    registerExp('whatsapp-lead', buildHtml);
     const render = () => {
       center.innerHTML = `<iframe style="width:100%;height:100%;border:none;" srcdoc="${buildHtml().replace(/"/g, '&quot;')}"></iframe>`;
     };
@@ -315,11 +338,16 @@ r.oninput=()=>{const v=r.value;b.style.clipPath='inset(0 '+(100-v)+'% 0 0)';h.st
       s1Name: fr ? 'Pages / Écrans' : 'Pages / Screens', s1Rate: 120,
       s2Name: fr ? 'Modules 3D / Interactifs' : '3D / Interactive Widgets', s2Rate: 180,
       s3Name: fr ? 'Mois de Maintenance' : 'Support Months', s3Rate: 60,
-      cta: fr ? 'Recevoir ce devis →' : 'Lock In This Quote →',
+      dest: '33600000000',
+      cta: fr ? 'Envoyer ce devis →' : 'Send This Quote →',
       color: '#8b5cf6'
     };
 
-    const buildHtml = () => `<!DOCTYPE html>
+    const buildHtml = () => {
+      const cleanDest = String(st.dest || '').trim();
+      const isEmailDest = cleanDest.includes('@');
+      const waDigits = cleanDest.replace(/[^0-9]/g, '');
+      return `<!DOCTYPE html>
 <html lang="${fr ? 'fr' : 'en'}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>${esc(st.title)}</title>
 <style>*{box-sizing:border-box;margin:0;padding:0;font-family:Inter,system-ui,sans-serif}body{background:#030712;color:#fff;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
@@ -338,14 +366,19 @@ input[type=range]{width:100%;accent-color:${st.color};cursor:pointer}
   <div class="row"><div class="lbl"><span>${esc(st.s2Name)}</span><b id="v2">2</b></div><input id="r2" type="range" min="0" max="10" value="2"></div>
   <div class="row"><div class="lbl"><span>${esc(st.s3Name)}</span><b id="v3">3</b></div><input id="r3" type="range" min="0" max="12" value="3"></div>
   <div class="total-card"><span>${fr ? 'Estimation Totale' : 'Estimated Total'}</span><strong id="tot">${esc(st.currency)}1,140</strong></div>
-  <form class="lead" onsubmit="event.preventDefault();document.getElementById('ok').textContent='✓ ${fr ? 'Devis envoyé à ' : 'Quote sent to '}'+document.getElementById('em').value+' ('+document.getElementById('tot').textContent+')';">
+  <form class="lead" id="qf">
     <input id="em" type="email" required placeholder="you@company.com"><button type="submit">${esc(st.cta)}</button>
   </form><div id="ok" class="ok"></div>
 </div>
-<script>function calc(){const a=+r1.value,b=+r2.value,c=+r3.value;v1.textContent=a;v2.textContent=b;v3.textContent=c;tot.textContent='${esc(st.currency)}'+(a*${st.s1Rate}+b*${st.s2Rate}+c*${st.s3Rate}).toLocaleString();}
-[r1,r2,r3].forEach(x=>x.oninput=calc);calc();<\/script></body></html>`;
+<script>function calc(){var a=+r1.value,b=+r2.value,c=+r3.value;v1.textContent=a;v2.textContent=b;v3.textContent=c;tot.textContent='${esc(st.currency)}'+(a*${Number(st.s1Rate)||0}+b*${Number(st.s2Rate)||0}+c*${Number(st.s3Rate)||0}).toLocaleString();}
+[r1,r2,r3].forEach(function(x){x.oninput=calc;});calc();
+document.getElementById('qf').onsubmit=function(e){e.preventDefault();var em=document.getElementById('em').value.trim();var summary='${esc(st.title)} — '+tot.textContent+' ('+r1.value+'x ${esc(st.s1Name)}, '+r2.value+'x ${esc(st.s2Name)}, '+r3.value+'x ${esc(st.s3Name)}) | Client: '+em;
+document.getElementById('ok').textContent='✓ ${fr ? 'Devis prêt :' : 'Quote ready:'} '+tot.textContent;
+${isEmailDest ? `window.location.href='mailto:${esc(cleanDest)}?subject='+encodeURIComponent('${esc(st.title)}')+'&body='+encodeURIComponent(summary);` : (waDigits ? `window.open('https://wa.me/${waDigits}?text='+encodeURIComponent(summary),'_blank');` : '')}
+};<\/script></body></html>`;
+    };
 
-    exporters['quote-calc'] = buildHtml;
+    registerExp('quote-calc', buildHtml);
     const render = () => {
       center.innerHTML = `<iframe style="width:100%;height:100%;border:none;" srcdoc="${buildHtml().replace(/"/g, '&quot;')}"></iframe>`;
     };
@@ -359,12 +392,14 @@ input[type=range]{width:100%;accent-color:${st.color};cursor:pointer}
       ${ctl('Slider 2 Label', `<input id="qc-s2" style="${INP_S}" value="${esc(st.s2Name)}">`)}
       ${ctl('Slider 2 Unit Price', `<input id="qc-r2" type="number" style="${INP_S}" value="${st.s2Rate}">`)}
       ${ctl('Slider 3 Label', `<input id="qc-s3" style="${INP_S}" value="${esc(st.s3Name)}">`)}
+      ${ctl('Slider 3 Unit Price', `<input id="qc-r3" type="number" style="${INP_S}" value="${st.s3Rate}">`)}
+      ${ctl(fr ? 'Destination WhatsApp ou Email' : 'Send Lead To (WhatsApp # or Email)', `<input id="qc-dest" style="${INP_S}" value="${esc(st.dest)}" placeholder="33600000000 or sales@brand.com">`)}
       ${ctl('CTA Text', `<input id="qc-cta" style="${INP_S}" value="${esc(st.cta)}">`)}
       ${ctl('Brand Color', `<input id="qc-col" type="color" value="${st.color}" style="width:100%;height:34px;border:none;border-radius:6px;">`)}
       <button id="qc-btn-ide" style="${BTN_IDE}">💻 ${fr ? 'Éditer le Code dans IDE' : 'Edit Code in Studio Pro IDE'}</button>
       <button id="qc-btn-html" data-pro-export="1" style="${BTN_PRI}">📥 ${fr ? 'Exporter HTML5' : 'Export Standalone HTML'}</button>`;
 
-    [['qc-t', 'title'], ['qc-cur', 'currency'], ['qc-s1', 's1Name'], ['qc-r1', 's1Rate', 1], ['qc-s2', 's2Name'], ['qc-r2', 's2Rate', 1], ['qc-s3', 's3Name'], ['qc-cta', 'cta'], ['qc-col', 'color']]
+    [['qc-t', 'title'], ['qc-cur', 'currency'], ['qc-s1', 's1Name'], ['qc-r1', 's1Rate', 1], ['qc-s2', 's2Name'], ['qc-r2', 's2Rate', 1], ['qc-s3', 's3Name'], ['qc-r3', 's3Rate', 1], ['qc-dest', 'dest'], ['qc-cta', 'cta'], ['qc-col', 'color']]
       .forEach(([id, k, isNum]) => { document.getElementById(id).oninput = (e) => { st[k] = isNum ? Number(e.target.value) : e.target.value; render(); }; });
     document.getElementById('qc-btn-ide').onclick = () => sendToIde('Interactive Quote Calculator Ad', buildHtml());
     document.getElementById('qc-btn-html').onclick = () => dlFile(buildHtml(), 'interactive-quote-calculator-ad.html');
@@ -388,8 +423,10 @@ input[type=range]{width:100%;accent-color:${st.color};cursor:pointer}
       oldPrice: '$99',
       newPrice: '$49',
       cta: fr ? 'ACHETER MAINTENANT' : 'SHOP THE DROP',
+      url: 'https://ia-codestudio.com',
       theme: 'cyber',
-      imgObj: null
+      imgObj: null,
+      imgData: ''
     };
 
     const THEMES = {
@@ -476,22 +513,32 @@ input[type=range]{width:100%;accent-color:${st.color};cursor:pointer}
     }
     animId = requestAnimationFrame(loop);
     if (window.GeniusUtils && window.GeniusUtils.registerCleanup) {
-      window.GeniusUtils.registerCleanup('reels-animator', () => { if (animId) cancelAnimationFrame(animId); });
+      window.GeniusUtils.registerCleanup('reels-animator', () => {
+        if (animId) cancelAnimationFrame(animId);
+        animId = null;
+        window.raStudioInitialized = false;
+      });
     }
 
-    const buildHtml = () => `<!DOCTYPE html>
+    const buildHtml = () => {
+      const th = THEMES[st.theme] || THEMES.cyber;
+      const orbInner = st.imgData
+        ? `<img src="${st.imgData}" alt="${esc(st.brand)}" style="width:100%;height:100%;object-fit:cover;border-radius:30px;display:block;">`
+        : '⚡';
+      return `<!DOCTYPE html>
 <html lang="${fr ? 'fr' : 'en'}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>${esc(st.brand)} — 9:16 Reels Ad</title>
 <style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#020617;font-family:Inter,sans-serif;color:#fff}
-.reel{width:360px;height:640px;border-radius:26px;background:linear-gradient(160deg,${(THEMES[st.theme]||THEMES.cyber).bg1},${(THEMES[st.theme]||THEMES.cyber).bg2});display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:38px 24px;text-align:center;box-shadow:0 24px 70px rgba(0,0,0,.7);border:1px solid rgba(255,255,255,.15)}
-.tag{padding:6px 16px;border-radius:99px;background:rgba(255,255,255,.12);color:${(THEMES[st.theme]||THEMES.cyber).acc2};font-weight:800;font-size:.78rem;letter-spacing:.08em}
-.orb{width:170px;height:170px;border-radius:30px;background:linear-gradient(135deg,${(THEMES[st.theme]||THEMES.cyber).acc1},${(THEMES[st.theme]||THEMES.cyber).acc2});display:flex;align-items:center;justify-content:center;font-size:4rem;animation:fl 2.4s ease-in-out infinite alternate}
+.reel{width:360px;height:640px;border-radius:26px;background:linear-gradient(160deg,${th.bg1},${th.bg2});display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:38px 24px;text-align:center;box-shadow:0 24px 70px rgba(0,0,0,.7);border:1px solid rgba(255,255,255,.15)}
+.tag{padding:6px 16px;border-radius:99px;background:rgba(255,255,255,.12);color:${th.acc2};font-weight:800;font-size:.78rem;letter-spacing:.08em}
+.orb{width:190px;height:190px;border-radius:30px;background:linear-gradient(135deg,${th.acc1},${th.acc2});display:flex;align-items:center;justify-content:center;font-size:4rem;overflow:hidden;animation:fl 2.4s ease-in-out infinite alternate;box-shadow:0 18px 40px rgba(0,0,0,.45)}
 @keyframes fl{from{transform:translateY(-8px) rotate(-3deg)}to{transform:translateY(8px) rotate(3deg)}}
-h1{font-size:1.6rem;font-weight:900}.prices{display:flex;gap:14px;align-items:center;justify-content:center}.old{color:#94a3b8;text-decoration:line-through;font-size:1.2rem}.new{color:${(THEMES[st.theme]||THEMES.cyber).acc2};font-size:2.1rem;font-weight:900}
-.cta{display:inline-block;width:100%;padding:15px;border-radius:99px;background:linear-gradient(135deg,${(THEMES[st.theme]||THEMES.cyber).acc1},${(THEMES[st.theme]||THEMES.cyber).acc2});color:#fff;text-decoration:none;font-weight:900}
-</style></head><body><div class="reel"><span class="tag">${esc(st.brand)}</span><div class="orb">⚡</div><div><h1>${esc(st.headline)}</h1><div class="prices"><span class="old">${esc(st.oldPrice)}</span><span class="new">${esc(st.newPrice)}</span></div></div><a class="cta" href="https://ia-codestudio.com" target="_blank">${esc(st.cta)} →</a></div></body></html>`;
+h1{font-size:1.6rem;font-weight:900;margin-bottom:8px}.prices{display:flex;gap:14px;align-items:center;justify-content:center}.old{color:#94a3b8;text-decoration:line-through;font-size:1.2rem}.new{color:${th.acc2};font-size:2.1rem;font-weight:900}
+.cta{display:inline-block;width:100%;padding:15px;border-radius:99px;background:linear-gradient(135deg,${th.acc1},${th.acc2});color:#fff;text-decoration:none;font-weight:900}
+</style></head><body><div class="reel"><span class="tag">${esc(st.brand)}</span><div class="orb">${orbInner}</div><div><h1>${esc(st.headline)}</h1><div class="prices"><span class="old">${esc(st.oldPrice)}</span><span class="new">${esc(st.newPrice)}</span></div></div><a class="cta" href="${esc(st.url || 'https://ia-codestudio.com')}" target="_blank" rel="noopener">${esc(st.cta)} →</a></div></body></html>`;
+    };
 
-    exporters['reels-animator'] = buildHtml;
+    registerExp('reels-animator', buildHtml);
 
     right.innerHTML = `
       <h3 style="margin:0;font-size:15px;color:#f9a8d4;">🎬 ${fr ? 'Animateur 9:16 Reels / TikTok' : '9:16 Reels / TikTok Ad'}</h3>
@@ -502,17 +549,18 @@ h1{font-size:1.6rem;font-weight:900}.prices{display:flex;gap:14px;align-items:ce
         ${ctl(fr ? 'Prix Promo' : 'Promo Price', `<input id="ra-np" style="${INP_S}" value="${esc(st.newPrice)}">`)}
       </div>
       ${ctl('CTA Text', `<input id="ra-cta" style="${INP_S}" value="${esc(st.cta)}">`)}
+      ${ctl('Target URL', `<input id="ra-url" style="${INP_S}" value="${esc(st.url)}">`)}
       ${ctl(fr ? 'Thème Vidéo' : 'Motion Theme', `<select id="ra-th" style="${INP_S}"><option value="cyber">Cyber Neon</option><option value="gold">Luxury Gold</option><option value="flash">Flash Sale Red</option><option value="clean">Emerald Clean</option></select>`)}
       ${ctl(fr ? 'Photo Produit (opt.)' : 'Product Photo (opt.)', `<input id="ra-img" type="file" accept="image/*" style="color:#cbd5e1;font-size:11px;">`)}
       <button id="ra-btn-webm" data-pro-export="1" style="${BTN_PRI}">🎬 ${fr ? 'Enregistrer Vidéo WebM (5s)' : 'Export 5s WebM Video'}</button>
       <button id="ra-btn-ide" style="${BTN_IDE}">💻 ${fr ? 'Éditer HTML5 dans IDE' : 'Edit HTML5 in Studio Pro IDE'}</button>
       <button id="ra-btn-html" data-pro-export="1" style="${BTN_PRI};background:rgba(255,255,255,0.1);">📥 ${fr ? 'Exporter HTML5' : 'Export HTML5'}</button>`;
 
-    [['ra-b', 'brand'], ['ra-h', 'headline'], ['ra-op', 'oldPrice'], ['ra-np', 'newPrice'], ['ra-cta', 'cta'], ['ra-th', 'theme']]
+    [['ra-b', 'brand'], ['ra-h', 'headline'], ['ra-op', 'oldPrice'], ['ra-np', 'newPrice'], ['ra-cta', 'cta'], ['ra-url', 'url'], ['ra-th', 'theme']]
       .forEach(([id, k]) => { document.getElementById(id).oninput = (e) => { st[k] = e.target.value; }; });
     document.getElementById('ra-img').onchange = (e) => {
       const f = e.target.files && e.target.files[0]; if (!f) return;
-      const rd = new FileReader(); rd.onload = () => { const im = new Image(); im.onload = () => { st.imgObj = im; }; im.src = rd.result; }; rd.readAsDataURL(f);
+      const rd = new FileReader(); rd.onload = () => { st.imgData = rd.result; const im = new Image(); im.onload = () => { st.imgObj = im; }; im.src = rd.result; }; rd.readAsDataURL(f);
     };
     document.getElementById('ra-btn-ide').onclick = () => sendToIde('9:16 Reels Ad', buildHtml());
     document.getElementById('ra-btn-html').onclick = () => dlFile(buildHtml(), 'reels-9x16-ad.html');

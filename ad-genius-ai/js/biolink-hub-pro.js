@@ -27,7 +27,7 @@
     var state = {
         name: 'Jane Doe',
         bio: 'Digital Creator & Entrepreneur',
-        avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&h=150&q=80',
+        avatar: (window.GeniusUtils && window.GeniusUtils.placeholderImageSVG) ? window.GeniusUtils.placeholderImageSVG('JD', '#7c3aed', '#06b6d4') : '',
         theme: 'midnight',
         shape: 'phone',
         links: [
@@ -149,7 +149,7 @@
             /* Backgrounds */
             body.theme-midnight { background:#0f172a; }
             body.theme-blossom { background:linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%); }
-            body.theme-ocean { background:url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=2000&q=80') center/cover fixed; }
+            body.theme-ocean { background:linear-gradient(135deg, #0c4a6e 0%, #0369a1 45%, #06b6d4 100%); }
             body.theme-ocean::before { content:''; position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,50,100,0.5); backdrop-filter:blur(8px); z-index:-1; }
             body.theme-brutal { background:#ffea00; }
             body.theme-cyber { background:#0a0a0a; background-image:radial-gradient(circle at 50% 50%, #1a0033 0%, #000 100%); }

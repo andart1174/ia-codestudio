@@ -30,7 +30,7 @@
         currency: '€',
         theme: 'luxury-gold',
         shape: 'phone',
-        logo: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1000&q=80',
+        logo: (window.GeniusUtils && window.GeniusUtils.placeholderImageSVG) ? window.GeniusUtils.placeholderImageSVG('LE PETIT BISTRO', '#78350f', '#b45309') : '',
         items: [
             { category: 'Entrées', name: "Soupe à l'Oignon", desc: 'Classic onion soup with melted gruyère', price: '12' },
             { category: 'Entrées', name: 'Escargots de Bourgogne', desc: 'Snails in garlic-herb butter', price: '16' },

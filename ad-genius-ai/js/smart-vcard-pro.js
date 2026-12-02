@@ -33,7 +33,7 @@
         website: 'www.techcorp.com',
         address: '123 Innovation Drive, NY',
         linkedin: 'linkedin.com/in/johnsmith',
-        avatar: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=150&h=150&q=80',
+        avatar: (window.GeniusUtils && window.GeniusUtils.placeholderImageSVG) ? window.GeniusUtils.placeholderImageSVG('JS', '#1e3a8a', '#3b82f6') : '',
         theme: 'premium-dark',
         language: 'en'
     };
