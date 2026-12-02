@@ -111,11 +111,11 @@ function updatePanel() {
     // Stats grid
     '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:10px;">' +
       statBox(m.lines, isFr?'Lignes':'Lines', '#60a5fa') +
-      statBox(m.tags, 'Tags', '#a78bfa') +
+      statBox(m.tags, isFr?'Balises':'Tags', '#a78bfa') +
       statBox(m.scripts, 'Scripts', '#f472b6') +
       statBox(m.imgs, 'Images', '#fb923c') +
-      statBox(m.buttons, 'Buttons', '#34d399') +
-      statBox(m.forms, 'Forms', '#fbbf24') +
+      statBox(m.buttons, isFr?'Boutons':'Buttons', '#34d399') +
+      statBox(m.forms, isFr?'Formul.':'Forms', '#fbbf24') +
     '</div>' +
 
     // Render estimate
@@ -126,7 +126,7 @@ function updatePanel() {
       '</div>' +
       '<div style="display:flex;justify-content:space-between;">' +
         '<span>' + (isFr?'Complexité':'Complexity') + '</span>' +
-        '<span style="color:' + getScoreColor(100-m.complexity) + ';font-weight:bold;">' + (m.complexity < 30 ? '✅ Simple' : m.complexity < 60 ? '🟡 Medium' : '🔴 Complex') + '</span>' +
+        '<span style="color:' + getScoreColor(100-m.complexity) + ';font-weight:bold;">' + (m.complexity < 30 ? (isFr?'✅ Simple':'✅ Simple') : m.complexity < 60 ? (isFr?'🟡 Moyenne':'🟡 Medium') : (isFr?'🔴 Complexe':'🔴 Complex')) + '</span>' +
       '</div>' +
     '</div>';
 }
@@ -141,20 +141,20 @@ function statBox(val, label, color) {
 function buildPanel() {
   if (document.getElementById('chd-panel')) return;
 
-  // Toggle button in top toolbar or floating
+  // Toggle button cleanly below topbar (52px) + preview-topbar (40px) so it NEVER blocks Run / Share Scene
   var toggleBtn = document.createElement('button');
   toggleBtn.id = 'chd-toggle';
   toggleBtn.title = 'Code Health Dashboard';
-  toggleBtn.style = 'position:fixed;top:60px;right:10px;background:linear-gradient(135deg,#10b981,#059669);color:#fff;border:none;width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:14px;z-index:99998;box-shadow:0 4px 12px rgba(16,185,129,0.4);display:flex;align-items:center;justify-content:center;transition:all 0.3s;';
+  toggleBtn.style = 'position:fixed;top:98px;right:14px;background:linear-gradient(135deg,#10b981,#059669);color:#fff;border:1px solid rgba(255,255,255,0.18);width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:14px;z-index:99998;box-shadow:0 6px 18px rgba(16,185,129,0.4);display:flex;align-items:center;justify-content:center;transition:all 0.25s;';
   toggleBtn.textContent = '📊';
   toggleBtn.onmouseover = function(){this.style.transform='scale(1.1)';};
   toggleBtn.onmouseout  = function(){this.style.transform='scale(1)';};
   toggleBtn.onclick = togglePanel;
 
-  // Panel
+  // Panel (starts closed so Live Preview is unobstructed)
   var panel = document.createElement('div');
   panel.id = 'chd-panel';
-  panel.style = 'position:fixed;top:105px;right:10px;width:220px;background:#0f172a;border:1px solid rgba(16,185,129,0.3);border-radius:12px;box-shadow:0 15px 40px rgba(0,0,0,0.5);z-index:99997;overflow:hidden;display:none;font-family:sans-serif;';
+  panel.style = 'position:fixed;top:142px;right:14px;width:228px;background:#0f172a;border:1px solid rgba(16,185,129,0.35);border-radius:12px;box-shadow:0 15px 40px rgba(0,0,0,0.55);z-index:99997;overflow:hidden;display:none;font-family:sans-serif;';
 
   var panelHdr = document.createElement('div');
   panelHdr.style = 'background:linear-gradient(90deg,#059669,#10b981);padding:10px 14px;display:flex;align-items:center;justify-content:space-between;';
@@ -199,16 +199,11 @@ function togglePanel() {
 
 document.addEventListener('DOMContentLoaded', function() {
   setTimeout(buildPanel, 1000);
-  // Auto-open after 3s on first load (skip when arriving from another studio via ?from=forge so 3D/Ad preview stays unobstructed)
-  setTimeout(function() {
-    var hasFrom = false;
-    try { hasFrom = !!new URLSearchParams(window.location.search).get('from'); } catch (e) {}
-    if (!hasFrom && !PANEL_OPEN && window.editor) togglePanel();
-  }, 3000);
+  // Kept closed on startup so Live Preview stays 100% unobstructed; open anytime via 📊 button or Ctrl+K
 });
 if (document.readyState === 'complete' || document.readyState === 'interactive') {
   setTimeout(buildPanel, 1000);
 }
 
-window.CodeHealthDashboard = { toggle: togglePanel, update: updatePanel };
+window.CodeHealthDashboard = { toggle: togglePanel, update: updatePanel, isOpen: function(){ return PANEL_OPEN; } };
 })();

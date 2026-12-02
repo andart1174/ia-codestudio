@@ -69,7 +69,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/style.css?v=4" />
   <script src="js/three.min.js"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
@@ -85,7 +85,7 @@
     <div class="topbar-brand">
       <div class="brand-icon">🏛️</div>
       <div class="brand-text">
-        <span class="brand-name">IA <span class="brand-accent">Architecte</span> <span id="v-badge" style="background:rgba(16,185,129,0.18);color:#34d399;border:1px solid rgba(16,185,129,0.35);font-size:8px;font-weight:800;padding:1px 5px;border-radius:6px;margin-left:4px;vertical-align:middle;">V3.8</span></span>
+        <span class="brand-name">IA <span class="brand-accent">Architecte</span> <span id="v-badge" style="background:rgba(16,185,129,0.18);color:#34d399;border:1px solid rgba(16,185,129,0.35);font-size:8px;font-weight:800;padding:1px 5px;border-radius:6px;margin-left:4px;vertical-align:middle;">V4.0</span></span>
         <span class="brand-sub" id="lbl-subtitle">Professional Code Studio</span>
       </div>
     </div>
@@ -123,12 +123,17 @@
         <button class="action-btn" id="btn-format"><span class="t-icon">✨</span><span id="lbl-format">Format</span></button>
         <button class="action-btn" id="btn-copy"><span class="t-icon">📋</span><span id="lbl-copy">Copy</span></button>
         <button class="action-btn blue-btn" id="btn-save"><span class="t-icon">💾</span><span id="lbl-save">Save</span></button>
-        <button class="action-btn purple-btn" id="btn-export-all"><span class="t-icon">📦</span><span id="lbl-export-all">Export All</span></button>
+        <div class="export-menu-wrap" id="export-menu-wrap">
+          <button class="action-btn purple-btn" id="btn-export-menu" type="button" aria-haspopup="true" aria-expanded="false"><span class="t-icon">📦</span><span id="lbl-export-menu">Export</span><span style="font-size:9px;opacity:.8;margin-left:2px;">▾</span></button>
+          <div class="export-dropdown-menu" id="export-dropdown-menu" role="menu">
+            <button class="export-dd-item purple" id="btn-export-all" type="button"><span class="t-icon">📦</span><span id="lbl-export-all">Export All (ZIP)</span></button>
+            <div class="export-dd-sep"></div>
+            <button class="export-dd-item green" id="btn-export-html" type="button"><span class="t-icon">📄</span><span>HTML (.html)</span></button>
+            <button class="export-dd-item green" id="btn-export-css" type="button"><span class="t-icon">🎨</span><span>CSS (.css)</span></button>
+            <button class="export-dd-item green" id="btn-export-js" type="button"><span class="t-icon">⚡</span><span>JavaScript (.js)</span></button>
+          </div>
+        </div>
         <button class="action-btn cloud-btn" id="btn-deploy"><span class="t-icon">☁️</span><span id="lbl-deploy">Deploy</span></button>
-        <div class="sep"></div>
-        <button class="action-btn green-btn" id="btn-export-html"><span class="t-icon">📄</span><span>HTML</span></button>
-        <button class="action-btn green-btn" id="btn-export-css"><span class="t-icon">🎨</span><span>CSS</span></button>
-        <button class="action-btn green-btn" id="btn-export-js"><span class="t-icon">⚡</span><span>JS</span></button>
       </div>
       <div class="sep"></div>
       <button class="action-btn" id="btn-shortcuts" title="Keyboard Shortcuts">⌨️</button>
@@ -808,7 +813,7 @@
     }
   </script>
 
-  <script src="js/premium-lock.js"></script>
+  <script src="js/premium-lock.js?v=4"></script>
   <script src="js/genius-core.js"></script>
   <script src="js/ai-engine.js"></script>
   <script src="js/apps-pro-library.js"></script>
@@ -846,19 +851,21 @@
   <script src="js/time-machine.js"></script>
   <script src="js/three-js-architect.js"></script>
   <script src="js/architecture-visualizer.js"></script>
-  <script src="js/code-studio.js?v=premium-lock-v5"></script>
-  <!-- 🤖 IA Guide Bot + ⌨️ Command Palette -->
-  <script src="js/ia-guide-bot.js"></script>
-  <script src="js/command-palette.js"></script>
+  <script src="js/code-studio.js?v=4"></script>
+  <!-- 📚 Unified 323-Module Studio Catalog (EN/FR Single Source of Truth) -->
+  <script src="js/studio-catalog.js?v=4"></script>
+  <!-- 🤖 IA Guide Bot v4.0 + ⌨️ Command Palette v4.0 -->
+  <script src="js/ia-guide-bot.js?v=4"></script>
+  <script src="js/command-palette.js?v=4"></script>
   <!-- 🎨 Color Palette + 🌍 i18n + 📊 Code Health -->
   <script src="js/color-palette-studio.js"></script>
   <script src="js/i18n-studio.js"></script>
-  <script src="js/code-health.js"></script>
+  <script src="js/code-health.js?v=4"></script>
   <!-- 🎤 Presentation + 🔐 Security -->
   <script src="js/presentation-mode.js"></script>
   <script src="js/security-vault.js"></script>
   <!-- 🏆 Achievements + 🎪 Widgets + 🎭 Style Clone -->
-  <script src="js/achievement-system.js"></script>
+  <script src="js/achievement-system.js?v=4"></script>
   <script src="js/widget-factory.js"></script>
   <script src="js/style-cloner.js"></script>
   <!-- 📐 Grid + 💬 Comments + 🖼️ Screenshot -->
@@ -1119,8 +1126,42 @@
   <script src="js/outdoor-lightbox-pedestal.js"></script>
   <!-- 🖼️ Ad Banner Pro -->
   <script src="js/ad-banner-pro.js"></script>
-  <!-- 📁 Sidebar Organizer -->
-  <script src="js/sidebar-organizer.js?v=3"></script>
+  <!-- 📁 Sidebar Organizer v4.0 (10 Compartments + Essential/All Toggle) -->
+  <script src="js/sidebar-organizer.js?v=4"></script>
+  <script>
+    (function () {
+      var btn = document.getElementById('btn-export-menu');
+      var menu = document.getElementById('export-dropdown-menu');
+      if (!btn || !menu) return;
+      // Move dropdown to body so topbar overflow-x never clips it
+      document.body.appendChild(menu);
+      function closeMenu() {
+        menu.classList.remove('open');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+      function positionMenu() {
+        var r = btn.getBoundingClientRect();
+        var rightOffset = Math.max(10, window.innerWidth - r.right);
+        menu.style.top = (r.bottom + 6) + 'px';
+        menu.style.right = rightOffset + 'px';
+      }
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var isOpen = menu.classList.contains('open');
+        if (isOpen) { closeMenu(); return; }
+        positionMenu();
+        menu.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+      });
+      menu.addEventListener('click', function () {
+        setTimeout(closeMenu, 60);
+      });
+      document.addEventListener('click', function (e) {
+        if (!menu.contains(e.target) && e.target !== btn) closeMenu();
+      });
+      window.addEventListener('resize', closeMenu);
+    })();
+  </script>
 <script src="js/future-tech.js"></script>
   <!-- ⚗️ GENIUS LAB — 8 Revolutionary Modules -->
   <!-- 🫀 Emotion-Adaptive UI Engine -->
@@ -1463,7 +1504,7 @@
     window.switchIaaMobileTab = switchIaaMobileTab;
   </script>
   <!-- ⚡ Central Tab Registry & On-Demand Lazy Loader -->
-  <script src="js/studio-tab-loader.js"></script>
+  <script src="js/studio-tab-loader.js?v=4"></script>
   <script src="js/smart-code-enhancer.js"></script>
   <!-- Homepage Prompt & Language Bridge (Non-Invasive) -->
   <script>

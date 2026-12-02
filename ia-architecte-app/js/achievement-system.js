@@ -92,11 +92,15 @@ function renderAchTab() {
 function buildFAB() {
   if(document.getElementById('ach-fab')) return;
   var f=document.createElement('button'); f.id='ach-fab';
-  f.style='position:fixed;bottom:84px;right:84px;width:44px;height:44px;border-radius:50%;border:none;cursor:pointer;background:linear-gradient(135deg,#7c3aed,#5b21b6);color:#fff;font-size:16px;box-shadow:0 6px 20px rgba(124,58,237,0.5);z-index:99998;display:flex;align-items:center;justify-content:center;transition:0.3s;position:fixed;';
+  f.title='Achievements / Badges';
+  f.style='position:fixed;bottom:82px;right:22px;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,0.18);cursor:pointer;background:linear-gradient(135deg,#7c3aed,#5b21b6);color:#fff;font-size:16px;box-shadow:0 6px 20px rgba(124,58,237,0.45);z-index:99998;display:flex;align-items:center;justify-content:center;transition:0.25s;';
   f.innerHTML='🏆<span id="ach-badge" style="position:absolute;top:-3px;right:-3px;background:#ef4444;color:#fff;font-size:8px;font-weight:bold;min-width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid #0f172a;">'+getUnlocked().length+'</span>';
   f.onmouseover=function(){this.style.transform='scale(1.1)';};
   f.onmouseout=function(){this.style.transform='scale(1)';};
-  f.onclick=function(){if(window.renderTab)window.renderTab('achievements');};
+  f.onclick=function(){
+    if(window.StudioSidebar && window.StudioSidebar.revealTab) window.StudioSidebar.revealTab('achievements', true);
+    else if(window.renderTab) window.renderTab('achievements');
+  };
   document.body.appendChild(f);
 }
 

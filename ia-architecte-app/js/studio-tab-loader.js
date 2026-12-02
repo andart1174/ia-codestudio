@@ -103,6 +103,10 @@
     if (!activeBtn) return;
     document.querySelectorAll('.ltab').forEach(function (b) { b.classList.remove('active'); });
     activeBtn.classList.add('active');
+    if (window.StudioSidebar && typeof window.StudioSidebar.refresh === 'function') {
+      window.StudioSidebar.refresh();
+      return;
+    }
     var cat = activeBtn.getAttribute('data-parent-folder-cat');
     if (cat) {
       document.querySelectorAll('.cat-content').forEach(function (c) { c.classList.remove('open'); });
