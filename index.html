@@ -217,7 +217,7 @@
         display: flex !important;
       }
     </style>
-    <link rel="stylesheet" href="css/smart-finder.css?v=20261129">
+    <link rel="stylesheet" href="css/smart-finder.css?v=20261202">
     <script>
       function openModal(id) {
         var m = document.getElementById('modal-' + id);
@@ -305,11 +305,12 @@
 
     <!-- Mobile Navigation Drawer -->
     <div class="mobile-nav-drawer" id="mobile-nav-drawer" aria-hidden="true">
-        <a href="ia-architecte-app/index.html" class="mobile-drawer-primary" data-i18n="nav_launch_ide_full">🚀 Launch IA Architecte Studio Pro</a>
-        <a href="ia-architecte-studio-ultra/index.html" class="mobile-drawer-ultra" data-i18n="nav_ultra_full">⚡ IA Architecte Studio Ultra v2.0</a>
+        <a href="ia-architecte-app/index.html" class="mobile-drawer-primary" data-i18n="nav_launch_ide_full">🚀 Launch Studio Pro v4.0 (323 Modules)</a>
+        <a href="ia-architecte-studio-ultra/index.html" class="mobile-drawer-ultra" data-i18n="nav_ultra_full">⚡ Studio ULTRA v3.0 (84 Tools · 78 Apps)</a>
+        <a href="ad-genius-ai/index.html" data-i18n="nav_ads_full">📣 Ad-Genius AI Pro (34 Ad Studios)</a>
         <a href="3d-studios/index.html" data-i18n="nav_3d_full">✨ 3D &amp; WebGL Studios (6)</a>
+        <a href="cyber-creative-studio/index.html" data-i18n="nav_music_full">🎵 Music Beat Maker &amp; 3D Video Studio</a>
         <a href="free-tools/index.html" data-i18n="nav_tools_full">🛠️ Free Developer Tools &amp; OmniConvert</a>
-        <a href="marketing-widgets/index.html" data-i18n="nav_marketing_full">📣 Marketing &amp; Interactive Widgets</a>
         <a href="arcade/index.html" data-i18n="nav_showcase_full">🎮 Arcade Showcase (21 Games)</a>
         <a href="#app-hub-showcase" class="mobile-drawer-close" data-i18n="nav_templates">📦 Free Starter Apps (1/Day)</a>
         <a href="#pricing" class="mobile-drawer-close" data-i18n="nav_pricing">💎 Pricing</a>
@@ -828,34 +829,53 @@
     <!-- ===== MAIN CONTENT (LASER FOCUS IDE ARCHITECTURE) ===== -->
     <main>
 
-        <!-- 1. HERO SECTION — CLEAR IDENTITY + INTERACTIVE PROMPT LAUNCHER ABOVE THE FOLD -->
-        <section class="hero">
+        <!-- 1. HERO SECTION — 3-SECOND CLARITY: UNIFIED SEARCH + 6 CLEAR START-BY-GOAL DOORS -->
+        <section class="hero hero-v3">
             <a href="ia-architecte-app/index.html" class="hero-eyebrow">
                 <span class="eyebrow-dot"></span>
-                <span data-i18n="hero_eyebrow">IA Architecte Studio Pro — Browser AI Web IDE &amp; 3D Code Engine</span>
+                <span data-i18n="hero_eyebrow">All-in-One Browser Studio — AI Code IDEs · 34 Ad Studios · 3D WebGL · Music &amp; Tools</span>
                 <span class="eyebrow-arrow">→</span>
             </a>
 
-            <h1 data-i18n="hero_title">Code Web Apps &amp; 3D Interfaces with AI</h1>
+            <!-- Discreet Returning-User Resume Strip (auto-hidden for new visitors) -->
+            <div id="portal-resume-strip" class="portal-resume-strip" aria-label="Recently visited studios"></div>
+
+            <h1 data-i18n="hero_title">What Do You Want to Create Today?</h1>
             <p class="hero-subtitle" data-i18n="hero_subtitle">
-                Describe any web app, SaaS dashboard, or interactive 3D component — generate clean HTML, CSS, JavaScript &amp; Three.js code live in your browser.
+                Build web apps with AI, launch high-converting ads, sculpt 3D WebGL visuals, compose music beats, or use offline developer tools — 100% in your browser.
             </p>
 
-            <!-- Instant Smart Ad & App Finder (100% Local · 0ms · 140+ Studios & Editable Apps) -->
-            <form class="prompt-launcher" id="hero-prompt-form" onsubmit="launchFromPrompt(event)">
-                <div class="prompt-mode-tabs" role="tablist" aria-label="Filter studios and apps">
-                    <button type="button" class="prompt-mode-btn active" data-target="all" onclick="selectPromptMode('all', this)">
-                        <span>⚡</span> <span data-i18n="mode_pro">All Studios (140+)</span>
-                    </button>
-                    <button type="button" class="prompt-mode-btn" data-target="ads" onclick="selectPromptMode('ads', this)">
-                        <span>📣</span> <span data-i18n="mode_ultra">Ad Studios (28)</span>
-                    </button>
-                    <button type="button" class="prompt-mode-btn" data-target="3d" onclick="selectPromptMode('3d', this)">
-                        <span>✨</span> <span data-i18n="mode_ui3d">3D WebGL &amp; Lab</span>
-                    </button>
-                    <button type="button" class="prompt-mode-btn" data-target="apps" onclick="selectPromptMode('apps', this)">
-                        <span>💻</span> <span data-i18n="mode_chrome">Editable Apps (38)</span>
-                    </button>
+            <!-- Unified Instant Smart Studio Finder (150+ Real Studios, Apps, Tools & Games) -->
+            <form class="prompt-launcher launcher-v3" id="hero-prompt-form" onsubmit="launchFromPrompt(event)">
+                <div class="launcher-v3-top">
+                    <div class="launcher-v3-tabs" role="tablist" aria-label="Filter studios and apps">
+                        <button type="button" class="prompt-mode-btn active" data-target="all" onclick="selectPromptMode('all', this)">
+                            <span>⚡</span> <span data-i18n="mode_pro">All (150+)</span>
+                        </button>
+                        <button type="button" class="prompt-mode-btn" data-target="ide" onclick="selectPromptMode('ide', this)">
+                            <span>💻</span> <span data-i18n="mode_ide">IDEs &amp; Apps</span>
+                        </button>
+                        <button type="button" class="prompt-mode-btn" data-target="ads" onclick="selectPromptMode('ads', this)">
+                            <span>📣</span> <span data-i18n="mode_ultra">Ads (34)</span>
+                        </button>
+                        <button type="button" class="prompt-mode-btn" data-target="3d" onclick="selectPromptMode('3d', this)">
+                            <span>✨</span> <span data-i18n="mode_ui3d">3D &amp; Lab</span>
+                        </button>
+                        <button type="button" class="prompt-mode-btn" data-target="media" onclick="selectPromptMode('media', this)">
+                            <span>🎵</span> <span data-i18n="mode_media">Music &amp; Games</span>
+                        </button>
+                        <button type="button" class="prompt-mode-btn" data-target="tools" onclick="selectPromptMode('tools', this)">
+                            <span>🛠️</span> <span data-i18n="mode_tools">Free Tools</span>
+                        </button>
+                    </div>
+                    <div class="launcher-v3-right">
+                        <button type="button" class="sf-kbd-btn" onclick="if(window.IASmartFinder)window.IASmartFinder.openPalette()" title="Quick Jump Palette">
+                            <kbd>Ctrl+K</kbd>
+                        </button>
+                        <button type="button" class="sf-wizard-btn" onclick="if(window.PortalAIGuide)window.PortalAIGuide.openWizard()">
+                            <span>🧭</span> <span data-i18n="btn_help_choose">Help me choose (10s)</span>
+                        </button>
+                    </div>
                 </div>
 
                 <div class="prompt-input-row">
@@ -863,7 +883,7 @@
                         type="text"
                         id="hero-prompt-input"
                         class="prompt-input"
-                        placeholder="Find any ad studio or editable app... e.g. restaurant, spin wheel, reels, whatsapp, 3D logo, ecommerce"
+                        placeholder="Search 150+ studios or type what you need... e.g. restaurant menu, music beat, 3D logo, PDF, SaaS"
                         data-i18n-placeholder="prompt_placeholder"
                         autocomplete="off"
                     >
@@ -872,35 +892,66 @@
                         <span data-i18n="prompt_submit">Find Studio</span>
                     </button>
                 </div>
-
-                <div class="prompt-chips">
-                    <span class="prompt-chips-label" data-i18n="prompt_try">Try:</span>
-                    <button type="button" class="prompt-chip" data-query="restaurant menu" data-cat="all" onclick="runQuickPrompt(this)">
-                        🍽️ <span data-i18n="chip_saas">Restaurant &amp; Menu</span>
-                    </button>
-                    <button type="button" class="prompt-chip" data-query="clock flash spin scratch reels" data-cat="ads" onclick="runQuickPrompt(this)">
-                        📣 <span data-i18n="chip_landing">Promo &amp; Video Ads</span>
-                    </button>
-                    <button type="button" class="prompt-chip" data-query="3d logo showroom neon" data-cat="all" onclick="runQuickPrompt(this)">
-                        🛍️ <span data-i18n="chip_pricing">3D Product &amp; Logo</span>
-                    </button>
-                    <button type="button" class="prompt-chip" data-query="whatsapp quote before after" data-cat="ads" onclick="runQuickPrompt(this)">
-                        ✨ <span data-i18n="chip_contact">Lead &amp; Quote Ads</span>
-                    </button>
-                </div>
             </form>
 
-            <!-- Hero Secondary Actions & Trust Strip -->
-            <div class="hero-actions-row">
-                <a href="ia-architecte-app/index.html" class="hero-btn-primary">
-                    <span>🚀</span> <span data-i18n="hero_cta_primary">Launch IA Architecte Studio Pro</span>
-                </a>
-                <a href="ia-architecte-studio-ultra/index.html" class="hero-btn-ultra">
-                    <span>⚡</span> <span data-i18n="hero_cta_ultra">IA Architecte Studio Ultra v2.0</span>
-                </a>
-                <a href="free-tools/index.html" class="hero-btn-secondary">
-                    <span>🛠️</span> <span data-i18n="hero_cta_secondary">Free Developer Tools</span>
-                </a>
+            <!-- 6 Clear "Start by Goal" Visual Doors (Instant Orientation for New Visitors) -->
+            <div class="goal-doors-wrap">
+                <div class="goal-doors-label">
+                    <span data-i18n="goal_doors_heading">⚡ Start in 1 Click — Pick Your Goal</span>
+                    <button type="button" class="ide-compare-btn" style="padding:4px 11px;font-size:0.74rem;" onclick="if(window.PortalAIGuide)window.PortalAIGuide.compareIDEs()">
+                        <span>❓</span> <span data-i18n="btn_pro_vs_ultra">Pro vs ULTRA?</span>
+                    </button>
+                </div>
+                <div class="goal-doors-grid">
+                    <a href="ia-architecte-app/index.html" class="goal-door" style="--door-accent:rgba(139,92,246,0.55);--door-bg:rgba(139,92,246,0.16);--door-text:#c4b5fd;">
+                        <div class="goal-door-icon">💻</div>
+                        <div class="goal-door-body">
+                            <div class="goal-door-title"><span data-i18n="door1_title">Code Web Apps</span> <span class="goal-door-tag">Pro v4.0</span></div>
+                            <div class="goal-door-sub" data-i18n="door1_sub">Monaco AI IDE · 323 modules · Clean export</div>
+                        </div>
+                        <span class="goal-door-arrow">→</span>
+                    </a>
+                    <a href="ia-architecte-studio-ultra/index.html" class="goal-door" style="--door-accent:rgba(245,158,11,0.58);--door-bg:rgba(245,158,11,0.16);--door-text:#fde68a;">
+                        <div class="goal-door-icon">⚡</div>
+                        <div class="goal-door-body">
+                            <div class="goal-door-title"><span data-i18n="door2_title">Visual App Builder</span> <span class="goal-door-tag">ULTRA v3.0</span></div>
+                            <div class="goal-door-sub" data-i18n="door2_sub">84 tools in 8 folders · 78 ready apps · AI Agency</div>
+                        </div>
+                        <span class="goal-door-arrow">→</span>
+                    </a>
+                    <a href="ad-genius-ai/index.html" class="goal-door" style="--door-accent:rgba(236,72,153,0.55);--door-bg:rgba(236,72,153,0.16);--door-text:#f9a8d4;">
+                        <div class="goal-door-icon">📣</div>
+                        <div class="goal-door-body">
+                            <div class="goal-door-title"><span data-i18n="door3_title">Ads, Menus &amp; Reels</span> <span class="goal-door-tag">34 Studios</span></div>
+                            <div class="goal-door-sub" data-i18n="door3_sub">Fake Chat UGC, QR Menus, Hormozi 9:16 &amp; Clock 3D</div>
+                        </div>
+                        <span class="goal-door-arrow">→</span>
+                    </a>
+                    <a href="3d-studios/index.html" class="goal-door" style="--door-accent:rgba(6,182,212,0.55);--door-bg:rgba(6,182,212,0.16);--door-text:#67e8f9;">
+                        <div class="goal-door-icon">✨</div>
+                        <div class="goal-door-body">
+                            <div class="goal-door-title"><span data-i18n="door4_title">3D, Shaders &amp; Logos</span> <span class="goal-door-tag">6 Studios</span></div>
+                            <div class="goal-door-sub" data-i18n="door4_sub">72 3D UI components, 4D Liquid Chrome &amp; SVG→3D</div>
+                        </div>
+                        <span class="goal-door-arrow">→</span>
+                    </a>
+                    <a href="cyber-creative-studio/index.html" class="goal-door" style="--door-accent:rgba(168,85,247,0.55);--door-bg:rgba(168,85,247,0.16);--door-text:#e9d5ff;">
+                        <div class="goal-door-icon">🎵</div>
+                        <div class="goal-door-body">
+                            <div class="goal-door-title"><span data-i18n="door5_title">Music &amp; 3D Videos</span> <span class="goal-door-tag">DAW + 60FPS</span></div>
+                            <div class="goal-door-sub" data-i18n="door5_sub">Beat Maker, Vocal Mic, 3D Intros &amp; AI Robot Hosts</div>
+                        </div>
+                        <span class="goal-door-arrow">→</span>
+                    </a>
+                    <a href="free-tools/index.html" class="goal-door" style="--door-accent:rgba(16,185,129,0.55);--door-bg:rgba(16,185,129,0.16);--door-text:#6ee7b7;">
+                        <div class="goal-door-icon">🛠️</div>
+                        <div class="goal-door-body">
+                            <div class="goal-door-title"><span data-i18n="door6_title">Free Offline Dev Tools</span> <span class="goal-door-tag">100% Free</span></div>
+                            <div class="goal-door-sub" data-i18n="door6_sub">OmniConvert Pro, Live Sandbox, SVG &amp; 21 Games</div>
+                        </div>
+                        <span class="goal-door-arrow">→</span>
+                    </a>
+                </div>
             </div>
 
             <div class="hero-trust-strip">
@@ -914,128 +965,97 @@
             </div>
         </section>
 
-        <!-- 2. BENTO GRID 1 + 3 — ONE FLAGSHIP CODING IDE + THREE FOCUSED HUBS -->
+        <!-- 2. COMPACT ECOSYSTEM: DUAL FLAGSHIP IDEs + TABBED COMMERCIAL AD POWERHOUSE + 4 SYMMETRIC HUBS -->
         <section id="ecosystem" class="ecosystem-section">
             <div class="section-heading">
                 <span class="section-eyebrow" data-i18n="eco_eyebrow">PLATFORM ARCHITECTURE</span>
-                <h2 data-i18n="eco_title">One AI Coding Studio. Three Specialized Suites.</h2>
-                <p data-i18n="eco_sub">Start coding immediately in our flagship AI Web IDE, or jump into a dedicated workspace when you need 3D visuals, developer utilities, or embeddable marketing widgets.</p>
+                <h2 data-i18n="eco_title">Two Flagship AI IDEs. Four Specialized Creative Suites.</h2>
+                <p data-i18n="eco_sub">Pick the exact workspace built for your task — zero bloat, instant live preview, and clean code export.</p>
             </div>
 
-            <!-- FLAGSHIP CARD (1) — IA ARCHITECTE STUDIO PRO -->
-            <article class="flagship-card">
-                <div class="flagship-copy">
+            <!-- SIDE-BY-SIDE DUAL FLAGSHIP IDEs (Eliminates Pro vs ULTRA confusion!) -->
+            <div class="dual-ide-grid">
+                <!-- Flagship 1: IA Architecte Studio Pro v4.0 -->
+                <article class="dual-ide-card">
                     <div class="flagship-badges">
-                        <span class="pill-flagship" data-i18n="flagship_badge">★ FLAGSHIP AI WEB IDE</span>
-                        <span class="pill-subtle" data-i18n="flagship_free">Free to Build &amp; Preview</span>
+                        <span class="pill-flagship" data-i18n="flagship_badge">★ FLAGSHIP MONACO AI IDE · v4.0</span>
+                        <span class="pill-subtle" data-i18n="flagship_free">323 Modules · 10 Folders</span>
                     </div>
-                    <h3 data-i18n="app1_title">IA Architecte Studio Pro</h3>
-                    <p data-i18n="app1_desc">Our complete browser-based AI development IDE. Turn plain text prompts into functional HTML, CSS, and JavaScript applications, edit live with Monaco Editor, design APIs, audit security, and export production-ready code.</p>
-
-                    <div class="flagship-features">
-                        <span class="feat-chip" data-i18n="f_prompt">⚡ Prompt-to-App Engine</span>
-                        <span class="feat-chip" data-i18n="f_monaco">💻 Monaco Code Editor</span>
-                        <span class="feat-chip" data-i18n="f_preview">👁️ Live Split Preview</span>
-                        <span class="feat-chip" data-i18n="f_export">📦 1-Click HTML / ZIP Export</span>
-                    </div>
-
-                    <div class="flagship-actions">
-                        <a href="ia-architecte-app/index.html" class="btn-flagship-primary" data-i18n="btn_launch_pro">🚀 Open IA Architecte Studio Pro</a>
+                    <h3 data-i18n="app1_title">IA Architecte Studio Pro v4.0</h3>
+                    <p data-i18n="app1_desc">Our pro browser code IDE powered by Monaco Editor. Generate HTML, CSS &amp; JavaScript apps from prompts, explore 323 modules organized in 10 compartments, ask IA Guide Bot v4.0, and export production code.</p>
+                    <div class="dual-ide-bestfor" data-i18n="pro_best_for">💡 Best for: Developers &amp; creators who want full Monaco code control, Game Dev, Shaders &amp; Security audits.</div>
+                    <div class="dual-ide-actions">
+                        <a href="ia-architecte-app/index.html" class="btn-flagship-primary" data-i18n="btn_launch_pro">🚀 Open Studio Pro v4.0</a>
                         <a href="ia-architecte-studio-pro/index.html" class="btn-flagship-ghost" data-i18n="btn_feature_tour">Feature Overview</a>
                     </div>
-                </div>
+                </article>
 
-                <!-- Clean Visual Code-to-App Preview Mockup -->
-                <div class="flagship-visual" aria-hidden="true">
-                    <div class="ide-window">
-                        <div class="ide-titlebar">
-                            <div class="ide-dots">
-                                <span style="background:#ef4444"></span>
-                                <span style="background:#f59e0b"></span>
-                                <span style="background:#10b981"></span>
-                            </div>
-                            <span class="ide-filename">index.html — IA Architecte Studio Pro</span>
-                            <span class="ide-live-pill">● LIVE 60 FPS</span>
-                        </div>
-                        <div class="ide-split">
-                            <div class="ide-code-pane">
-                                <div class="code-line"><span class="c-muted">01</span> <span class="c-kw">&lt;section</span> <span class="c-attr">class</span>=<span class="c-str">"saas-hero"</span><span class="c-kw">&gt;</span></div>
-                                <div class="code-line"><span class="c-muted">02</span>   <span class="c-kw">&lt;h1&gt;</span>Analytics Pro<span class="c-kw">&lt;/h1&gt;</span></div>
-                                <div class="code-line"><span class="c-muted">03</span>   <span class="c-kw">&lt;div</span> <span class="c-attr">class</span>=<span class="c-str">"kpi-grid"</span><span class="c-kw">&gt;</span></div>
-                                <div class="code-line"><span class="c-muted">04</span>     <span class="c-cm">// AI generated KPI cards</span></div>
-                                <div class="code-line"><span class="c-muted">05</span>     <span class="c-fn">renderChart</span>(<span class="c-str">'revenue'</span>);</div>
-                                <div class="code-line"><span class="c-muted">06</span>   <span class="c-kw">&lt;/div&gt;</span></div>
-                                <div class="code-line"><span class="c-muted">07</span> <span class="c-kw">&lt;/section&gt;</span></div>
-                                <div class="ide-prompt-badge">✦ Prompt compiled in 2.4s · 0 errors</div>
-                            </div>
-                            <div class="ide-preview-pane">
-                                <div class="mock-kpi">
-                                    <span class="mock-label">MRR Growth</span>
-                                    <strong class="mock-val">$42,800</strong>
-                                    <span class="mock-delta">+28.4%</span>
-                                </div>
-                                <div class="mock-bars">
-                                    <span style="height:40%"></span>
-                                    <span style="height:65%"></span>
-                                    <span style="height:52%"></span>
-                                    <span style="height:82%"></span>
-                                    <span style="height:95%"></span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </article>
-
-            <!-- CO-FLAGSHIP ADVERTISING POWERHOUSE — AD-GENIUS AI PRO (34 COMMERCIAL STUDIOS + FREE IDE CODE EDITING + 6-FORMAT KIT) -->
-            <article class="ad-spotlight-card">
-                <div class="ad-spotlight-top">
-                    <div class="ad-spotlight-copy">
-                        <div class="flagship-badges">
-                            <span class="pill-flagship" style="background:linear-gradient(135deg,#f59e0b,#ec4899);" data-i18n="ad_spot_badge">📣 34 COMMERCIAL ADVERTISING STUDIOS</span>
-                            <span class="pill-subtle" data-i18n="ad_spot_sub">1-Click Visual Builder + Free Code Editing in IDE + 6-Format Kit ZIP</span>
-                        </div>
-                        <h3 data-i18n="ad_spot_title">Ad-Genius AI Pro — Interactive Advertising Suite</h3>
-                        <p data-i18n="ad_spot_desc">Launch high-converting ads for e-commerce, restaurants, real estate, auto &amp; agencies in seconds — Fake Chat UGC, 3D Mystery Box, Shoppable Hotspots, 5★ Review Walls, Quiz Funnels, Hormozi 9:16 Videos &amp; 1-Click 6-Format Campaign Kits.</p>
-                    </div>
-                    <a href="ad-genius-ai/index.html" class="ad-spotlight-cta" data-i18n="ad_spot_cta">⚡ Open All 34 Ad Studios →</a>
-                </div>
-                <div class="ad-spotlight-pill-row">
-                    <a href="ad-genius-ai/index.html?studio=chat-ugc-ad" class="ad-quick-pill is-new">📱 Fake Chat UGC ★</a>
-                    <a href="ad-genius-ai/index.html?studio=mystery-box-3d" class="ad-quick-pill is-new">🎁 3D Mystery Box ★</a>
-                    <a href="ad-genius-ai/index.html?studio=shoppable-hotspot" class="ad-quick-pill is-new">🛍️ Shoppable Hotspots ★</a>
-                    <a href="ad-genius-ai/index.html?studio=review-proof-wall" class="ad-quick-pill is-new">⭐ 5★ Review Wall ★</a>
-                    <a href="ad-genius-ai/index.html?studio=quiz-funnel-ad" class="ad-quick-pill is-new">🧠 Quiz Funnel ★</a>
-                    <a href="ad-genius-ai/index.html?studio=hormozi-video-ad" class="ad-quick-pill is-new">🔥 Hormozi 9:16 ★</a>
-                    <a href="ad-genius-ai/index.html?studio=realty-auto-card" class="ad-quick-pill is-new">🏠 Realty/Auto Calc ★</a>
-                    <a href="ad-genius-ai/index.html?studio=flash-sale" class="ad-quick-pill" data-i18n="pill_flash_sale">⏳ Flash Sale FOMO</a>
-                    <a href="ad-genius-ai/index.html?studio=before-after" class="ad-quick-pill" data-i18n="pill_before_after">⚖️ Before / After Slider</a>
-                    <a href="ad-genius-ai/index.html?studio=whatsapp-lead" class="ad-quick-pill" data-i18n="pill_whatsapp">💬 WhatsApp Lead Widget</a>
-                    <a href="ad-genius-ai/index.html?studio=digital-menu" class="ad-quick-pill" data-i18n="pill_digital_menu">🍽️ Digital Menu QR</a>
-                    <a href="ad-genius-ai/index.html?studio=showroom-3d" class="ad-quick-pill" data-i18n="pill_showroom_3d">🛍️ 3D Product Showroom</a>
-                </div>
-            </article>
-
-            <!-- VIP 3D PROMO SPOTLIGHT — CLOCK ULTRA 3D BILLBOARD & BRAND ENGINE -->
-            <article class="clock-promo-card">
-                <div class="clock-promo-copy">
+                <!-- Flagship 2: IA Architecte Studio ULTRA v3.0 -->
+                <article class="dual-ide-card is-ultra">
                     <div class="flagship-badges">
-                        <span class="pill-flagship" style="background:linear-gradient(135deg,#06b6d4,#6366f1);" data-i18n="clock_promo_badge">🕒💎 3D ADVERTISING &amp; STOREFRONT DISPLAY</span>
-                        <span class="pill-subtle" data-i18n="clock_promo_sub">Billboard TV + QR · Happy Hour Offers · 60 FPS Video</span>
+                        <span class="pill-flagship" style="background:linear-gradient(135deg,#f59e0b,#ec4899);" data-i18n="ultra_badge">⚡ VISUAL AI APP BUILDER · v3.0</span>
+                        <span class="pill-subtle" data-i18n="ultra_sub_badge">84 Tools · 78 Ready Apps</span>
                     </div>
-                    <h3 data-i18n="clock_promo_title">Clock Ultra 3D — Interactive Brand Clock &amp; Billboard Engine</h3>
-                    <p data-i18n="clock_promo_desc">Turn a 3D Swiss-style WebGL watch into a live storefront TV billboard with scannable QR codes, dynamic Happy Hour deals per hour, 3D Link-in-Bio, 60 FPS WebM video export — or edit every line of code in our IDE.</p>
-                    <div class="ad-spotlight-pill-row">
-                        <a href="studio-3d-4d-pro/index.html?tool=clock-ultra&amp;preset=billboard" class="ad-quick-pill is-new" data-i18n="pill_cu_billboard">📢 Billboard TV + QR ★</a>
-                        <a href="studio-3d-4d-pro/index.html?tool=clock-ultra&amp;preset=happy-hour" class="ad-quick-pill" data-i18n="pill_cu_happyhour">🍽️ Happy Hour Offers</a>
-                        <a href="studio-3d-4d-pro/index.html?tool=clock-ultra&amp;preset=social" class="ad-quick-pill" data-i18n="pill_cu_social">🔗 3D Link-in-Bio</a>
-                        <a href="studio-3d-4d-pro/index.html?tool=clock-ultra&amp;preset=countdown" class="ad-quick-pill" data-i18n="pill_cu_countdown">⏳ 48h Drop Countdown</a>
+                    <h3 data-i18n="ultra_title">IA Architecte Studio ULTRA v3.0</h3>
+                    <p data-i18n="ultra_desc">Visual multi-screen app workbench organized into 8 clean compartments: 4-Step No-Code Wizard, 4-Agent AI Agency (50 apps), App Hub (28 apps), Gemini 2.5 Flash Live Copilot, Ctrl+K &amp; ULTRA AI Guide Bot.</p>
+                    <div class="dual-ide-bestfor" data-i18n="ultra_best_for">💡 Best for: Fast visual building, cloning sites, starting from 78 real apps, Stripe paywalls &amp; 1-click PWA/Cloud deploy.</div>
+                    <div class="dual-ide-actions">
+                        <a href="ia-architecte-studio-ultra/index.html" class="btn-ultra-launch" data-i18n="btn_launch_ultra">⚡ Launch Studio ULTRA v3.0 →</a>
+                        <button type="button" class="ide-compare-btn" onclick="if(window.PortalAIGuide)window.PortalAIGuide.compareIDEs()" data-i18n="btn_compare_ides">⚖️ Compare Pro vs ULTRA</button>
                     </div>
-                    <div class="clock-promo-actions">
-                        <a href="studio-3d-4d-pro/index.html?tool=clock-ultra&amp;preset=luxury" class="clock-promo-cta" data-i18n="clock_promo_cta">⚡ Launch Clock Ultra 3D →</a>
-                        <a href="studio-3d-4d-pro/index.html?tool=clock-ultra&amp;preset=luxury&amp;edit=1" class="clock-promo-ide" data-i18n="clock_promo_ide">💻 Edit Code in IDE</a>
+                </article>
+            </div>
+
+            <!-- UNIFIED COMMERCIAL ADVERTISING POWERHOUSE (AD-GENIUS 34 + CLOCK ULTRA 3D WITH 4 CLEAN NICHE TABS) -->
+            <article class="ad-unified-card">
+                <div>
+                    <div class="flagship-badges">
+                        <span class="pill-flagship" style="background:linear-gradient(135deg,#f59e0b,#ec4899);" data-i18n="ad_spot_badge">📣 34 AD STUDIOS + CLOCK ULTRA 3D</span>
+                        <span class="pill-subtle" data-i18n="ad_spot_sub">Visual Builder · Free Edit in IDE · 6-Format Kit ZIP</span>
+                    </div>
+                    <h3 style="font-family:'Outfit',sans-serif;font-size:1.45rem;font-weight:800;margin:10px 0 8px;color:#fff;" data-i18n="ad_spot_title">Ad-Genius AI Pro &amp; Clock Ultra 3D Billboard</h3>
+                    <p style="font-size:0.9rem;color:#cbd5e1;line-height:1.55;margin:0;" data-i18n="ad_spot_desc">Launch high-converting interactive ads, 9:16 Reels, QR restaurant menus, and 3D storefront TV billboards in seconds — pick your niche below:</p>
+
+                    <!-- 4 Clean Niche Tabs (replaces the cluttered 16-pill wall!) -->
+                    <div class="ad-niche-tabs" role="tablist">
+                        <button type="button" class="ad-niche-tab active" onclick="selectAdNicheTab('ecom', this)" data-i18n="ad_tab_ecom">🛒 E-Commerce &amp; FOMO</button>
+                        <button type="button" class="ad-niche-tab" onclick="selectAdNicheTab('video', this)" data-i18n="ad_tab_video">🎬 9:16 Video &amp; UGC</button>
+                        <button type="button" class="ad-niche-tab" onclick="selectAdNicheTab('local', this)" data-i18n="ad_tab_local">🍽️ Restaurants &amp; Local</button>
+                        <button type="button" class="ad-niche-tab" onclick="selectAdNicheTab('leads', this)" data-i18n="ad_tab_leads">💼 Leads, Quotes &amp; 3D TV</button>
+                    </div>
+
+                    <div id="ad-pane-ecom" class="ad-niche-pane active">
+                        <a href="ad-genius-ai/index.html?studio=mystery-box-3d" class="ad-quick-pill is-new">🎁 3D Mystery Box ★</a>
+                        <a href="ad-genius-ai/index.html?studio=shoppable-hotspot" class="ad-quick-pill is-new">🛍️ Shoppable Hotspots ★</a>
+                        <a href="ad-genius-ai/index.html?studio=flash-sale" class="ad-quick-pill" data-i18n="pill_flash_sale">⏳ Flash Sale FOMO</a>
+                        <a href="ad-genius-ai/index.html?studio=showroom-3d" class="ad-quick-pill" data-i18n="pill_showroom_3d">🛍️ 3D Product Showroom</a>
+                    </div>
+                    <div id="ad-pane-video" class="ad-niche-pane">
+                        <a href="ad-genius-ai/index.html?studio=chat-ugc-ad" class="ad-quick-pill is-new">📱 Fake Chat UGC ★</a>
+                        <a href="ad-genius-ai/index.html?studio=hormozi-video-ad" class="ad-quick-pill is-new">🔥 Hormozi 9:16 ★</a>
+                        <a href="ad-genius-ai/index.html?studio=reels-animator" class="ad-quick-pill" data-i18n="pill_reels">🎬 9:16 Reels Animator</a>
+                        <a href="ad-genius-ai/index.html?studio=kinetic-typography" class="ad-quick-pill">🔤 Kinetic Motion Text</a>
+                    </div>
+                    <div id="ad-pane-local" class="ad-niche-pane">
+                        <a href="ad-genius-ai/index.html?studio=digital-menu" class="ad-quick-pill is-new" data-i18n="pill_digital_menu">🍽️ Digital Menu QR</a>
+                        <a href="studio-3d-4d-pro/index.html?tool=clock-ultra&amp;preset=happy-hour" class="ad-quick-pill" data-i18n="pill_cu_happyhour">🕒 Happy Hour TV Deals</a>
+                        <a href="ad-genius-ai/index.html?studio=before-after" class="ad-quick-pill" data-i18n="pill_before_after">⚖️ Before / After Slider</a>
+                        <a href="ad-genius-ai/index.html?studio=spin-wheel" class="ad-quick-pill" data-i18n="pill_spin_wheel">🎡 Spin Wheel Coupon</a>
+                    </div>
+                    <div id="ad-pane-leads" class="ad-niche-pane">
+                        <a href="ad-genius-ai/index.html?studio=review-proof-wall" class="ad-quick-pill is-new">⭐ 5★ Review Wall ★</a>
+                        <a href="ad-genius-ai/index.html?studio=quiz-funnel-ad" class="ad-quick-pill is-new">🧠 Quiz Funnel ★</a>
+                        <a href="ad-genius-ai/index.html?studio=realty-auto-card" class="ad-quick-pill is-new">🏠 Realty/Auto Calc ★</a>
+                        <a href="ad-genius-ai/index.html?studio=whatsapp-lead" class="ad-quick-pill" data-i18n="pill_whatsapp">💬 WhatsApp Lead Widget</a>
+                    </div>
+
+                    <div class="clock-promo-actions" style="margin-top:16px;">
+                        <a href="ad-genius-ai/index.html" class="ad-spotlight-cta" data-i18n="ad_spot_cta">⚡ Open All 34 Ad Studios →</a>
+                        <a href="studio-3d-4d-pro/index.html?tool=clock-ultra&amp;preset=billboard" class="clock-promo-ide" data-i18n="clock_promo_cta">🕒 Launch Clock Ultra 3D →</a>
                     </div>
                 </div>
+
+                <!-- Preserved Live 60 FPS Analog Clock Visual Widget -->
                 <a href="studio-3d-4d-pro/index.html?tool=clock-ultra&amp;preset=luxury" class="clock-promo-visual" aria-label="Launch Clock Ultra 3D">
                     <div class="clock-mini-dial">
                         <span class="clock-mini-hand hr"></span>
@@ -1046,28 +1066,13 @@
                     <div class="clock-promo-live-tag">
                         <span class="clock-promo-live-dot"></span>
                         <span class="clock-live-digital">--:--:--</span>
-                        <span data-i18n="clock_promo_live">LIVE 3D CLOCK</span>
+                        <span data-i18n="clock_promo_live">CLOCK 3D LIVE</span>
                     </div>
                 </a>
             </article>
 
-            <!-- COMPANION IDE STRIP — IA ARCHITECTE STUDIO ULTRA v2.0 -->
-            <article class="ultra-companion-card">
-                <div class="ultra-companion-left">
-                    <div class="ultra-icon-box">⚡</div>
-                    <div class="ultra-companion-copy">
-                        <div class="ultra-companion-head">
-                            <h3 data-i18n="ultra_title">IA Architecte Studio Ultra v2.0</h3>
-                            <span class="pill-ultra" data-i18n="ultra_badge">COMPANION IDE · 28+ APPS</span>
-                        </div>
-                        <p data-i18n="ultra_desc">Next-gen multi-screen AI workbench featuring 28+ functional app templates, visual CSS &amp; database inspector, 3D/AR spatial previews, and DevOps packager.</p>
-                    </div>
-                </div>
-                <a href="ia-architecte-studio-ultra/index.html" class="btn-ultra-launch" data-i18n="btn_launch_ultra">⚡ Launch Studio Ultra v2.0 →</a>
-            </article>
-
-            <!-- 3 FOCUSED HUB CARDS -->
-            <div class="hubs-bento-grid">
+            <!-- 4 SYMMETRIC SPECIALIZED HUB CARDS (2x2 — Now surfaces Cyber Creative Music & Video!) -->
+            <div class="hubs-bento-grid grid-2x2">
                 <!-- Hub 1: 3D & WebGL Visual Studios -->
                 <article class="bento-hub-card">
                     <div class="bento-card-head">
@@ -1075,7 +1080,7 @@
                         <span class="bento-count" data-i18n="hub1_badge">6 Visual Studios</span>
                     </div>
                     <h3 data-i18n="hub1_title">3D &amp; WebGL Studios</h3>
-                    <p data-i18n="hub1_desc">72+ interactive 3D UI components (React/Vue/HTML), 18 Liquid Chrome 4D shaders, SVG/DXF 3D extruder, Sci-Fi HUDs, and 3D video intros.</p>
+                    <p data-i18n="hub1_desc">72+ interactive 3D UI components (React/Vue/HTML), 18 Liquid Chrome 4D shaders, SVG/DXF 3D extruder &amp; Sci-Fi HUDs.</p>
                     <ul class="bento-list">
                         <li><a href="3d-creative-studio/index.html" data-i18n="hub1_l1">3D Creative Studio (72 UI Components)</a></li>
                         <li><a href="3d-liquid-chrome-studio/index.html" data-i18n="hub1_l2">3D Liquid Chrome &amp; Neon (18 4D)</a></li>
@@ -1084,30 +1089,46 @@
                     <a href="3d-studios/index.html" class="bento-cta" data-i18n="hub1_cta">Explore All 6 3D Studios →</a>
                 </article>
 
-                <!-- Hub 2: Free Developer Tools & OmniConvert -->
+                <!-- Hub 2: Music Beat Maker, 3D Video & Arcade -->
+                <article class="bento-hub-card">
+                    <div class="bento-card-head">
+                        <div class="bento-icon" style="background:rgba(168,85,247,0.18);border:1px solid rgba(168,85,247,0.4);">🎵</div>
+                        <span class="bento-count" data-i18n="hub4_badge">DAW · 60 FPS Video · 21 Games</span>
+                    </div>
+                    <h3 data-i18n="hub4_title">Music, 3D Video &amp; Arcade</h3>
+                    <p data-i18n="hub4_desc">Compose synthwave beats with local vocal recording, build 3D YouTube intros with talking AI robot hosts, or play 21 free browser games.</p>
+                    <ul class="bento-list">
+                        <li><a href="cyber-creative-studio/index.html" data-i18n="hub4_l1">Cyber Music &amp; Beat Maker Studio (WAV + Mic)</a></li>
+                        <li><a href="cyber-creative-studio/index.html" data-i18n="hub4_l2">3D Video Intros &amp; Talking AI Robot Hosts</a></li>
+                        <li><a href="arcade/index.html" data-i18n="hub4_l3">Arcade Showcase (21 3D, AR &amp; Retro Games)</a></li>
+                    </ul>
+                    <a href="cyber-creative-studio/index.html" class="bento-cta" data-i18n="hub4_cta">Open Music &amp; 3D Video Studio →</a>
+                </article>
+
+                <!-- Hub 3: Free Developer Tools & OmniConvert -->
                 <article class="bento-hub-card">
                     <div class="bento-card-head">
                         <div class="bento-icon icon-emerald">🛠️</div>
                         <span class="bento-count" data-i18n="hub2_badge">100% Free &amp; Offline</span>
                     </div>
                     <h3 data-i18n="hub2_title">Developer Tools &amp; Sandbox</h3>
-                    <p data-i18n="hub2_desc">Fast client-side tools built for everyday web development: OmniConvert Pro, live HTML/CSS/JS Playground, Tailwind→CSS, SVG Optimizer &amp; Dev Swiss Kit.</p>
+                    <p data-i18n="hub2_desc">Fast client-side tools built for everyday web development: OmniConvert Pro, live HTML/CSS/JS Playground, Tailwind→CSS &amp; SVG Optimizer.</p>
                     <ul class="bento-list">
-                        <li><a href="free-tools/omni-convert/index.html" data-i18n="hub2_l1">OmniConvert Pro 2.0 (JSON/YAML/QR)</a></li>
+                        <li><a href="free-tools/omni-convert/index.html" data-i18n="hub2_l1">OmniConvert Pro 2.0 (Image/PDF/JSON/QR)</a></li>
                         <li><a href="free-tools/playground/index.html" data-i18n="hub2_l2">Live HTML/CSS/JS Sandbox v2.0</a></li>
                         <li><a href="free-tools/converters/tailwind-to-vanilla/index.html" data-i18n="hub2_l3">Tailwind → CSS &amp; SVG Optimizer</a></li>
                     </ul>
                     <a href="free-tools/index.html" class="bento-cta" data-i18n="hub2_cta">Open Free Dev Tools Hub →</a>
                 </article>
 
-                <!-- Hub 3: Marketing & Interactive Widgets -->
+                <!-- Hub 4: Marketing & Interactive Widgets -->
                 <article class="bento-hub-card">
                     <div class="bento-card-head">
                         <div class="bento-icon icon-amber">📣</div>
-                        <span class="bento-count" data-i18n="hub3_badge">30+ Generators</span>
+                        <span class="bento-count" data-i18n="hub3_badge">43+ Generators</span>
                     </div>
                     <h3 data-i18n="hub3_title">Marketing &amp; 3D Widgets</h3>
-                    <p data-i18n="hub3_desc">Create embeddable 3D product showrooms, scratch cards, spin-to-win wheels, digital vCards, and animated HTML5 ads for Shopify, WordPress &amp; Webflow.</p>
+                    <p data-i18n="hub3_desc">Create embeddable 3D product showrooms, scratch cards, spin-to-win wheels, digital vCards, and animated HTML5 ads for Shopify &amp; WordPress.</p>
                     <ul class="bento-list">
                         <li><a href="ad-genius-ai/index.html" data-i18n="hub3_l1">Ad-Genius AI Pro (34 Ad Studios)</a></li>
                         <li><a href="3d-marketing-lab/index.html" data-i18n="hub3_l2">3D Marketing Lab (9 Viral Tools)</a></li>
@@ -1270,10 +1291,10 @@
 
                     <div class="qa-item">
                         <button type="button" class="qa-trigger" onclick="toggleQA(this)">
-                            <span data-i18n="qa_q2">What is the difference between Studio Pro and Studio Ultra v2.0?</span>
+                            <span data-i18n="qa_q2">What is the difference between Studio Pro v4.0 and Studio ULTRA v3.0?</span>
                             <svg class="qa-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
                         </button>
-                        <div class="qa-body"><p data-i18n="qa_a2">IA Architecte Studio Pro is our flagship Monaco-based AI Web IDE for coding, auditing, and exporting web apps. Studio Ultra v2.0 is an optional companion workbench with 28+ multi-screen app templates and spatial previews.</p></div>
+                        <div class="qa-body"><p data-i18n="qa_a2">IA Architecte Studio Pro v4.0 is our flagship Monaco-based AI Web IDE (323 modules in 10 compartments + Guide Bot) for deep coding and exporting. Studio ULTRA v3.0 is our visual multi-screen workbench with 84 tools in 8 compartments, 78 ready-made apps (28 App Hub + 50 AI Agency), and 1-click PWA/Cloud deploy.</p></div>
                     </div>
 
                     <div class="qa-item">
@@ -1331,9 +1352,10 @@
             <div class="footer-col">
                 <h4 class="footer-col-title" data-i18n="footer_col_coding">AI Coding &amp; 3D</h4>
                 <ul class="footer-links">
-                    <li><a href="ia-architecte-app/index.html" data-i18n="footer_link_architecte">IA Architecte Studio Pro</a></li>
+                    <li><a href="ia-architecte-app/index.html" data-i18n="footer_link_architecte">IA Architecte Studio Pro v4.0</a></li>
                     <li><a href="ia-architecte-studio-pro/index.html" data-i18n="footer_link_pro_overview">Studio Pro Feature Overview</a></li>
-                    <li><a href="ia-architecte-studio-ultra/index.html" data-i18n="footer_link_ultra">IA Architecte Studio Ultra v2.0</a></li>
+                    <li><a href="ia-architecte-studio-ultra/index.html" data-i18n="footer_link_ultra">IA Architecte Studio ULTRA v3.0</a></li>
+                    <li><a href="cyber-creative-studio/index.html" data-i18n="footer_link_music">Cyber Music &amp; 3D Video Studio</a></li>
                     <li><a href="3d-studios/index.html" data-i18n="footer_link_3d_hub">All 3D &amp; WebGL Studios (6)</a></li>
                     <li><a href="3d-creative-studio/index.html">3D Creative Studio (72 UI)</a></li>
                     <li><a href="3d-liquid-chrome-studio/index.html" data-i18n="footer_link_chrome">3D Liquid Chrome &amp; Neon</a></li>
@@ -1447,14 +1469,15 @@
     </div>
 
     <!-- Core Scripts (Order preserved!) -->
-    <script src="js/i18n.js?v=20261129_v7"></script>
+    <script src="js/i18n.js?v=20261202"></script>
     <script src="js/main.js?v=20261127_v3"></script>
     <script src="js/admin-portal.js?v=20261129_mobile"></script>
     <script src="js/jszip.min.js"></script>
     <script src="js/app-hub.js?v=20261128"></script>
-    <script src="js/smart-finder.js?v=20261129"></script>
+    <script src="js/smart-finder.js?v=20261202"></script>
+    <script src="js/portal-ai-guide.js?v=20261202"></script>
 
-    <!-- Homepage Interactive Logic (Instant Smart Ad & App Finder, Mobile Drawer, Q&A, Share, Auth & PWA) -->
+    <!-- Homepage Interactive Logic (Instant Smart Finder, Ad Niche Tabs, Mobile Drawer, Q&A, Share, Auth & PWA) -->
     <script>
     (function() {
         window.selectPromptMode = function(mode, btn) {
@@ -1469,6 +1492,14 @@
             var q = btn.getAttribute('data-query') || '';
             var cat = btn.getAttribute('data-cat') || 'all';
             if (window.IASmartFinder) window.IASmartFinder.search(q, cat);
+        };
+
+        window.selectAdNicheTab = function(tabId, btn) {
+            document.querySelectorAll('.ad-niche-tab').forEach(function(b) { b.classList.remove('active'); });
+            document.querySelectorAll('.ad-niche-pane').forEach(function(p) { p.classList.remove('active'); });
+            if (btn) btn.classList.add('active');
+            var pane = document.getElementById('ad-pane-' + tabId);
+            if (pane) pane.classList.add('active');
         };
 
         // Mobile navigation drawer
