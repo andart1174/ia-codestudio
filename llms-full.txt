@@ -4,38 +4,48 @@ Canonical URL: https://ia-codestudio.com/
 French Portal: https://ia-codestudio.com/fr/
 Sitemap: https://ia-codestudio.com/sitemap.xml
 Languages Supported: English (EN) and French (FR)
-Pricing Model: Freemium — $0 Free Starter (full live preview, 10+ offline dev tools, 1 starter app ZIP export/day, live demos & showcase) | $10/month Pro Creator (unlimited HTML/CSS/JS/ZIP/React/Vue/GLB/3MF exports across all studios via Stripe).
-Architecture: 100% browser-based Vanilla HTML5, CSS3, ES6+ JavaScript, Monaco & CodeMirror editors, Three.js WebGL, client-side JSZip, Firebase Auth/Firestore, Netlify CDN & Serverless Functions.
+Pricing Model: Freemium — $0 Free Starter (full live preview, Edit Code in IDE, 10+ offline dev tools, 1 starter app ZIP export/day with attribution badge, live demos & 21 showcase games) | $10/month Pro Creator (unlimited white-label HTML/CSS/JS/ZIP/React/Vue/GLB/3MF/WebM exports across all studios via server-verified Stripe Checkout).
+Architecture: 100% browser-based Vanilla HTML5, CSS3, ES6+ JavaScript, Monaco & CodeMirror editors, Three.js WebGL, Web Audio API, client-side JSZip, Firebase Auth/Firestore, Netlify CDN & HMAC-verified Serverless Functions.
 
 ---
 
 ## 1. Flagship AI Web IDE Workspaces
 
-### IA Architecte Studio Pro
+### IA Architecte Studio Pro v4.0
 - Live App: https://ia-codestudio.com/ia-architecte-app/
 - Feature Overview: https://ia-codestudio.com/ia-architecte-studio-pro/
 - Purpose: Flagship browser AI IDE for generating, editing, auditing, and exporting standalone HTML, CSS, JavaScript, and Three.js web applications from plain English or French prompts.
-- Capabilities: Monaco Code Editor, Prompt-to-App generation, Live split-screen 60 FPS preview, API design, SaaS templates, cybersecurity & accessibility auditing, Tailwind transpilation, 1-click standalone HTML & modular ZIP export.
+- Capabilities: 323 modules neatly organized into 10 functional compartments with Essential Mode (~50 core tools), built-in bilingual AI Guide Bot, Monaco Code Editor, Prompt-to-App generation, Live split-screen 60 FPS preview, API design, SaaS templates, cybersecurity & accessibility auditing, Tailwind transpilation, and 1-click standalone HTML & modular ZIP export.
 - Deep-Link Prompt Launch: Supports `https://ia-codestudio.com/ia-architecte-app/?prompt=YOUR_PROMPT&lang=en` (or `lang=fr`) to auto-fill and execute an AI prompt on launch.
 
-### IA Architecte Studio Ultra v2.0
+### IA Architecte Studio ULTRA v3.0
 - Live App: https://ia-codestudio.com/ia-architecte-studio-ultra/
-- Purpose: Companion multi-screen AI workbench featuring 28+ functional app templates, visual CSS style editor, local database engine, 3D/AR spatial previews, and DevOps packager (Dockerfile, docker-compose, nginx.conf, Cloudflare Worker).
+- Purpose: Companion multi-screen AI workbench featuring 84 visual & engineering tools across 8 compartments, 78+ real functional app templates (App Hub), built-in ULTRA Guide Bot, visual CSS style editor, local database engine, 3D/AR/XR & Cosmic Odyssey spatial previews, and DevOps packager (Dockerfile, docker-compose, nginx.conf, Cloudflare Worker).
 
 ---
 
-## 2. 3D & WebGL Visual Studios Hub (https://ia-codestudio.com/3d-studios/)
+## 2. Dedicated High-Intent Tool Pages
+1. **Restaurant & Café QR Digital Menu Maker** (`https://ia-codestudio.com/restaurant-qr-menu-maker.html`): Mobile-first interactive QR menus with zero recurring SaaS fees, paired with Happy Hour 3D TV Billboard (`Clock Ultra 3D`).
+2. **Fake iMessage & WhatsApp Chat UGC Video Ad Maker** (`https://ia-codestudio.com/fake-imessage-ugc-ad-maker.html`): Vertical 9:16 animated iMessage/WhatsApp conversation UGC video ads with typing bubbles, notification SFX & direct WebM export.
+3. **Hormozi Split-Screen 9:16 Captions Video Ad Maker** (`https://ia-codestudio.com/hormozi-captions-video-maker.html`): High-retention Problem vs Solution vertical video ad maker with synchronized bold kinetic word-by-word captions.
+4. **WhatsApp Chat & Lead Booking Widget Generator** (`https://ia-codestudio.com/whatsapp-chat-widget-generator.html`): Floating WhatsApp lead capture bubble with quick-reply booking prompts for WordPress, Shopify, Webflow & HTML websites.
+5. **Before & After Image Comparison Slider Widget** (`https://ia-codestudio.com/before-after-slider-widget.html`): 60 FPS touch-friendly drag-to-reveal comparison slider widget for dental clinics, beauty salons, auto detailing & real estate.
+6. **Online Beat Maker, Vocal FX & 3D Music Visualizer** (`https://ia-codestudio.com/online-beat-maker-vocal-studio.html`): Zero-install Web Audio beat sequencer, local microphone vocal recorder with FX, and 3D WebGL audio-reactive music video visualizer.
+
+---
+
+## 3. 3D & WebGL Visual Studios Hub (https://ia-codestudio.com/3d-studios/)
 
 1. **3D Creative Studio v2.0** (`https://ia-codestudio.com/3d-creative-studio/`): 72+ customizable 3D web UI components across 20 categories (3D buttons, holographic cards, 3D globes, Bento grids, interactive menus, Web Audio synths) with HTML, React JSX, Vue 3 SFC, and Web Component exports.
 2. **3D Liquid Chrome & Neon Studio** (`https://ia-codestudio.com/3d-liquid-chrome-studio/`): 18 procedural 4D WebGL compartments (Cyber-Mecha 4D, Haute Horlogerie Tourbillon, Hypercar, Stargate Portal, Alien Mothership, Living Fractals, Metaballs) with real-time liquid chrome reflection shaders, audio reactivity, and 3MF multicolor 3D-print / GLB / standalone HTML exports. Guide: `https://ia-codestudio.com/3d-liquid-chrome-generator.html`.
-3. **Studio 3D/4D Pro** (`https://ia-codestudio.com/studio-3d-4d-pro/`): 2D vector extruder (SVG & DXF to volumetric 3D Three.js meshes), 3D model importer (STL, GLB, OBJ), procedural generators, and standalone HTML/ZIP compiler.
+3. **Studio 3D/4D Pro & Clock Ultra 3D** (`https://ia-codestudio.com/studio-3d-4d-pro/`): 2D vector extruder (SVG & DXF to volumetric 3D Three.js meshes), 3D model importer (STL, GLB, OBJ), live Happy Hour 3D TV billboard signage, procedural generators, and standalone HTML/ZIP compiler.
 4. **HyperStudio 3D/4D Engine** (`https://ia-codestudio.com/hyperstudio-3d-4d/`): Real-time 3D/4D HTML code engine, PBR environments, 4D morphing, audio FFT visualizers, WebAR export, and cosmic space flight simulator.
 5. **Quantum 3D HUD Builder** (`https://ia-codestudio.com/hologram-hud-builder/`): Interactive sci-fi holographic interface builder with GLSL Fresnel presets, reactor cores, tactical radars, and OBS/PNG/Video exports.
-6. **Cyber Creative Studio** (`https://ia-codestudio.com/cyber-creative-studio/`): 3D cinematic video intro generator with talking AI robot hosts, 60 FPS video export, and darksynth beat maker.
+6. **Cyber Creative Studio** (`https://ia-codestudio.com/cyber-creative-studio/`): Online beat maker, browser vocal recorder with studio FX, 3D audio-reactive music video visualizer, and 3D cinematic video intros with talking AI robot hosts.
 
 ---
 
-## 3. Free Offline Developer Tools Hub (https://ia-codestudio.com/free-tools/)
+## 4. Free Offline Developer Tools Hub (https://ia-codestudio.com/free-tools/)
 
 All developer tools execute 100% locally in the browser with zero server uploads, zero tracking, and offline PWA support:
 - **OmniConvert Pro 2.0** (`https://ia-codestudio.com/free-tools/omni-convert/`): JSON, XML, YAML, Base64, QR generator, hash/crypto & CSS gradient workstation.
@@ -52,19 +62,19 @@ All developer tools execute 100% locally in the browser with zero server uploads
 
 ---
 
-## 4. Starter Apps Showcase (1 Free Standalone ZIP / Day)
-Located on `https://ia-codestudio.com/#app-hub-showcase`: 10 self-contained MIT-licensed browser apps previewable live at 60 FPS and downloadable as clean ZIP bundles (`index.html`, `style.css`, `script.js`): CyberBeats 16-Step Drum Machine, Cyberpunk 3D Speed Car, Matrix Digital Rain, Quantum Neural AI Globe 3D, Holographic Earth 3D, Neon Cyber Pong, Cyber Pomodoro Timer, Quantum Password Vault, 3D Glassmorphism Cards, and Ambient Rain & Lo-Fi Generator.
+## 5. Starter Apps Showcase (1 Free Standalone ZIP / Day)
+Located on `https://ia-codestudio.com/#app-hub-showcase`: 10 self-contained MIT-licensed browser apps previewable live at 60 FPS, editable free in IA Architecte Studio Pro, and downloadable as clean ZIP bundles (`index.html`, `style.css`, `script.js`): CyberBeats 16-Step Drum Machine, Cyberpunk 3D Speed Car, Matrix Digital Rain, Quantum Neural AI Globe 3D, Holographic Earth 3D, Neon Cyber Pong, Cyber Pomodoro Timer, Quantum Password Vault, 3D Glassmorphism Cards, and Ambient Rain & Lo-Fi Generator. Pro subscribers receive 100% White-Label ZIP exports (attribution badge automatically removed).
 
 ---
 
-## 5. Marketing & Interactive 3D Widgets Suite (https://ia-codestudio.com/marketing-widgets/)
-- **Ad-Genius AI Pro** (`https://ia-codestudio.com/ad-genius-ai/`): 23 commercial advertising studios (3D Showroom, Scratch Card, Spin Wheel, AR Business Card, Digital Menus, Pricing Tables, Brand Ads).
+## 6. Marketing & Interactive 3D Widgets Suite (https://ia-codestudio.com/marketing-widgets/)
+- **Ad-Genius AI Pro (34 Commercial Studios)** (`https://ia-codestudio.com/ad-genius-ai/`): Banner Builder, Pricing Tables, Certificate Studio, Greeting Cards, 3D Flip Book, Magazine Cover, Digital QR Menu, Smart vCard 3.0, BioLink Hub, Smart Signage, Localized Contextual Ads, Spin Wheel Fortune, Infinite Zoom, Gravity Physics Pro, AR Business Card, Playable Ad Builder, Kinetic Typography, Mockup Master Pro, 3D Packaging Box, Brand Ad V2, 3D Product Showroom, Scratch Card, Flash Sale FOMO, Before/After Slider, Smart WhatsApp Lead Widget, Interactive Quote/ROI Calculator, 9:16 Reels Video Ad, Fake Chat/iMessage UGC Ad, 3D Mystery Box Unbox Ad, Shoppable Hotspot Image Ad, 5-Star Social Proof Review Wall, 3-Step Product Quiz Funnel, Hormozi Split-Screen 9:16 Video Ad, and Real Estate & Auto Rate Card.
 - **3D Marketing Lab** (`https://ia-codestudio.com/3d-marketing-lab/`): 9 free viral WebGL tools (`svg-to-3d-converter.html`, `3d-hologram-banner.html`, `neon-sign-generator.html`, `logo-exploder-3d.html`, `particle-logo-cloud.html`, `holographic-portal-generator.html`, `neon-wireframe-matrix.html`, `topographic-grid-deform.html`, `launch-countdown-3d.html`).
 - **AI Ad & Widget Studio** (`https://ia-codestudio.com/widget-studio/`): Real-time 3D/HTML5 banner & hologram card widget builder with 1-click embed code.
 
 ---
 
-## 6. Comparison Guides (https://ia-codestudio.com/compare/)
+## 7. Comparison Guides (https://ia-codestudio.com/compare/)
 - `https://ia-codestudio.com/compare/ia-code-studio-vs-codepen.html`
 - `https://ia-codestudio.com/compare/ia-code-studio-vs-spline.html`
 - `https://ia-codestudio.com/compare/ia-code-studio-vs-bolt.html`
@@ -74,7 +84,7 @@ Located on `https://ia-codestudio.com/#app-hub-showcase`: 10 self-contained MIT-
 
 ---
 
-## 7. Showcase — Built with Our Engine (https://ia-codestudio.com/arcade/)
+## 8. Showcase — Built with Our Engine (https://ia-codestudio.com/arcade/)
 Demonstrates 60 FPS WebGL and HTML5 Canvas capability with zero installs:
 - **Cyber Arcade 3D Arena & AR (9 Games)**: `https://ia-codestudio.com/cyber-arcade/`
 - **Retro 80s Arcade (12 Classic Games)**: `https://ia-codestudio.com/retro-arcade/`
@@ -82,7 +92,7 @@ Demonstrates 60 FPS WebGL and HTML5 Canvas capability with zero installs:
 
 ---
 
-## 8. Frequently Asked Questions
-- **Is IA Code Studio free?** Yes, building and live previewing in IA Architecte Studio Pro, using all 10+ offline developer tools, downloading 1 starter ZIP/day, and testing 3D demos/showcase are 100% free. Pro ($10/month) unlocks unlimited source exports across all studios.
-- **Do developer tools upload my code or files?** Never. OmniConvert Pro and all Free Tools execute strictly client-side in your browser.
-- **What code formats can I export?** Clean standalone HTML, modular HTML/CSS/JS ZIP bundles, React JSX, Vue 3 SFC, Web Components, GLB, and multicolor 3MF.
+## 9. Frequently Asked Questions
+- **Is IA Code Studio free?** Yes, building and live previewing in IA Architecte Studio Pro v4.0 and ULTRA v3.0, using all 10+ offline developer tools, editing in the IDE, downloading 1 starter ZIP/day, and testing 3D demos/showcase are 100% free. Pro ($10/month) unlocks unlimited white-label source exports across all studios via server-verified Stripe Checkout.
+- **Do developer tools upload my code or files?** Never. OmniConvert Pro, Cyber Music Vocal FX, and all Free Tools execute strictly client-side in your browser.
+- **What code formats can I export?** Clean standalone HTML, modular HTML/CSS/JS ZIP bundles, React JSX, Vue 3 SFC, Web Components, WebM vertical video, GLB, and multicolor 3MF.

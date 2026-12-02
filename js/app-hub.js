@@ -1151,26 +1151,23 @@ ${jsContent}
   }
 
   function isUserPremium() {
-    const session = localStorage.getItem("genius_session");
-    if (!session) return false;
-    try {
-      const u = JSON.parse(session);
-      const email = (u.email || "").toLowerCase();
-      if (u.role === "Admin" || email === "andart1174@gmail.com") {
-        return true;
-      }
-      const premList = JSON.parse(localStorage.getItem("ia_premium_users") || "[]");
-      const record = premList.find((p) => (p.email || "").toLowerCase() === email);
-      if (record) {
-        const now = Date.now();
-        const expiry = (record.addedAt || 0) + (record.days || 0) * 86400000;
-        const daysLeft = Math.ceil((expiry - now) / 86400000);
-        if (record.days === 9999 || daysLeft > 0) {
-          return true;
-        }
-      }
-    } catch (e) {}
-    return false;
+    // Strictly server-verified Pro via IAProGuard (no localStorage or role spoofing!)
+    return !!(window.IAProGuard && typeof window.IAProGuard.isPro === "function" && window.IAProGuard.isPro());
+  }
+
+  /**
+   * Inject a subtle viral "Built with IA Code Studio" attribution link into Free starter exports.
+   * Automatically omitted for verified Pro users (White-Label Pro perk).
+   */
+  function injectFreeViralBadge(htmlContent, lang) {
+    if (isUserPremium() || typeof htmlContent !== "string") return htmlContent;
+    if (htmlContent.indexOf("ia-codestudio-viral-badge") !== -1) return htmlContent;
+    const label = lang === "fr" ? "Créé avec IA Code Studio" : "Built with IA Code Studio";
+    const badgeSnippet = `\n<!-- Powered by IA Code Studio (Free Starter — Upgrade to Pro for White-Label export) -->\n<a id="ia-codestudio-viral-badge" href="https://ia-codestudio.com/?ref=starter-badge" target="_blank" rel="noopener" style="position:fixed;right:12px;bottom:12px;z-index:99999;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:rgba(15,23,42,0.86);backdrop-filter:blur(8px);border:1px solid rgba(139,92,246,0.45);color:#e2e8f0;font-family:system-ui,-apple-system,sans-serif;font-size:11px;font-weight:700;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,0.35);">⚡ ${label}</a>\n`;
+    if (/<\/body>/i.test(htmlContent)) {
+      return htmlContent.replace(/<\/body>/i, badgeSnippet + "</body>");
+    }
+    return htmlContent + badgeSnippet;
   }
 
   function checkDownloadEligibility(appId) {
@@ -1385,9 +1382,13 @@ ${jsContent}
       const zip = new JSZip();
       const files = app.getFiles(lang);
 
-      // Package files
+      // Package files (Free starter HTML gets subtle viral backlink badge; Pro gets 100% White-Label)
+      const isProExport = isUserPremium();
       for (const [filename, content] of Object.entries(files)) {
-        zip.file(filename, content);
+        const finalContent = (filename === "index.html" && !isProExport)
+          ? injectFreeViralBadge(content, lang)
+          : content;
+        zip.file(filename, finalContent);
       }
 
       // Add clean Readme
@@ -1518,9 +1519,10 @@ Visit https://ia-codestudio.com
     renderAppHub();
   }
 
-  // Update quota display automatically when auth or quota changes
+  // Update quota display automatically when auth, verified Pro status, or quota changes
+  window.addEventListener("ia-pro-status-changed", updateQuotaUI);
   window.addEventListener("storage", (e) => {
-    if (e.key === "genius_session" || e.key === "ia_premium_users" || (e.key && e.key.startsWith("hub_quota_"))) {
+    if (e.key === "genius_session" || e.key === "ia_pro_token_v2" || (e.key && e.key.startsWith("hub_quota_"))) {
       updateQuotaUI();
     }
   });

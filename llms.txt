@@ -1,21 +1,29 @@
 # IA Code Studio (https://ia-codestudio.com)
 
-> IA Code Studio is a free-to-start bilingual (English & French) browser-based AI Web App Builder, Code IDE, 3D WebGL Studio, and offline Developer Tools platform. Built around **IA Architecte Studio Pro** and **IA Architecte Studio Ultra v2.0**, it lets developers, designers, and creators generate clean HTML, CSS, JavaScript, React, Vue, and Three.js code directly in the browser with zero setup.
+> IA Code Studio is a free-to-start bilingual (English & French) browser-based AI Web App Builder, Code IDE, 34-Studio Commercial Ad Suite, 3D WebGL Visual Studios, Online Beat Maker & Vocal Studio, and offline Developer Tools platform. Powered by **IA Architecte Studio Pro v4.0** (323 modules across 10 compartments) and **IA Architecte Studio ULTRA v3.0** (84 tools across 8 compartments & 78+ live apps), it lets developers, designers, and businesses generate clean HTML, CSS, JavaScript, React, Vue, and Three.js code directly in the browser with zero setup.
 
 ## Flagship AI Coding Workspaces
-- [IA Code Studio Home (EN)](https://ia-codestudio.com/) | [Version Française](https://ia-codestudio.com/fr/): Interactive AI prompt launcher, flagship IDE overview, 10 ready-to-export starter apps (1 free ZIP/day), and transparent pricing ($0 Free / $10/mo Pro).
-- [IA Architecte Studio Pro (Flagship IDE)](https://ia-codestudio.com/ia-architecte-app/): Monaco-based AI Web IDE generating complete HTML, CSS, and JavaScript web apps from text prompts with live split preview, API design, security audits, and 1-click export.
+- [IA Code Studio Home (EN)](https://ia-codestudio.com/) | [Version Française](https://ia-codestudio.com/fr/): 3-second clarity portal with 6 goal doors, 153-item Smart Finder (`Ctrl+K`), built-in IA Portal Concierge, 10 ready-to-export starter apps (1 free ZIP/day), and transparent pricing ($0 Free / $10/mo Pro).
+- [IA Architecte Studio Pro v4.0 (Flagship IDE)](https://ia-codestudio.com/ia-architecte-app/): Monaco-based AI Web IDE with 323 modules organized into 10 compartments, Essential Mode (~50 core tools), built-in AI Guide Bot, live split preview, API design, security audits, and 1-click export.
 - [IA Architecte Studio Pro Overview](https://ia-codestudio.com/ia-architecte-studio-pro/): Detailed feature breakdown, use cases, pricing, and FAQ for the flagship AI Web IDE.
-- [IA Architecte Studio Ultra v2.0](https://ia-codestudio.com/ia-architecte-studio-ultra/): Multi-screen companion AI workbench with 28+ functional app templates, visual CSS/database inspector, 3D/AR spatial previews, and DevOps packager.
+- [IA Architecte Studio ULTRA v3.0](https://ia-codestudio.com/ia-architecte-studio-ultra/): Multi-screen companion AI workbench with 84 tools across 8 compartments, 78+ real functional app templates, visual CSS/database inspector, built-in ULTRA Guide Bot, 3D/AR spatial previews, and DevOps packager.
+
+## High-Intent Commercial Generators & Dedicated Guides
+- [Free Restaurant & Café QR Digital Menu Maker](https://ia-codestudio.com/restaurant-qr-menu-maker.html): Mobile-first scannable QR digital menus with zero monthly fees + Happy Hour 3D TV Billboard (`Clock Ultra 3D`).
+- [Fake iMessage & WhatsApp Chat UGC Video Ad Maker](https://ia-codestudio.com/fake-imessage-ugc-ad-maker.html): Animated 9:16 vertical iOS/WhatsApp text conversation ads with typing indicators, pop SFX, and WebM export.
+- [Hormozi Split-Screen Captions 9:16 Video Ad Maker](https://ia-codestudio.com/hormozi-captions-video-maker.html): Problem vs Solution split-screen TikTok, Reels & YouTube Shorts video ads with bold word-by-word kinetic captions.
+- [Free WhatsApp Chat & Booking Lead Widget Generator](https://ia-codestudio.com/whatsapp-chat-widget-generator.html): Floating WhatsApp lead bubble with pre-filled quick-reply booking prompts for WordPress, Shopify & HTML sites.
+- [Before & After Image Comparison Slider Widget Generator](https://ia-codestudio.com/before-after-slider-widget.html): 60 FPS touch-ready drag comparison slider for dental clinics, salons, detailing & real estate.
+- [Online Beat Maker, Vocal FX Studio & 3D Audio Visualizer](https://ia-codestudio.com/online-beat-maker-vocal-studio.html): Browser Web Audio beat sequencer, local microphone vocal FX recorder, and 3D WebGL audio-reactive music video creator.
 
 ## 3D & WebGL Visual Studios Hub
 - [All 3D & WebGL Visual Studios](https://ia-codestudio.com/3d-studios/) | [Français](https://ia-codestudio.com/fr/3d-studios/):
   - [3D Creative Studio v2.0](https://ia-codestudio.com/3d-creative-studio/): 72+ customizable interactive 3D UI components (buttons, holographic cards, Bento grids, 3D globes) with HTML, React JSX, and Vue 3 exports.
   - [3D Liquid Chrome & Neon Studio](https://ia-codestudio.com/3d-liquid-chrome-studio/): 18 procedural 4D metallic shader scenes (Cyber-Mecha, Tourbillon Watch, Hypercar, Stargate) with 3MF, GLB, and 4K UHD export.
-  - [Studio 3D/4D Pro](https://ia-codestudio.com/studio-3d-4d-pro/): 2D SVG/DXF vector-to-3D extruder, STL/GLB/OBJ importer, and standalone Three.js exporter.
+  - [Studio 3D/4D Pro & Clock Ultra 3D](https://ia-codestudio.com/studio-3d-4d-pro/): 2D SVG/DXF vector-to-3D extruder, STL/GLB/OBJ importer, Happy Hour 3D TV billboard signage, and standalone Three.js exporter.
   - [HyperStudio 3D/4D Engine](https://ia-codestudio.com/hyperstudio-3d-4d/): Real-time 3D/4D HTML code engine, WebAR export, audio FFT visuals, and cosmic flight simulator.
   - [Quantum 3D HUD Builder](https://ia-codestudio.com/hologram-hud-builder/): Sci-fi holographic HUDs, tactical radars, GLSL Fresnel presets, and OBS overlays.
-  - [Cyber Creative Studio](https://ia-codestudio.com/cyber-creative-studio/): 3D animated video intros with talking AI robot hosts and synthwave beat maker.
+  - [Cyber Creative Studio](https://ia-codestudio.com/cyber-creative-studio/): Online beat maker, vocal FX recorder, 3D audio visualizer, and 3D animated video intros with talking AI robot hosts.
 
 ## Free Offline Developer Tools (100% Client-Side, Zero Upload)
 - [Free Developer Tools & Sandbox Hub](https://ia-codestudio.com/free-tools/):
@@ -33,7 +41,7 @@
 
 ## Interactive Marketing & 3D Widgets Suite
 - [Marketing & Widgets Hub](https://ia-codestudio.com/marketing-widgets/) | [Français](https://ia-codestudio.com/fr/marketing-widgets/):
-  - [Ad-Genius AI Pro (23 Studios)](https://ia-codestudio.com/ad-genius-ai/)
+  - [Ad-Genius AI Pro (34 Commercial Studios)](https://ia-codestudio.com/ad-genius-ai/)
   - [3D Marketing Lab (9 Free Viral Tools)](https://ia-codestudio.com/3d-marketing-lab/)
   - [AI Ad & Widget Studio](https://ia-codestudio.com/widget-studio/)
   - Standalone Generators: [3D Product Showroom](https://ia-codestudio.com/3d-product-showroom-ai.html), [3D Scratch Card](https://ia-codestudio.com/ai-scratch-card-generator.html), [Spin Wheel Maker](https://ia-codestudio.com/spin-wheel-ad-maker.html), [Digital Business Card](https://ia-codestudio.com/digital-business-card-generator.html), [Certificate Generator](https://ia-codestudio.com/certificate-generator-online.html).

@@ -5,55 +5,20 @@
 (function () {
   'use strict';
 
-  // Auto-unlock Stripe return (?pro_unlocked=true) and clean URL
-  (function checkStripeProReturn() {
-    try {
-      var params = new URLSearchParams(window.location.search);
-      if (params.get('pro_unlocked') === 'true') {
-        localStorage.setItem('ia_pro_unlocked', 'true');
-        localStorage.setItem('ia_pro_active', 'true');
-        if (window.history && window.history.replaceState) {
-          params.delete('pro_unlocked');
-          var qs = params.toString();
-          var cleanUrl = window.location.pathname + (qs ? '?' + qs : '') + window.location.hash;
-          window.history.replaceState(null, '', cleanUrl);
-        }
-      }
-    } catch (e) {}
-  })();
+  if (!window.IAProGuard && typeof document !== 'undefined' && document.head) {
+    var s = document.createElement('script');
+    s.src = '/js/pro-guard.js?v=20261202';
+    document.head.appendChild(s);
+  }
 
-  // Check if a user has premium access
+  // Strictly verified server-backed Premium status (ZERO URL/localStorage bypass!)
   window.isUserPremium = function () {
-    try {
-      if (localStorage.getItem('ia_pro_unlocked') === 'true' || localStorage.getItem('ia_pro_active') === 'true') {
-        return true;
-      }
-
-      var session = localStorage.getItem('genius_session');
-      if (session) {
-        var user = JSON.parse(session);
-        if (user && (user.isAdmin === true || user.role === 'admin' || user.isPro === true)) {
-          return true;
-        }
-        var email = (user && user.email ? user.email : '').toLowerCase().trim();
-        var premiumList = JSON.parse(localStorage.getItem('ia_premium_users') || '[]');
-        var record = premiumList.find(function (p) {
-          return (p.email || '').toLowerCase().trim() === email;
-        });
-
-        if (record) {
-          var now = Date.now();
-          var expiry = (record.addedAt || 0) + (record.days || 0) * 86400000;
-          var daysLeft = Math.ceil((expiry - now) / 86400000);
-          var isUnlimited = record.days === 9999;
-          if (isUnlimited || daysLeft > 0) return true;
-        }
-      }
-    } catch (e) {
-      console.warn('[Quantum HUD] Error reading premium session:', e);
-    }
-    return false;
+    return !!(window.IAProGuard && typeof window.IAProGuard.isPro === 'function' && window.IAProGuard.isPro());
   };
+
+  if (window.IAProGuard && typeof window.IAProGuard.installCodeShield === 'function') {
+    window.IAProGuard.installCodeShield();
+  }
 
   // Show unified premium paywall modal ($10/month)
   window.showPaywallModal = function () {

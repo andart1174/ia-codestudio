@@ -36,15 +36,28 @@
     /* ================================================================
        2. MODERN CLIPBOARD & SAFE BLOB DOWNLOAD (NO BLOB LEAKS)
        ================================================================ */
+    function _canExportPro() {
+        if (global.IAProGuard && typeof global.IAProGuard.isPro === 'function') return global.IAProGuard.isPro();
+        if (typeof global.checkIsPremium === 'function') return global.checkIsPremium();
+        return false;
+    }
+
     function copyText(text) {
+        var str = String(text || '');
+        // Gate code/HTML exports behind verified Pro; allow short non-code promo snippets (< 90 chars)
+        if ((str.length > 90 || /<[a-z]|<script|<style|<!DOCTYPE/i.test(str)) && !_canExportPro()) {
+            if (typeof global.showPremiumModal === 'function') global.showPremiumModal();
+            else if (typeof global.showPaywallModal === 'function') global.showPaywallModal();
+            return Promise.resolve(false);
+        }
         if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-            return navigator.clipboard.writeText(String(text || '')).then(function () {
+            return navigator.clipboard.writeText(str).then(function () {
                 return true;
             }).catch(function () {
-                return fallbackCopy(text);
+                return fallbackCopy(str);
             });
         }
-        return Promise.resolve(fallbackCopy(text));
+        return Promise.resolve(fallbackCopy(str));
     }
 
     function fallbackCopy(text) {
@@ -65,10 +78,15 @@
     }
 
     function safeDownloadBlob(blob, filename) {
-        if (!blob) return;
+        if (!blob) return false;
         if (typeof global.__geniusSilentCapture === 'function') {
             global.__geniusSilentCapture(blob, filename || 'ad-genius-export.html');
-            return;
+            return true;
+        }
+        if (!_canExportPro()) {
+            if (typeof global.showPremiumModal === 'function') global.showPremiumModal();
+            else if (typeof global.showPaywallModal === 'function') global.showPaywallModal();
+            return false;
         }
         var url = URL.createObjectURL(blob);
         var a = document.createElement('a');
@@ -81,10 +99,16 @@
             if (a.parentNode) a.parentNode.removeChild(a);
             try { URL.revokeObjectURL(url); } catch (e) {}
         }, 4000);
+        return true;
     }
 
     function safeDownloadDataURL(dataUrl, filename) {
-        if (!dataUrl) return;
+        if (!dataUrl) return false;
+        if (!_canExportPro()) {
+            if (typeof global.showPremiumModal === 'function') global.showPremiumModal();
+            else if (typeof global.showPaywallModal === 'function') global.showPaywallModal();
+            return false;
+        }
         var a = document.createElement('a');
         a.href = dataUrl;
         a.download = filename || 'ad-genius-capture.png';
@@ -94,6 +118,7 @@
         setTimeout(function () {
             if (a.parentNode) a.parentNode.removeChild(a);
         }, 1000);
+        return true;
     }
 
     /* ================================================================

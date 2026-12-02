@@ -4,66 +4,21 @@
  */
 
 const STRIPE_CHECKOUT_URL = "https://buy.stripe.com/bJecN61Fk3staax7mGbfO03";
-const ADMIN_HASH = "82f4e1c0"; // lightweight client-side check for studio owner session
 
-function _quickHash(str) {
-  let h = 2166136261;
-  for (let i = 0; i < str.length; i++) {
-    h ^= str.charCodeAt(i);
-    h = Math.imul(h, 16777619);
-  }
-  return (h >>> 0).toString(16);
+if (!window.IAProGuard && typeof document !== 'undefined' && document.head) {
+  const s = document.createElement('script');
+  s.src = '/js/pro-guard.js?v=20261202';
+  document.head.appendChild(s);
 }
 
-// 1. Check user premium status
+// 1. Cryptographically verified user premium status (ZERO URL/localStorage bypass!)
 window.isUserPremium = function() {
-  if (localStorage.getItem('ia_pro_unlocked') === 'true') return true;
-  if (localStorage.getItem('ia_admin_mode') === 'true') return true;
-  try {
-    if (window.firebase && firebase.auth) {
-      const user = firebase.auth().currentUser;
-      if (user && user.email) {
-        const em = user.email.toLowerCase().trim();
-        if (_quickHash(em) === '82f4e1c0' || em === atob('YW5kYXJ0MTE3NEBnbWFpbC5jb20=')) {
-          localStorage.setItem('ia_pro_unlocked', 'true');
-          return true;
-        }
-      }
-    }
-  } catch (e) {}
-  return false;
+  return !!(window.IAProGuard && typeof window.IAProGuard.isPro === 'function' && window.IAProGuard.isPro());
 };
 
-// Keep Firebase auth listener active
-try {
-  setTimeout(() => {
-    if (window.firebase && firebase.auth) {
-      firebase.auth().onAuthStateChanged(user => {
-        if (user && user.email && user.email.toLowerCase().trim() === atob('YW5kYXJ0MTE3NEBnbWFpbC5jb20=')) {
-          localStorage.setItem('ia_pro_unlocked', 'true');
-        }
-      });
-    }
-  }, 1500);
-} catch (e) {}
-
-// 2. Intercept Stripe Return URL (if ?pro_unlocked=true is in URL)
-(function checkUrlUnlock() {
-  try {
-    const urlParams = new URLSearchParams(window.location.search);
-    if (urlParams.get('pro_unlocked') === 'true') {
-      localStorage.setItem('ia_pro_unlocked', 'true');
-      const newUrl = window.location.protocol + "//" + window.location.host + window.location.pathname;
-      window.history.replaceState({ path: newUrl }, '', newUrl);
-      setTimeout(() => {
-        const isFr = ((window.currentLang || document.documentElement.lang || 'en').toLowerCase().startsWith('fr'));
-        if (typeof window.toast === 'function') {
-          window.toast(isFr ? '🎉 Accès IA Code Studio PRO activé !' : '🎉 IA Code Studio PRO unlocked!');
-        }
-      }, 600);
-    }
-  } catch (e) {}
-})();
+if (window.IAProGuard && typeof window.IAProGuard.installCodeShield === 'function') {
+  window.IAProGuard.installCodeShield();
+}
 
 // 3. Inject & Show the Paywall Modal
 window.showPaywallModal = function() {

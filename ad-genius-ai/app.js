@@ -1267,43 +1267,8 @@ function reRenderActiveWorkspace() {
  * Utilise le même système localStorage que le site principal.
  */
 function checkIsPremium() {
-    if (window.__geniusInternalCapture) return true;
-    try {
-        const params = new URLSearchParams(window.location.search);
-        if (params.get('pro_unlocked') === 'true') {
-            localStorage.setItem('ia_pro_unlocked', 'true');
-            return true;
-        }
-    } catch (e) {}
-    if (
-        localStorage.getItem('ia_pro_unlocked') === 'true' ||
-        localStorage.getItem('ia_pro_active') === 'true' ||
-        localStorage.getItem('ia_premium') === 'true'
-    ) {
-        return true;
-    }
-    const session = localStorage.getItem('genius_session');
-    if (session) {
-        try {
-            const user = JSON.parse(session);
-            const email = (user.email || '').toLowerCase();
-            if (email === 'andart1174@gmail.com') return true;
-            const premiumList = JSON.parse(localStorage.getItem('ia_premium_users') || '[]');
-            const record = premiumList.find(p => (p.email || '').toLowerCase() === email);
-            if (record) {
-                const isUnlimited = record.days === 9999;
-                const expiry = (record.addedAt || 0) + (record.days || 0) * 86400000;
-                if (isUnlimited || expiry > Date.now()) return true;
-            }
-        } catch (e) {}
-    }
-    // Fallback legacy key
-    const subDate = localStorage.getItem('ia_premium_sub_date');
-    if (subDate) {
-        const daysLeft = 30 - Math.floor((Date.now() - parseInt(subDate, 10)) / 86400000);
-        if (daysLeft > 0) return true;
-    }
-    return false;
+    if (window.__geniusInternalCapture === true && typeof window.__geniusSilentCapture === 'function') return true;
+    return !!(window.IAProGuard && typeof window.IAProGuard.isPro === 'function' && window.IAProGuard.isPro());
 }
 window.checkIsPremium = checkIsPremium;
 window.requirePremium = requirePremium;

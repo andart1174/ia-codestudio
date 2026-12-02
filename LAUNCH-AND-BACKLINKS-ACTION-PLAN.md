@@ -1,181 +1,154 @@
-# 🚀 Plan de Lansare, Backlinks și Atragere Utilizatori — IA Code Studio
+# 🚀 Plan de Securizare Live, Backlinks & Trafic Pagina 1 Google — IA Code Studio (2026)
 
-Acest ghid conține **tot ce ai nevoie pentru a aduce https://ia-codestudio.com pe prima pagină în Google** și pentru a atrage primii **10.000+ de utilizatori reali**. 
-
-> **Important:** Modificările tehnice pe site au fost finalizate (codul inline a fost curățat, H1-ul a fost optimizat pe cuvinte cheie reale, folderul intern a fost redenumit curat în `/ia-architecte-app/`, iar schema JSON-LD a fost protejată împotriva penalizărilor Google).  
-> **Următorul pas critic:** Obținerea de **backlink-uri reale** și **semnale sociale**. Fără linkuri externe de pe alte site-uri, algoritmul Google nu va urca niciun domeniu nou pe prima pagină.
+Acest ghid conține **exact pașii de 2 minute pentru activarea plății Stripe pe server** + planul complet de **backlink-uri, directoare AI, Reddit, Dev.to și scripturi virale TikTok/Reels** pentru a duce **https://ia-codestudio.com** pe prima pagină în Google.
 
 ---
 
-## 📅 Calendar de Execuție în 7 Zile (Action Plan)
+## 🔐 PASUL 0 (CRITIC — 2 MINUTE): Activarea Verificării Reale Stripe pe Server (Netlify)
+
+Codul serverului este deja implementat în `netlify/functions/verify-pro.js` și `netlify/functions/stripe-webhook.js`, iar toate cele 8 studiouri folosesc `js/pro-guard.js` (anti-bypass `?pro_unlocked=true`, anti-spoofing `localStorage`, scut Copy/Save). Contul tău Admin prin **Google Sign-In** (`andart1174@gmail.com`) este deblocat automat.
+
+Pentru ca **plățile Stripe reale ale clienților** să emită tokenuri criptografice HMAC-SHA256 pe server, fă acești 3 pași simpli:
+
+### 1. Adaugă variabilele în Netlify Dashboard
+Intră pe **Netlify → Site Configuration → Environment Variables → Add a variable** și adaugă:
+- `STRIPE_SECRET_KEY` = cheia ta din Stripe Dashboard → **Developers → API keys → Secret key** (`sk_live_...` sau `sk_test_...`).
+- `PRO_TOKEN_SECRET` = un text secret lung generat de tine (ex. 48+ caractere aleatorii, folosit la semnarea HMAC-SHA256 a licențelor `IA1.*`).
+- `STRIPE_WEBHOOK_SECRET` = secretul webhook (`whsec_...`) generat la pasul 3 de mai jos.
+- *(Opțional)* `PRO_GRANTED_EMAILS` = listă de emailuri VIP separate prin virgulă cărora le oferi acces Pro gratuit (ex. `partener@firma.com,client@test.com`).
+
+> După salvarea variabilelor în Netlify, apasă **Deploys → Trigger deploy → Deploy site** pentru a le activa instant în funcțiile serverless!
+
+### 2. Setează Success URL în Stripe Payment Link
+Intră pe **Stripe Dashboard → Payment Links** → editează linkul tău de **\$10/lună** (`aFa8wPbZ8fU0fU5e5Q8so00`):
+- La **After payment → Don't show confirmation page → Redirect customers to your website**, pune EXACT acest URL:
+  ```text
+  https://ia-codestudio.com/?session_id={CHECKOUT_SESSION_ID}
+  ```
+- **Ce face asta:** Când clientul plătește, Stripe îl trimite înapoi cu un ID unic `cs_live_...`. `js/pro-guard.js` îl trimite imediat la `/.netlify/functions/verify-pro`, serverul întreabă direct API-ul Stripe dacă factura e plătită (`payment_status === 'paid'`), emite un token semnat criptografic și deblochează toate cele 8 studiouri instant (fără niciun mod de a falsifica URL-ul!).
+
+### 3. Conectează Webhook-ul Stripe (opțional dar recomandat pentru abonamente)
+Intră pe **Stripe Dashboard → Developers → Webhooks → Add endpoint**:
+- **Endpoint URL:** `https://ia-codestudio.com/.netlify/functions/stripe-webhook`
+- **Events to listen to:**
+  - `checkout.session.completed`
+  - `invoice.paid`
+  - `customer.subscription.deleted`
+  - `customer.subscription.updated`
+- Copiază **Signing secret (`whsec_...`)** și pune-l în Netlify la `STRIPE_WEBHOOK_SECRET`.
+
+---
+
+## 📅 Calendar de Execuție în 7 Zile pentru Prima Pagină Google
 
 | Ziua | Acțiune Cheie | Obiectiv |
 |---|---|---|
-| **Ziua 1** | Trimiterea noului Sitemap în Google Search Console & IndexNow | Forțarea re-indexării Google a noului H1 și a noului cod |
-| **Ziua 2** | Înscrierea pe primele 5 Directoare AI de Top (Toolify, There's An AI For That, etc.) | Primele 5 backlink-uri Dofollow (DA 75+) |
-| **Ziua 3** | Înscrierea pe restul de 5 directoare (AlternativeTo, SaaSHub, Futurepedia...) | Autoritate tematică în nișa AI / WebGL |
-| **Ziua 4** | Postare demonstrativă pe Reddit (`r/threejs` și `r/webdev`) | 500 – 1.500 de vizitatori programatori într-o singură zi |
-| **Ziua 5** | Publicarea articolului tehnic pe Dev.to și Hashnode | Backlink de autoritate maximă (DA 90) |
-| **Ziua 6** | Pregătirea și lansarea pe Product Hunt | Vârf de trafic mondial (2.000 – 5.000 vizitatori) |
-| **Ziua 7** | Publicarea a 3 clipuri scurte pe TikTok și Instagram Reels | Trafic viral mobil pe Cyber Arcade (9 Jocuri) |
+| **Ziua 1** | Google Search Console + IndexNow pentru `sitemap.xml` & cele 6 pagini noi de nișă | Indexare rapidă Google + Bing + AI Search (Perplexity/ChatGPT) |
+| **Ziua 2** | Înscrierea pe primele 5 Directoare AI de Top (Toolify, TAAFT, Futurepedia, FutureTools, TopAI) | Primele 5 backlink-uri autoritare (DA 70–90) |
+| **Ziua 3** | Înscrierea pe AlternativeTo, SaaSHub, Product Hunt, AITools.fyi, Insidr AI | Trafic de pe căutări tip „free alternative to Spline / Bolt / Canva” |
+| **Ziua 4** | Postare tehnică pe Reddit (`r/threejs`, `r/webdev`, `r/SideProject`) | 500 – 2.000 vizitatori reali + backlink-uri naturale |
+| **Ziua 5** | Articol tehnic pe Dev.to & Hashnode cu exemple de cod și 6 pagini de nișă | Backlink-uri Dofollow DA 90+ |
+| **Ziua 6** | Lansare Product Hunt (marți–joi, ora 00:01 PST / 10:01 România) | Vârf global 2.000 – 5.000 vizitatori |
+| **Ziua 7** | Publicarea celor 5 clipuri scurte pe TikTok, Instagram Reels & YouTube Shorts | Trafic viral continuu pe UGC Ads, Beat Maker, QR Menu & Arcade |
 
 ---
 
-## 🌐 Pasul 1: Notificarea Imediată a Google (Google Search Console)
+## 🌐 Pasul 1: Google Search Console + IndexNow (Imediat după Deploy)
 
-1. Intră pe [Google Search Console](https://search.google.com/search-console).
-2. În bara de sus ("Inspect any URL"), introdu: `https://ia-codestudio.com/` și apasă Enter.
-3. Apasă pe butonul **"Request Indexing"** (Solicită indexarea). Googlebot va re-scana pagina de pornire cu noul H1 optimizat.
-4. Mergi în meniul din stânga la **Sitemaps**:
-   * Trimite din nou: `https://ia-codestudio.com/sitemap.xml`
-5. *(Opțional, dar recomandat)* Rulează scriptul de trimitere rapidă Bing/IndexNow:
-   ```powershell
-   python submit-indexnow.py
-   ```
+1. Intră pe [Google Search Console](https://search.google.com/search-console) → **Sitemaps** → trimite: `https://ia-codestudio.com/sitemap.xml`.
+2. Folosește **Inspect any URL → Request Indexing** pentru cele **6 pagini noi de nișă (intenție comercială mare)**:
+   - `https://ia-codestudio.com/restaurant-qr-menu-maker.html`
+   - `https://ia-codestudio.com/fake-imessage-ugc-ad-maker.html`
+   - `https://ia-codestudio.com/hormozi-captions-video-maker.html`
+   - `https://ia-codestudio.com/whatsapp-chat-widget-generator.html`
+   - `https://ia-codestudio.com/before-after-slider-widget.html`
+   - `https://ia-codestudio.com/online-beat-maker-vocal-studio.html`
+3. Din **Admin Panel** (pe site, tab-ul SEO/IndexNow) sau local, apasă **Ping IndexNow** ca Bing, Yandex și motoarele AI să le indexeze în câteva ore.
 
 ---
 
-## 🏆 Pasul 2: Înscrierea pe Directoarele AI cu Autoritate Maximă (DA 70–90+)
-
-Directoarele AI sunt cea mai rapidă metodă prin care un instrument AI obține backlink-uri dofollow indexate de Google în 48 de ore.
-
-### 📋 Date Gata de Copiat (Copy-Paste Info)
+## 🏆 Pasul 2: Kit Copy-Paste Actualizat pentru Directoare AI & Product Hunt (2026)
 
 * **Product Name:** `IA Code Studio`
 * **Website URL:** `https://ia-codestudio.com`
-* **Tagline (sub 60 caractere):** `Free AI Three.js Generator & 3D WebGL Studio`
-* **One-Sentence Description:** `Generate interactive 3D WebGL scenes, prompt-to-code Three.js animations, convert SVG/DXF to 3D, and play 9 browser games.`
-* **Pricing:** `Freemium (Free tier available + $10/mo Pro)`
-* **Tags / Categories:** `Developer Tools`, `AI Code Generator`, `Three.js`, `WebGL`, `3D Web Design`, `HTML5 Canvas`, `Creative Tools`
-
----
+* **Tagline (sub 60 caractere):** `AI Web IDE, 34 Ad Studios, 3D WebGL & Browser Beat Maker`
+* **One-Sentence Description:** `All-in-one browser creative & coding suite: IA Architecte Studio Pro v4.0 (323 modules), Studio ULTRA v3.0 (78+ live apps), 34 Commercial Ad & UGC Video Studios, 6 Three.js 3D Studios, and an online Beat & Vocal Studio.`
+* **Pricing:** `Freemium ($0 Free Starter + $10/mo Pro Creator — White-Label unlimited exports)`
+* **Tags / Categories:** `AI Code Generator`, `Web IDE`, `Three.js`, `WebGL`, `Marketing Tools`, `UGC Video Ad Maker`, `Developer Tools`, `Online Beat Maker`
+* **Alternative la (pentru AlternativeTo & SaaSHub):** `Bolt.new`, `Lovable`, `Spline 3D`, `CodePen`, `Canva Ads`, `Elfsight Widgets`
 
 ### 🔗 Top 10 Directoare unde să adaugi situl acum:
-
-1. **Toolify.ai** (Indexare rapidă în Google)  
-   👉 [https://www.toolify.ai/submit](https://www.toolify.ai/submit)  
-   *Selectează categoria:* AI Developer Tools / 3D Generator.
-
-2. **There's An AI For That (TAAFT)** (Cel mai mare director AI din lume)  
-   👉 [https://theresanaiforthat.com/submit/](https://theresanaiforthat.com/submit/)  
-   *Task-uri rezolvate:* "Generate Three.js code", "Create 3D web animations".
-
-3. **AlternativeTo** (Aduce trafic de la oameni care caută alternative gratuite)  
-   👉 [https://alternativeto.net/software/create/](https://alternativeto.net/software/create/)  
-   *Adaugă IA Code Studio ca alternativă gratuită la:* **Spline 3D**, **CodeSandbox**, **Three.js Editor**, **PlayCanvas**.
-
-4. **Futurepedia**  
-   👉 [https://www.futurepedia.io/submit-tool](https://www.futurepedia.io/submit-tool)
-
-5. **FutureTools.io** (Creat de Matt Wolfe, audiență masivă de creatori)  
-   👉 [https://www.futuretools.io/submit-a-tool](https://www.futuretools.io/submit-a-tool)
-
-6. **TopAI.tools**  
-   👉 [https://topai.tools/submit](https://topai.tools/submit)
-
-7. **SaaSHub**  
-   👉 [https://www.saashub.com/submit](https://www.saashub.com/submit)
-
-8. **AITools.fyi**  
-   👉 [https://aitools.fyi](https://aitools.fyi)
-
-9. **AI Valley**  
-   👉 [https://aivalley.ai/submit/](https://aivalley.ai/submit/)
-
-10. **Insidr AI**  
-    👉 [https://www.insidr.ai/submit-ai-tool/](https://www.insidr.ai/submit-ai-tool/)
+1. **Toolify.ai** → [https://www.toolify.ai/submit](https://www.toolify.ai/submit)
+2. **There's An AI For That (TAAFT)** → [https://theresanaiforthat.com/submit/](https://theresanaiforthat.com/submit/)
+3. **AlternativeTo** → [https://alternativeto.net/software/create/](https://alternativeto.net/software/create/) *(adaugă-l ca alternativă la Bolt.new, Spline 3D, CodePen și Elfsight!)*
+4. **Futurepedia** → [https://www.futurepedia.io/submit-tool](https://www.futurepedia.io/submit-tool)
+5. **FutureTools.io** → [https://www.futuretools.io/submit-a-tool](https://www.futuretools.io/submit-a-tool)
+6. **TopAI.tools** → [https://topai.tools/submit](https://topai.tools/submit)
+7. **SaaSHub** → [https://www.saashub.com/submit](https://www.saashub.com/submit)
+8. **Product Hunt** → [https://www.producthunt.com/posts/new](https://www.producthunt.com/posts/new)
+9. **AI Valley** → [https://aivalley.ai/submit/](https://aivalley.ai/submit/)
+10. **Insidr AI** → [https://www.insidr.ai/submit-ai-tool/](https://www.insidr.ai/submit-ai-tool/)
 
 ---
 
-## 💬 Pasul 3: Postări pe Comunitățile de Dezvoltatori (Reddit & Hacker News)
+## 💬 Pasul 3: Postări pe Reddit, Hacker News & Dev.to
 
-> **Regulă de aur pe Reddit:** Nu posta niciodată ca o reclamă comercială! Comunitățile de programatori urăsc reclamele, dar **adoră proiectele personale gratuite, spectaculoase vizual, care cer feedback**.
-
-### 1. Postare pentru `r/threejs` (Comunitatea Three.js - 50k+ membri)
-* **Titlu:** `Built a free in-browser Three.js & WebGL code generator — looking for feedback on rendering performance`
-* **Text postare:**
+### 1. Reddit `r/threejs` & `r/webdev` (Showoff Saturday)
+* **Titlu:** `[Showoff Saturday] Built a zero-setup browser AI Web IDE (323 modules), 34 interactive ad studios & 6 WebGL 3D engines in vanilla JS`
+* **Text:**
 ```markdown
 Hey everyone!
 
-I've been working on **IA Code Studio** (https://ia-codestudio.com), an in-browser platform built on Three.js and WebGL.
+Over the last months I built **IA Code Studio** (https://ia-codestudio.com) — a bilingual (EN/FR) browser creative & engineering suite with zero build tools or installs:
 
-Features I've put together so far:
-- Prompt-to-3D code editor (generates standalone HTML/Three.js code)
-- SVG & DXF path extruder to 3D volumetric meshes
-- Standalone HTML export with OrbitControls and customizable lighting
-- 60 FPS in-browser space flight simulator and 9 arcade games built purely with WebGL
+- **IA Architecte Studio Pro v4.0**: Monaco AI Web IDE with 323 modules organized in 10 compartments + Essential Mode
+- **IA Architecte Studio ULTRA v3.0**: Multi-screen visual builder with 78+ live working app templates
+- **6 Three.js / WebGL 3D Studios**: Liquid Chrome 4D shaders, SVG/DXF-to-3D extruder, 72+ React/Vue 3D UI components, Hologram HUDs & Clock Ultra 3D
+- **34 Commercial Ad & Widget Studios**: QR Menus, Fake iMessage UGC 9:16 video ads, Hormozi captions, WhatsApp lead bubbles, Before/After sliders
+- **100% Client-Side Free Dev Tools**: OmniConvert, SVG optimizer, Regex/JWT Swiss Kit (zero uploads)
 
-Live demos you can test directly without login:
-- Procedural Galaxy: https://ia-codestudio.com/demo-procedural-galaxy.html
-- Neon Fluid Simulation: https://ia-codestudio.com/demo-neon-fluid-simulation.html
-
-I'd love your brutal feedback on performance, shader optimizations, and what features you'd like to see next!
+Try live without signup (and 1 free starter ZIP/day): https://ia-codestudio.com
+Brutal feedback on UX, speed & WebGL frame rates is super welcome!
 ```
 
----
-
-### 2. Postare pentru `r/webdev` (Showoff Saturday)
-* **Titlu:** `[Showoff Saturday] Built an all-in-one AI WebGL 3D Studio & in-browser Arcade with zero dependencies`
-* **Text postare:**
-```markdown
-Hey r/webdev!
-
-For the past months I've been building **IA Code Studio** (https://ia-codestudio.com) — a browser-based creative suite that lets anyone experiment with 3D WebGL without setting up bundlers, Node, or build tools.
-
-Highlights:
-• Prompt-to-WebGL generator (clean vanilla JS/Three.js output)
-• Free offline dev tools (OmniConvert, SVG optimizers, CSS gradient generator)
-• Real-time mobile preview via QR code
-• Cyber Arcade: 9 fast-paced 3D games running in browser at 60 FPS
-
-Check it out free here: https://ia-codestudio.com
-
-Would love to hear your thoughts on UX and performance across different devices!
-```
+### 2. Articol Dev.to / Hashnode (Backlink DA 90+)
+* **Titlu:** `How I Built a Browser AI Web IDE, 34 Embeddable Ad Widgets & 6 Three.js Studios with Zero Backend Bloat`
+* **Linkuri interne de inclus în articol:** link către `https://ia-codestudio.com/`, `https://ia-codestudio.com/restaurant-qr-menu-maker.html`, `https://ia-codestudio.com/before-after-slider-widget.html`, `https://ia-codestudio.com/online-beat-maker-vocal-studio.html`.
 
 ---
 
-### 3. Lansare pe Hacker News (Show HN)
-* Mergi pe [news.ycombinator.com/submit](https://news.ycombinator.com/submit)
-* **Title:** `Show HN: IA Code Studio – In-browser AI Three.js generator and WebGL arcade`
-* **URL:** `https://ia-codestudio.com`
-* **Text (opțional):**
-```text
-Hi HN, I built IA Code Studio (https://ia-codestudio.com), a web platform designed to make 3D WebGL and Three.js accessible right in the browser. It includes prompt-based scene generation, SVG to 3D mesh extrusion, and offline developer utilities. All client-side tools run locally without external data logging. Feedback appreciated!
-```
+## 🎬 Pasul 4: 5 Scripturi Virale TikTok / Instagram Reels / YouTube Shorts
+
+> **Secretul algoritmului:** Clipurile de 12–20 secunde care arată o **unealtă neașteptată direct pe ecran** (fără vorbărie lungă) au rată enormă de „Save” și „Share” — exact ce declanșează valul viral!
+
+### 1. 📱 Fake iMessage UGC Ad Maker (`fake-imessage-ugc-ad-maker.html`)
+* **0–3 sec (Hook):** *"How big brands make viral iMessage TikTok ads in 30 seconds without CapCut..."*
+* **3–12 sec:** Filmezi cum scrii 4 replici în studio, se animă punctele de typing + sunetul „pop”, și apare exportul 9:16.
+* **12–16 sec (CTA):** *"Link in bio or Google `ia-codestudio.com` → Fake Chat UGC."*
+
+### 2. 🔥 Hormozi Split-Screen Captions (`hormozi-captions-video-maker.html`)
+* **0–3 sec:** *"Stop editing Hormozi captions manually for 2 hours..."*
+* **3–12 sec:** Arăți ecranul Split-Screen Problem vs Solution cu subtitrările galbene animate cuvânt cu cuvânt.
+* **12–16 sec:** *"Runs right in Chrome on `ia-codestudio.com`."*
+
+### 3. 🍽️ Meniu QR + TV 3D Happy Hour pentru Restaurante (`restaurant-qr-menu-maker.html`)
+* **0–3 sec:** *"Restaurants pay \$70/month for QR menus... you can build one + a 3D Happy Hour TV screen in 60 seconds."*
+* **3–13 sec:** Arăți scanarea codului QR pe telefon + `Clock Ultra 3D` rulând pe ecran mare cu oferta de Happy Hour.
+* **13–17 sec:** *"Try it free at `ia-codestudio.com`."*
+
+### 4. 🎵 Beat Maker + Vocal FX + 3D Music Visualizer (`online-beat-maker-vocal-studio.html`)
+* **0–3 sec:** *"No FL Studio? Watch me make a Trap beat + 3D neon music video inside Chrome..."*
+* **3–14 sec:** Apeși 808 + hi-hats în `Cyber Creative Studio`, 3D-ul explodează pe bass în timp real!
+* **14–18 sec:** *"Free to play on `ia-codestudio.com`."*
+
+### 5. 🚀 21 Jocuri 3D direct în browser (`cyber-arcade/`)
+* **0–3 sec:** *"Console-level 3D games in your phone browser with zero App Store download..."*
+* **3–12 sec:** Filmezi telefonul pe birou jucând Cyber Racer / Cosmic Odyssey la 60 FPS.
+* **12–16 sec:** *"`ia-codestudio.com/arcade/` — save this for later!"*
 
 ---
 
-## 📝 Pasul 4: Articol Tehnic pe Dev.to & Hashnode (Backlink DA 90+)
+## 📈 Monitorizare Live (GA4 Activ + Google Search Console)
 
-Scrie un articol scurt pe [dev.to](https://dev.to) (este gratuit, oricine poate publica, iar linkurile sunt indexate în câteva ore):
-
-* **Titlu:** `How to Generate Interactive Three.js 3D Scenes in Your Browser with Zero Setup`
-* **Tag-uri:** `#webdev #javascript #threejs #ai`
-* **Continut:**
-  1. Explicația de ce Three.js poate fi intimidant pentru începători (camere, lumini, renderers, requestAnimationFrame).
-  2. Cum instrumentele de tip "prompt-to-code" accelerează prototiparea.
-  3. Exemplu practic cu cod exportat din `https://ia-codestudio.com`.
-  4. Link direct (dofollow) către `https://ia-codestudio.com`.
-
----
-
-## 🎬 Pasul 5: Clipurile Virale pe TikTok & YouTube Shorts (Atragere Masivă)
-
-Grafica 3D WebGL oprește scroll-ul instantaneu dacă filmezi **ecranul real al telefonului**.
-
-### 📱 Script Video 1: "Joc 3D pe telefon fără magazin de aplicații"
-* **Ce filmezi:** Telefonul așezat pe masă. Intri pe Safari/Chrome la `ia-codestudio.com/cyber-arcade/` și pornești jocul Cyber Racer sau nava spațială. Miști degetul pe ecran și nava se rotește la 60 FPS în 3D.
-* **Text mare pe ecran:**
-  * 0–3 sec: *"Oamenii încă nu știu că poți juca jocuri 3D ca pe consolă direct în browserul telefonului... 🤯"*
-  * 3–7 sec: *"Fără descărcat nimic din App Store, fără reclame, 100% gratuit."*
-  * 7–12 sec: *"Site-ul se numește ia-codestudio.com 🚀"*
-* **Muzică:** Trending Synthwave / Phonk sound.
-* **Hashtags:** `#webgl #threejs #gaming #tech #freegames #coolwebsites`
-
----
-
-## 📈 Cum monitorizezi rezultatele:
-
-1. **Google Analytics / Firebase:** În `index.html` ai deja `measurementId: "G-YVNWE5Q6KB"`. Urmărește secțiunea *Realtime* după postările pe Reddit sau lansarea pe directoare.
-2. **Google Search Console:** Urmărește tab-ul *Search Results* -> *Total impressions*. În 7–14 zile de la primele backlink-uri, numărul de afișări pe căutările `three.js generator`, `webgl studio`, `prompt to 3d` va începe să crească vizibil!
+1. **Google Analytics 4 (`G-YVNWE5Q6KB`)** este acum activat oficial în `index.html` și `fr/index.html` (cu `anonymize_ip: true`). Verifică tab-ul **Realtime** imediat după fiecare postare.
+2. **Viral Backlink Loop:** Fiecare arhivă ZIP descărcată de un utilizator Free din App Hub conține acum un badge discret **`⚡ Built with IA Code Studio`** cu link către `https://ia-codestudio.com/?ref=starter-badge` (utilizatorii Pro primesc export 100% White-Label fără badge!).

@@ -7,41 +7,19 @@
 (function () {
   'use strict';
 
-  try {
-    var qs = new URLSearchParams(window.location.search);
-    if (qs.get('pro_unlocked') === 'true') {
-      localStorage.setItem('ia_pro_unlocked', 'true');
-      localStorage.setItem('ia_pro_active', 'true');
-    }
-  } catch (e) {}
+  if (!window.IAProGuard && typeof document !== 'undefined' && document.head) {
+    var s = document.createElement('script');
+    s.src = '/js/pro-guard.js?v=20261202';
+    document.head.appendChild(s);
+  }
 
   window.isUserPremium = function () {
-    try {
-      if (localStorage.getItem('ia_pro_unlocked') === 'true' || localStorage.getItem('ia_pro_active') === 'true') {
-        return true;
-      }
-      var session = localStorage.getItem('genius_session');
-      if (!session) return false;
-
-      var user = JSON.parse(session);
-      var email = (user.email || '').toLowerCase();
-      if (user.isPro === true || user.is_pro === true) return true;
-
-      var premiumList = JSON.parse(localStorage.getItem('ia_premium_users') || '[]');
-      var record = premiumList.find(function (p) {
-        return (p.email || '').toLowerCase() === email;
-      });
-      if (record) {
-        var now = Date.now();
-        var expiry = (record.addedAt || 0) + (record.days || 0) * 86400000;
-        var daysLeft = Math.ceil((expiry - now) / 86400000);
-        if (record.days === 9999 || daysLeft > 0) return true;
-      }
-    } catch (e) {
-      console.error('Error reading premium session:', e);
-    }
-    return false;
+    return !!(window.IAProGuard && typeof window.IAProGuard.isPro === 'function' && window.IAProGuard.isPro());
   };
+
+  if (window.IAProGuard && typeof window.IAProGuard.installCodeShield === 'function') {
+    window.IAProGuard.installCodeShield();
+  }
 
   window.showPaywallModal = function () {
     var modal = document.getElementById('studio-paywall-modal');

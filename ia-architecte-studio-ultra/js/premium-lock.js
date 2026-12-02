@@ -6,68 +6,20 @@
 (function () {
   'use strict';
 
-  // 1. Check if the active user has valid Premium status
+  if (!window.IAProGuard && typeof document !== 'undefined' && document.head) {
+    var s = document.createElement('script');
+    s.src = '/js/pro-guard.js?v=20261202';
+    document.head.appendChild(s);
+  }
+
+  // 1. Cryptographically verified Premium status (ZERO URL/localStorage bypass!)
   window.isUserPremium = function () {
-    // Check URL unlock param (?pro_unlocked=true)
-    try {
-      var params = new URLSearchParams(window.location.search || '');
-      if (params.get('pro_unlocked') === 'true') {
-        try { localStorage.setItem('ia_pro_unlocked', 'true'); } catch (e) {}
-        return true;
-      }
-    } catch (e) {}
-
-    // Check unified Pro unlock flags across all portal studios
-    try {
-      if (
-        localStorage.getItem('ia_premium') === 'true' ||
-        localStorage.getItem('ia_pro_unlocked') === 'true' ||
-        localStorage.getItem('ia_pro_active') === 'true'
-      ) return true;
-    } catch (e) {}
-
-    // Check current logged user session
-    var session = localStorage.getItem('genius_session');
-    if (session) {
-      try {
-        var user = JSON.parse(session);
-        var email = (user.email || '').toLowerCase().trim();
-
-        // Administrator permanent lifetime bypass
-        if (email === 'andart1174@gmail.com') return true;
-
-        // Check in active premium subscriber list
-        var premiumList = JSON.parse(localStorage.getItem('ia_premium_users') || '[]');
-        var record = premiumList.find(function (p) {
-          return (p.email || '').toLowerCase().trim() === email;
-        });
-
-        if (record) {
-          var now = Date.now();
-          var expiry = (record.addedAt || 0) + (record.days || 0) * 86400000;
-          var daysLeft = Math.ceil((expiry - now) / 86400000);
-          var isUnlimited = record.days === 9999;
-
-          if (isUnlimited || daysLeft > 0) {
-            return true;
-          }
-        }
-      } catch (e) {
-        console.error('Error parsing genius_session:', e);
-      }
-    }
-
-    // Fallback: Check legacy subscription date
-    var subDate = localStorage.getItem('ia_premium_sub_date');
-    if (subDate) {
-      var daysPassed = Math.floor((Date.now() - parseInt(subDate, 10)) / (1000 * 60 * 60 * 24));
-      if (30 - daysPassed > 0) {
-        return true;
-      }
-    }
-
-    return false;
+    return !!(window.IAProGuard && typeof window.IAProGuard.isPro === 'function' && window.IAProGuard.isPro());
   };
+
+  if (window.IAProGuard && typeof window.IAProGuard.installCodeShield === 'function') {
+    window.IAProGuard.installCodeShield({ watermarkSelector: '.preview-body, .preview-area' });
+  }
 
   // Helper to determine current active UI language (en / fr only)
   function getActiveLang() {

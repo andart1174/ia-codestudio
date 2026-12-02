@@ -6,47 +6,20 @@
 (function () {
   'use strict';
 
-  // Check if current user has an active premium subscription
+  if (!window.IAProGuard && typeof document !== 'undefined' && document.head) {
+    var s = document.createElement('script');
+    s.src = '/js/pro-guard.js?v=20261202';
+    document.head.appendChild(s);
+  }
+
+  // Strictly verified server-backed Premium status (ZERO URL/localStorage bypass!)
   window.isUserPremium = function () {
-    try {
-      var session = localStorage.getItem('genius_session');
-      if (!session) return false;
-
-      var user = JSON.parse(session);
-      var email = ((user && user.email) || '').toLowerCase().trim();
-
-      // Admin bypass (Developer & Site Owner)
-      if (email === 'andart1174@gmail.com') {
-        return true;
-      }
-
-      // Check premium users registry in localStorage
-      var premiumList = JSON.parse(localStorage.getItem('ia_premium_users') || '[]');
-      var record = premiumList.find(function (p) {
-        return ((p && p.email) || '').toLowerCase().trim() === email;
-      });
-
-      if (record) {
-        var now = Date.now();
-        var expiry = (record.addedAt || 0) + (record.days || 0) * 86400000;
-        var daysLeft = Math.ceil((expiry - now) / 86400000);
-        var isUnlimited = record.days === 9999 || record.unlimited === true;
-
-        if (isUnlimited || daysLeft > 0) {
-          return true;
-        }
-      }
-
-      // Secondary plan flag fallback
-      if (localStorage.getItem('user_plan') === 'premium' || localStorage.getItem('ia_pro_status') === 'active') {
-        return true;
-      }
-    } catch (e) {
-      console.warn('Error reading premium subscription state:', e);
-    }
-
-    return false;
+    return !!(window.IAProGuard && typeof window.IAProGuard.isPro === 'function' && window.IAProGuard.isPro());
   };
+
+  if (window.IAProGuard && typeof window.IAProGuard.installCodeShield === 'function') {
+    window.IAProGuard.installCodeShield();
+  }
 
   // Luxury Modal Paywall matching IA Code Studio UI
   window.showPaywallModal = function (featureName) {

@@ -4,76 +4,21 @@
 (function () {
   'use strict';
 
-  // Check if a user has premium access
+  // Ensure unified cryptographic Pro Guard is loaded
+  if (!window.IAProGuard && typeof document !== 'undefined' && document.head) {
+    var s = document.createElement('script');
+    s.src = '/js/pro-guard.js?v=20261202';
+    document.head.appendChild(s);
+  }
+
+  // Strictly verified server-backed Premium status (ZERO URL/localStorage bypass!)
   window.isUserPremium = function () {
-    // 1. Check URL unlock param (?pro_unlocked=true)
-    try {
-      var params = new URLSearchParams(window.location.search || '');
-      if (params.get('pro_unlocked') === 'true') {
-        try { localStorage.setItem('ia_pro_unlocked', 'true'); } catch (e) {}
-        return true;
-      }
-    } catch (e) {}
-
-    // 2. Check direct localStorage Pro unlock flags (work with or without genius_session)
-    try {
-      if (
-        localStorage.getItem('ia_pro_unlocked') === 'true' ||
-        localStorage.getItem('ia_pro_active') === 'true' ||
-        localStorage.getItem('ia_premium') === 'true'
-      ) {
-        return true;
-      }
-    } catch (e) {}
-
-    // 3. Check legacy subscription timestamp (30-day window)
-    try {
-      var subDate = localStorage.getItem('ia_premium_sub_date');
-      if (subDate) {
-        var parsedDate = parseInt(subDate, 10);
-        if (!isNaN(parsedDate)) {
-          var daysPassed = Math.floor((Date.now() - parsedDate) / (1000 * 60 * 60 * 24));
-          if (30 - daysPassed > 0) {
-            return true;
-          }
-        }
-      }
-    } catch (e) {}
-
-    // 4. Check logged-in session (admin bypass & ia_premium_users list)
-    var session = null;
-    try { session = localStorage.getItem('genius_session'); } catch (e) {}
-    if (!session) return false;
-
-    try {
-      var user = JSON.parse(session);
-      var email = (user && user.email ? String(user.email) : '').toLowerCase().trim();
-      if (!email) return false;
-
-      // Admin bypass
-      if (email === 'andart1174@gmail.com') return true;
-
-      var premiumList = JSON.parse(localStorage.getItem('ia_premium_users') || '[]');
-      var record = Array.isArray(premiumList) && premiumList.find(function (p) {
-        return p && p.email && String(p.email).toLowerCase().trim() === email;
-      });
-
-      if (record) {
-        var now = Date.now();
-        var expiry = (record.addedAt || 0) + (record.days || 0) * 86400000;
-        var daysLeft = Math.ceil((expiry - now) / 86400000);
-        var isUnlimited = record.days === 9999;
-
-        if (isUnlimited || daysLeft > 0) {
-          return true;
-        }
-      }
-    } catch (e) {
-      console.error("Error reading premium session:", e);
-    }
-
-    return false;
+    return !!(window.IAProGuard && typeof window.IAProGuard.isPro === 'function' && window.IAProGuard.isPro());
   };
+
+  if (window.IAProGuard && typeof window.IAProGuard.installCodeShield === 'function') {
+    window.IAProGuard.installCodeShield({ watermarkSelector: '.preview-wrap, #preview-pane' });
+  }
 
   // Show a premium paywall modal
   window.showPaywallModal = function () {

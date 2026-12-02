@@ -1,61 +1,80 @@
 /* ============================================================
-   IA CODE STUDIO — Admin Portal, Modals & Firebase Auth Logic
+   IA CODE STUDIO — Hardened Admin Portal, Modals & Firebase Auth v4.0
+   Security: Real Firebase Auth (zero plaintext passwords, zero hardcoded
+   legacy passwords), verified Admin ID token checks & full XSS escaping.
    ============================================================ */
+
+            const PORTAL_ADMIN_EMAIL = 'andart1174@gmail.com';
+
+            function escapeHtml(str) {
+                if (str === null || str === undefined) return '';
+                return String(str)
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#39;');
+            }
+
+            function safeAvatarUrl(url) {
+                if (!url) return '';
+                const s = String(url).trim();
+                return /^https:\/\/[^\s"'<>]+$/i.test(s) ? s : '';
+            }
+
+            function isVerifiedFirebaseAdmin() {
+                try {
+                    if (typeof firebase !== 'undefined' && firebase.auth) {
+                        const cur = firebase.auth().currentUser;
+                        if (cur && cur.email && cur.email.toLowerCase() === PORTAL_ADMIN_EMAIL) {
+                            return true;
+                        }
+                    }
+                } catch (e) {}
+                return false;
+            }
 
             function checkPremiumPortal() {
                 const btn = document.getElementById('portal-premium-btn');
                 if (!btn) return;
-                
-                // 1. Get current logged user
+
                 const lang = (typeof currentLang !== 'undefined') ? currentLang : 'en';
                 const upgradeLabel = lang === 'fr' ? '💎 Passer à Pro ($10/mois)' : '💎 Upgrade to Pro ($10/mo)';
-                const session = localStorage.getItem('genius_session');
-                if (!session) {
-                    btn.classList.remove('active-sub');
-                    btn.innerText = upgradeLabel;
-                    return;
-                }
-                
-                const user = JSON.parse(session);
-                const email = user.email.toLowerCase();
-                
-                // Admin bypass (matching premium-lock.js)
-                if (email === 'andart1174@gmail.com') {
+
+                if (isVerifiedFirebaseAdmin()) {
                     btn.classList.add('active-sub');
                     btn.innerText = lang === 'fr' ? '✅ Premium ACTIF (Admin)' : '✅ Premium ACTIVE (Admin)';
                     return;
                 }
-                
-                // 2. Check in premium database
-                const premiumList = JSON.parse(localStorage.getItem('ia_premium_users') || '[]');
-                const record = premiumList.find(p => p.email.toLowerCase() === email);
-                
-                if (record) {
-                    const now = Date.now();
-                    const expiry = (record.addedAt || 0) + (record.days || 0) * 86400000;
-                    const daysLeft = Math.ceil((expiry - now) / 86400000);
-                    const isUnlimited = record.days === 9999;
-                    
-                    if (isUnlimited || daysLeft > 0) {
-                        btn.classList.add('active-sub');
-                        btn.innerText = lang === 'fr' 
-                            ? '✅ Premium ACTIF (' + (isUnlimited ? 'Illimité' : daysLeft + ' jours restants') + ')'
-                            : '✅ Premium ACTIVE (' + (isUnlimited ? 'Unlimited' : daysLeft + ' days left') + ')';
-                        return;
-                    }
+
+                if (window.IAProGuard && typeof window.IAProGuard.isPro === 'function' && window.IAProGuard.isPro()) {
+                    const info = typeof window.IAProGuard.getLicenseInfo === 'function' ? window.IAProGuard.getLicenseInfo() : null;
+                    const daysLeft = info && info.exp ? Math.max(1, Math.ceil((info.exp * 1000 - Date.now()) / 86400000)) : null;
+                    btn.classList.add('active-sub');
+                    btn.innerText = lang === 'fr'
+                        ? '✅ Premium ACTIF' + (daysLeft ? ' (' + daysLeft + ' jours)' : '')
+                        : '✅ Premium ACTIVE' + (daysLeft ? ' (' + daysLeft + ' days)' : '');
+                    return;
                 }
 
-                // Not premium
                 btn.classList.remove('active-sub');
                 btn.innerText = upgradeLabel;
             }
             function triggerPremiumPortal() {
-                window.open('https://buy.stripe.com/bJecN61Fk3staax7mGbfO03', '_blank');
+                window.open('https://buy.stripe.com/bJecN61Fk3staax7mGbfO03', '_blank', 'noopener');
             }
             document.addEventListener('DOMContentLoaded', checkPremiumPortal);
 
-            /* Local Modal Scripts */
+            /* Local Modal Scripts (Admin modal gated by verified Firebase Admin!) */
             function openModal(id) {
+                if (id === 'admin' && !isVerifiedFirebaseAdmin()) {
+                    const lang = (typeof currentLang !== 'undefined') ? currentLang : 'en';
+                    alert(lang === 'fr'
+                        ? '🔐 Accès Admin réservé : veuillez vous connecter avec votre compte Google Admin vérifié.'
+                        : '🔐 Admin access restricted: please sign in with your verified Google Admin account.');
+                    openModal('login');
+                    return;
+                }
                 const m = document.getElementById('modal-' + id);
                 if (m) {
                     m.classList.add('active');
@@ -241,27 +260,36 @@
                 const lang = (typeof currentLang !== 'undefined') ? currentLang : 'fr';
                 const t = (typeof translations !== 'undefined' && translations[lang]) ? translations[lang] : {};
 
+                const passInput = document.getElementById('auth-password');
+                const passWrap = passInput ? passInput.closest('.auth-input-wrap') : null;
+
                 if (isRecoveryMode) {
                     if (nameGroup) { nameGroup.style.display = 'none'; nameInput.required = false; }
+                    if (passWrap) { passWrap.style.display = 'none'; if (passInput) passInput.required = false; }
                     if (forgotLink) forgotLink.style.display = 'none';
-                    if (recoveryHint) recoveryHint.style.display = 'block';
+                    if (recoveryHint) {
+                        recoveryHint.style.display = 'block';
+                        recoveryHint.textContent = lang === 'fr'
+                            ? 'Entrez votre email pour recevoir un lien sécurisé de réinitialisation par Firebase.'
+                            : 'Enter your email to receive a secure password reset link via Firebase.';
+                    }
                     if (googleBtn) googleBtn.style.display = 'none';
                     if (divider) divider.style.display = 'none';
                     if (title) {
-                        title.textContent = t.recovery_title || "Récupération";
+                        title.textContent = t.recovery_title || (lang === 'fr' ? 'Réinitialiser le mot de passe' : 'Reset Password');
                         title.setAttribute('data-i18n', 'recovery_title');
                     }
                     if (btn) {
-                        btn.textContent = t.recovery_btn || "Sauvegarder et Connecter";
-                        btn.setAttribute('data-i18n', 'recovery_btn');
+                        btn.textContent = lang === 'fr' ? 'Envoyer le lien par email' : 'Send Reset Email';
                     }
                     if (toggleLink) {
-                        toggleLink.textContent = t.login_has_account || "Déjà un compte ? Connectez-vous";
+                        toggleLink.textContent = t.login_has_account || (lang === 'fr' ? 'Retour à la connexion' : 'Back to Sign in');
                         toggleLink.setAttribute('data-i18n', 'login_has_account');
                         toggleLink.onclick = (e) => { e.preventDefault(); isRecoveryMode=false; isSignUpMode=false; updateAuthUI(); };
                     }
                 } else if (isSignUpMode) {
                     if (nameGroup) { nameGroup.style.display = 'block'; nameInput.required = true; }
+                    if (passWrap) { passWrap.style.display = ''; if (passInput) passInput.required = true; }
                     if (forgotLink) forgotLink.style.display = 'none';
                     if (recoveryHint) recoveryHint.style.display = 'none';
                     if (googleBtn) googleBtn.style.display = 'flex';
@@ -281,6 +309,7 @@
                     }
                 } else {
                     if (nameGroup) { nameGroup.style.display = 'none'; nameInput.required = false; }
+                    if (passWrap) { passWrap.style.display = ''; if (passInput) passInput.required = true; }
                     if (forgotLink) forgotLink.style.display = 'inline-block';
                     if (recoveryHint) recoveryHint.style.display = 'none';
                     if (googleBtn) googleBtn.style.display = 'flex';
@@ -323,15 +352,16 @@
                         if (userBtn)  { userBtn.style.display = 'flex'; }
                         if (userName) userName.textContent = user.name || (user.email ? user.email.split('@')[0] : 'User');
 
+                        const safeAv = safeAvatarUrl(user.photoURL);
                         if (userAvatar) {
-                            if (user.photoURL) {
-                                userAvatar.innerHTML = `<img src="${user.photoURL}" style="width:20px;height:20px;border-radius:50%;object-fit:cover;vertical-align:middle;" />`;
+                            if (safeAv) {
+                                userAvatar.innerHTML = `<img src="${escapeHtml(safeAv)}" style="width:20px;height:20px;border-radius:50%;object-fit:cover;vertical-align:middle;" />`;
                             } else {
                                 userAvatar.textContent = '👤';
                             }
                         }
 
-                        if (user.role === 'Admin') {
+                        if (isVerifiedFirebaseAdmin()) {
                             if (adminBadge) adminBadge.style.display = 'inline-block';
                             userBtn.onclick = () => openModal('admin');
                         } else {
@@ -343,8 +373,8 @@
                                 if (profName) profName.textContent = user.name || 'User';
                                 if (profEmail) profEmail.textContent = user.email || '';
                                 if (profAv) {
-                                    if (user.photoURL) {
-                                        profAv.innerHTML = `<img src="${user.photoURL}" style="width:72px;height:72px;border-radius:50%;object-fit:cover;border:2px solid #8b5cf6;" />`;
+                                    if (safeAv) {
+                                        profAv.innerHTML = `<img src="${escapeHtml(safeAv)}" style="width:72px;height:72px;border-radius:50%;object-fit:cover;border:2px solid #8b5cf6;" />`;
                                     } else {
                                         profAv.textContent = '👤';
                                     }
@@ -375,7 +405,7 @@
                     
                     const currentUser = JSON.parse(session);
                     const email = currentUser.email.toLowerCase();
-                    const isAdmin = currentUser.role === 'Admin' || email === 'andart1174@gmail.com';
+                    const isAdmin = isVerifiedFirebaseAdmin();
 
                     if (isAdmin) {
                         // Admin Sync (Read-only download to localStorage, no write-back)
@@ -451,139 +481,133 @@
                 const name = document.getElementById('auth-name').value.trim();
                 const errBox = document.getElementById('auth-error');
                 const btn = document.getElementById('auth-submit-btn');
+                const lang = (typeof currentLang !== 'undefined') ? currentLang : 'en';
 
+                if (errBox) {
+                    errBox.style.display = 'none';
+                    errBox.style.background = 'rgba(239,68,68,0.1)';
+                    errBox.style.borderColor = 'rgba(239,68,68,0.3)';
+                    errBox.style.color = '#f87171';
+                }
                 btn.disabled = true;
                 btn.textContent = '⏳...';
 
-                setTimeout(async () => {
-                    let users = JSON.parse(localStorage.getItem('ia_users') || '[]');
-                    const isAdmin = email === 'andart1174@gmail.com';
+                try {
+                    if (typeof firebase === 'undefined' || typeof firebase.auth !== 'function') {
+                        throw new Error(lang === 'fr' ? "Service Firebase Auth indisponible." : "Firebase Auth service unavailable.");
+                    }
 
-                    // Check if banned first in firebase
-                    try {
-                        const fbUserDoc = await db.collection('users').doc(email).get();
-                        if (fbUserDoc.exists && fbUserDoc.data().banned === true) {
-                            errBox.textContent = currentLang === 'en' ? "Your account has been banned." : "Votre compte a été banni.";
-                            errBox.style.display = 'block';
-                            btn.disabled = false;
-                            btn.textContent = isRecoveryMode ? "Sauvegarder" : "Connexion";
-                            return;
-                        }
-                    } catch(err) { console.log(err); }
-
+                    // 1. Secure Password Reset via Firebase Email Link (ZERO direct overwrite!)
                     if (isRecoveryMode) {
-                        let userToReset = users.find(u => u.email === email);
-                        if (!userToReset && db) {
-                            try {
-                                const doc = await db.collection('users').doc(email).get();
-                                if (doc.exists) userToReset = doc.data();
-                            } catch(e) { console.log(e); }
+                        if (!validateEmail(email)) {
+                            throw new Error(lang === 'fr' ? "Veuillez entrer une adresse email valide." : "Please enter a valid email address.");
                         }
-                        if (!userToReset && isAdmin) {
-                            userToReset = { email: email, password: password, name: 'Admin', role: 'Admin', createdAt: Date.now() };
-                            users.push(userToReset);
+                        await firebase.auth().sendPasswordResetEmail(email);
+                        if (errBox) {
+                            errBox.style.background = 'rgba(16,185,129,0.12)';
+                            errBox.style.borderColor = 'rgba(16,185,129,0.38)';
+                            errBox.style.color = '#6ee7b7';
+                            errBox.textContent = lang === 'fr'
+                                ? "✅ Un email de réinitialisation sécurisé a été envoyé à " + email
+                                : "✅ A secure password reset link has been sent to " + email;
+                            errBox.style.display = 'block';
                         }
+                        return;
+                    }
 
-                        if (userToReset) {
-                            userToReset.password = password;
-                            if (isAdmin && userToReset.role !== 'Admin') userToReset.role = 'Admin';
-                            
-                            try {
-                                await db.collection('users').doc(userToReset.email).set(userToReset);
-                            } catch(e) { console.log(e); }
-                            
-                            users = users.filter(u => u.email !== userToReset.email);
-                            users.push(userToReset);
-                            localStorage.setItem('ia_users', JSON.stringify(users));
-                            
-                            const sessionUser = { email: userToReset.email, name: userToReset.name, role: userToReset.role, loginAt: Date.now() };
-                            localStorage.setItem('genius_session', JSON.stringify(sessionUser));
-                            errBox.style.display = 'none';
-                            closeModal('login');
-                            authCheck();
-                            syncFirebaseWithLocal().then(() => { if (typeof checkPremiumPortal === 'function') checkPremiumPortal(); }).catch(e => console.log(e));
-                            if (userToReset.role === 'Admin') setTimeout(() => openModal('admin'), 300);
-                        } else {
-                            errBox.textContent = currentLang === 'en' ? "Account not found." : "Compte introuvable.";
-                            errBox.style.display = 'block';
-                        }
-                    } else if (isSignUpMode) {
-                        let existingUser = users.find(u => u.email === email);
-                        if (!existingUser && db) {
-                            try {
-                                const doc = await db.collection('users').doc(email).get();
-                                if (doc.exists) existingUser = doc.data();
-                            } catch(e) { console.log(e); }
-                        }
-                        if (existingUser) {
-                            errBox.textContent = currentLang === 'en' ? "Email already registered." : "Email déjà utilisé.";
-                            errBox.style.display = 'block';
-                        } else {
-                            const finalName = name || email.split('@')[0];
-                            const newUser = { email, password, name: finalName, role: isAdmin ? 'Admin' : 'User', createdAt: Date.now() };
-                            
-                            try {
-                                await db.collection('users').doc(newUser.email).set(newUser);
-                            } catch(e) { console.log(e); }
-                            
-                            users.push(newUser);
-                            localStorage.setItem('ia_users', JSON.stringify(users));
-                            
-                            const sessionUser = { email: newUser.email, name: newUser.name, role: newUser.role, loginAt: Date.now() };
-                            localStorage.setItem('genius_session', JSON.stringify(sessionUser));
-                            errBox.style.display = 'none';
-                            closeModal('login');
-                            authCheck();
-                            syncFirebaseWithLocal().then(() => { if (typeof checkPremiumPortal === 'function') checkPremiumPortal(); }).catch(e => console.log(e));
-                            if(isAdmin) setTimeout(() => openModal('admin'), 300);
-                        }
-                    } else {
-                        let match = users.find(u => u.email === email && u.password === password);
-                        if (!match) {
-                            const LEGACY_ADMINS = [
-                                { email: 'admin@ia-codestudio.com', password: 'admin2026', name: 'André Admin', role: 'Admin' },
-                                { email: 'admin@aistudio.com',      password: 'aistudio2026', name: 'Super Admin', role: 'Admin' }
-                            ];
-                            match = LEGACY_ADMINS.find(u => u.email === email && u.password === password);
-                        }
-                        if (!match && db) {
-                            try {
-                                const doc = await db.collection('users').doc(email).get();
-                                if (doc.exists) {
-                                    const fbUser = doc.data();
-                                    if (fbUser.password === password) {
-                                        match = fbUser;
-                                        users.push(fbUser);
-                                        localStorage.setItem('ia_users', JSON.stringify(users));
-                                    }
-                                }
-                            } catch(e) { console.log(e); }
-                        }
-                        
-                        if (match) {
-                            if (isAdmin && match.role !== 'Admin') {
-                                match.role = 'Admin';
-                                localStorage.setItem('ia_users', JSON.stringify(users));
+                    // 2. Check Ban status in Firestore before completing sign-in
+                    if (db) {
+                        try {
+                            const fbUserDoc = await db.collection('users').doc(email).get();
+                            if (fbUserDoc.exists && fbUserDoc.data().banned === true) {
+                                throw new Error(lang === 'fr' ? "Votre compte a été banni." : "Your account has been banned.");
                             }
-                            
-                            const sessionUser = { email: match.email, name: match.name, role: match.role, loginAt: Date.now() };
-                            localStorage.setItem('genius_session', JSON.stringify(sessionUser));
-                            errBox.style.display = 'none';
-                            closeModal('login');
-                            authCheck();
-                            syncFirebaseWithLocal().then(() => { if (typeof checkPremiumPortal === 'function') checkPremiumPortal(); }).catch(e => console.log(e));
-                            if (match.role === 'Admin') setTimeout(() => openModal('admin'), 300);
-                        } else {
-                            errBox.textContent = translations[currentLang]?.login_error || "Email ou mot de passe incorrect.";
-                            errBox.style.display = 'block';
+                        } catch (banErr) {
+                            if (/banned|banni/i.test(banErr.message || '')) throw banErr;
                         }
                     }
-                    
+
+                    let authCred = null;
+                    if (isSignUpMode) {
+                        if (!password || password.length < 6) {
+                            throw new Error(lang === 'fr' ? "Le mot de passe doit contenir au moins 6 caractères." : "Password must be at least 6 characters.");
+                        }
+                        authCred = await firebase.auth().createUserWithEmailAndPassword(email, password);
+                        const finalName = name || email.split('@')[0];
+                        if (authCred.user && typeof authCred.user.updateProfile === 'function') {
+                            try { await authCred.user.updateProfile({ displayName: finalName }); } catch (pe) {}
+                        }
+                        // Store ONLY non-sensitive profile metadata in Firestore (NEVER store password!)
+                        if (db) {
+                            try {
+                                await db.collection('users').doc(email).set({
+                                    email: email,
+                                    name: finalName,
+                                    displayName: finalName,
+                                    uid: authCred.user ? authCred.user.uid : '',
+                                    role: email === PORTAL_ADMIN_EMAIL ? 'Admin' : 'User',
+                                    createdAt: Date.now(),
+                                    lastLogin: Date.now()
+                                }, { merge: true });
+                            } catch (fe) {}
+                        }
+                    } else {
+                        // Standard Sign-In strictly via Firebase Auth (ZERO hardcoded passwords!)
+                        authCred = await firebase.auth().signInWithEmailAndPassword(email, password);
+                    }
+
+                    const fbUser = authCred && authCred.user ? authCred.user : firebase.auth().currentUser;
+                    if (!fbUser) {
+                        throw new Error(lang === 'fr' ? "Authentification refusée." : "Authentication failed.");
+                    }
+
+                    const displayName = fbUser.displayName || name || email.split('@')[0];
+                    const isAdmin = isVerifiedFirebaseAdmin();
+                    const sessionUser = {
+                        email: email,
+                        name: displayName,
+                        role: isAdmin ? 'Admin' : 'User',
+                        uid: fbUser.uid,
+                        photoURL: fbUser.photoURL || '',
+                        loginAt: Date.now()
+                    };
+                    localStorage.setItem('genius_session', JSON.stringify(sessionUser));
+
+                    if (errBox) errBox.style.display = 'none';
+                    closeModal('login');
+                    authCheck();
+                    syncFirebaseWithLocal().then(() => {
+                        if (window.IAProGuard && typeof window.IAProGuard.syncFirebaseUser === 'function') {
+                            window.IAProGuard.syncFirebaseUser().then(() => { if (typeof checkPremiumPortal === 'function') checkPremiumPortal(); });
+                        } else if (typeof checkPremiumPortal === 'function') {
+                            checkPremiumPortal();
+                        }
+                    }).catch(() => {});
+
+                    if (isAdmin) setTimeout(() => openModal('admin'), 300);
+                } catch (err) {
+                    let msg = err && err.message ? err.message : (lang === 'fr' ? "Email ou mot de passe incorrect." : "Incorrect email or password.");
+                    if (err && (err.code === 'auth/wrong-password' || err.code === 'auth/user-not-found' || err.code === 'auth/invalid-credential')) {
+                        msg = (typeof translations !== 'undefined' && translations[lang] && translations[lang].login_error)
+                            ? translations[lang].login_error
+                            : (lang === 'fr' ? "Email ou mot de passe incorrect." : "Incorrect email or password.");
+                    } else if (err && err.code === 'auth/email-already-in-use') {
+                        msg = lang === 'fr' ? "Cet email est déjà utilisé." : "This email is already registered.";
+                    } else if (err && err.code === 'auth/weak-password') {
+                        msg = lang === 'fr' ? "Mot de passe trop faible (6 caractères minimum)." : "Password is too weak (minimum 6 characters).";
+                    }
+                    if (errBox) {
+                        errBox.textContent = msg;
+                        errBox.style.display = 'block';
+                    }
+                } finally {
                     btn.disabled = false;
-                    btn.textContent = isRecoveryMode ? (translations[currentLang].recovery_btn || "Sauvegarder") : 
-                                      isSignUpMode ? (translations[currentLang].signup_btn || "S'inscrire") : 
-                                      (translations[currentLang].login_btn || "Connexion");
-                }, 600);
+                    btn.textContent = isRecoveryMode
+                        ? (lang === 'fr' ? "Envoyer le lien par email" : "Send Reset Email")
+                        : isSignUpMode
+                            ? ((typeof translations !== 'undefined' && translations[lang]?.signup_btn) || "Sign Up")
+                            : ((typeof translations !== 'undefined' && translations[lang]?.login_btn) || "Sign in");
+                }
             }
 
             function adminLog(msg) {
@@ -729,8 +753,8 @@
                     const premButtonBg = isPremium ? "rgba(239,68,68,0.1)" : "rgba(245,158,11,0.1)";
                     const premButtonBorder = isPremium ? "rgba(239,68,68,0.3)" : "rgba(245,158,11,0.3)";
                     
-                    const uNameSafe = u.name || "Utilisateur sans nom";
-                    const uEmailSafe = u.email;
+                    const uNameSafe = escapeHtml(u.name || "Unnamed User");
+                    const uEmailSafe = escapeHtml(u.email || "");
                     
                     tr.innerHTML = `
                         <td style="padding:10px 8px; font-weight:700; color:#fff;">${uNameSafe}</td>
@@ -743,15 +767,17 @@
                         </td>
                         <td style="padding:10px 8px; text-align:right;">
                             <div style="display:flex; gap:6px; justify-content:flex-end;">
-                                <button onclick="adminToggleBan('${uEmailSafe}', ${isBanned})" style="background:${banButtonBg}; border:1px solid ${banButtonBorder}; color:${banButtonColor}; padding:4px 8px; border-radius:6px; font-size:11px; cursor:pointer; font-weight:700;">
+                                <button type="button" class="adm-ban-btn" style="background:${banButtonBg}; border:1px solid ${banButtonBorder}; color:${banButtonColor}; padding:4px 8px; border-radius:6px; font-size:11px; cursor:pointer; font-weight:700;">
                                     ${banButtonText}
                                 </button>
-                                <button onclick="adminTogglePremiumLink('${uEmailSafe}', ${isPremium})" style="background:${premButtonBg}; border:1px solid ${premButtonBorder}; color:${premButtonColor}; padding:4px 8px; border-radius:6px; font-size:11px; cursor:pointer; font-weight:700;">
+                                <button type="button" class="adm-prem-btn" style="background:${premButtonBg}; border:1px solid ${premButtonBorder}; color:${premButtonColor}; padding:4px 8px; border-radius:6px; font-size:11px; cursor:pointer; font-weight:700;">
                                     ${premButtonText}
                                 </button>
                             </div>
                         </td>
                     `;
+                    tr.querySelector('.adm-ban-btn').addEventListener('click', () => adminToggleBan(u.email, isBanned));
+                    tr.querySelector('.adm-prem-btn').addEventListener('click', () => adminTogglePremiumLink(u.email, isPremium));
                     container.appendChild(tr);
                 });
                 
@@ -904,11 +930,12 @@
                         row.style = 'background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.05); border-radius:10px; padding:10px; font-size:12px; display:flex; justify-content:space-between; align-items:center; margin-bottom: 6px;';
                         row.innerHTML = `
                             <div>
-                                <span style="font-weight:700; color:#fff;">${currentLang === 'fr' ? c.title_fr : c.title_en}</span>
-                                <div style="font-size:10px; color:#64748b;">Reward: ${c.reward}</div>
+                                <span style="font-weight:700; color:#fff;">${escapeHtml(currentLang === 'fr' ? c.title_fr : c.title_en)}</span>
+                                <div style="font-size:10px; color:#64748b;">Reward: ${escapeHtml(c.reward)}</div>
                             </div>
-                            <button onclick="adminDeleteChallenge('${c.id}')" style="background:none; border:none; color:#f87171; cursor:pointer;" title="Delete">✕</button>
+                            <button type="button" class="adm-del-ch" style="background:none; border:none; color:#f87171; cursor:pointer;" title="Delete">✕</button>
                         `;
+                        row.querySelector('.adm-del-ch').addEventListener('click', () => adminDeleteChallenge(c.id));
                         container.appendChild(row);
                     });
                 });
@@ -946,26 +973,23 @@
                             tr.style.background = 'rgba(239,68,68,0.03)';
                         }
                         
-                        const reportsVal = isReported ? `<span style="color:#ef4444; font-weight:900;">⚠️ ${p.reports} reports</span>` : `<span style="color:#64748b;">0</span>`;
-                        const captionPreview = p.caption_en || p.caption || p.caption_fr || '';
+                        const reportsVal = isReported ? `<span style="color:#ef4444; font-weight:900;">⚠️ ${Number(p.reports) || 0} reports</span>` : `<span style="color:#64748b;">0</span>`;
+                        const captionPreview = escapeHtml(p.caption_en || p.caption || p.caption_fr || '');
                         
                         tr.innerHTML = `
-                            <td style="padding:10px 8px; font-weight:700; color:#fff;">${p.user}</td>
-                            <td style="padding:10px 8px; color:#cbd5e1; max-width:250px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="${captionPreview.replace(/"/g, '&quot;')}">${captionPreview}</td>
+                            <td style="padding:10px 8px; font-weight:700; color:#fff;">${escapeHtml(p.user)}</td>
+                            <td style="padding:10px 8px; color:#cbd5e1; max-width:250px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="${captionPreview}">${captionPreview}</td>
                             <td style="padding:10px 8px;">${reportsVal}</td>
                             <td style="padding:10px 8px; text-align:right;">
                                 <div style="display:flex; gap:6px; justify-content:flex-end;">
-                                    ${isReported ? `
-                                    <button onclick="adminClearReports('${p.id}')" style="background:rgba(16,185,129,0.1); border:1px solid rgba(16,185,129,0.3); color:#10b981; padding:4px 8px; border-radius:6px; font-size:11px; cursor:pointer; font-weight:700;">
-                                        Clear Flags
-                                    </button>
-                                    ` : ''}
-                                    <button onclick="adminDeletePost('${p.id}')" style="background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.3); color:#f87171; padding:4px 8px; border-radius:6px; font-size:11px; cursor:pointer; font-weight:700;">
-                                        Delete
-                                    </button>
+                                    ${isReported ? `<button type="button" class="adm-clear-rep" style="background:rgba(16,185,129,0.1); border:1px solid rgba(16,185,129,0.3); color:#10b981; padding:4px 8px; border-radius:6px; font-size:11px; cursor:pointer; font-weight:700;">Clear Flags</button>` : ''}
+                                    <button type="button" class="adm-del-post" style="background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.3); color:#f87171; padding:4px 8px; border-radius:6px; font-size:11px; cursor:pointer; font-weight:700;">Delete</button>
                                 </div>
                             </td>
                         `;
+                        const clrBtn = tr.querySelector('.adm-clear-rep');
+                        if (clrBtn) clrBtn.addEventListener('click', () => adminClearReports(p.id));
+                        tr.querySelector('.adm-del-post').addEventListener('click', () => adminDeletePost(p.id));
                         container.appendChild(tr);
                     });
                 });
@@ -1014,6 +1038,10 @@
                         const card = document.createElement('div');
                         card.style = 'background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 8px; text-align: left;';
                         
+                        const safeId = escapeHtml(id);
+                        const safeName = escapeHtml(m.name || 'Anonymous');
+                        const safeEmail = escapeHtml(m.email || '');
+                        const safeMsg = escapeHtml(m.message || '');
                         let replyHtml = '';
                         if (replied) {
                             const rDateStr = m.repliedAt ? new Date(m.repliedAt).toLocaleString(currentLang === 'fr' ? 'fr-FR' : 'en-US') : '';
@@ -1021,20 +1049,20 @@
                                 <div style="background: rgba(245, 158, 11, 0.05); border-left: 3px solid #fbbf24; padding: 8px 12px; border-radius: 4px; margin-top: 8px; font-size: 13px;">
                                     <div style="font-weight: 700; color: #fbbf24; display: flex; justify-content: space-between; margin-bottom: 4px;">
                                         <span>Re: Reply Sent</span>
-                                        <span style="font-size: 11px; color: #64748b;">${rDateStr}</span>
+                                        <span style="font-size: 11px; color: #64748b;">${escapeHtml(rDateStr)}</span>
                                     </div>
-                                    <div style="color: #cbd5e1; white-space: pre-wrap; line-height: 1.4;">${m.replyText}</div>
+                                    <div style="color: #cbd5e1; white-space: pre-wrap; line-height: 1.4;">${escapeHtml(m.replyText || '')}</div>
                                 </div>
                             `;
                         } else {
                             replyHtml = `
-                                <div id="reply-box-${id}" style="display: none; flex-direction: column; gap: 8px; margin-top: 10px; background: rgba(139, 92, 246, 0.03); border: 1px solid rgba(139, 92, 246, 0.1); padding: 12px; border-radius: 8px;">
-                                    <textarea id="reply-input-${id}" placeholder="${currentLang === 'fr' ? 'Écrivez votre réponse ici...' : 'Type your reply here...'}" rows="3" style="width: 100%; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; color: #fff; padding: 8px 12px; font-size: 13px; font-family: inherit; resize: vertical; outline: none;"></textarea>
+                                <div id="reply-box-${safeId}" style="display: none; flex-direction: column; gap: 8px; margin-top: 10px; background: rgba(139, 92, 246, 0.03); border: 1px solid rgba(139, 92, 246, 0.1); padding: 12px; border-radius: 8px;">
+                                    <textarea id="reply-input-${safeId}" placeholder="${currentLang === 'fr' ? 'Écrivez votre réponse ici...' : 'Type your reply here...'}" rows="3" style="width: 100%; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; color: #fff; padding: 8px 12px; font-size: 13px; font-family: inherit; resize: vertical; outline: none;"></textarea>
                                     <div style="display: flex; gap: 8px; justify-content: flex-end;">
-                                        <button onclick="adminSendReply('${id}', '${m.email}', '${m.name.replace(/'/g, "\\'")}', '${m.message.replace(/\n/g, '\\n').replace(/'/g, "\\'")}')" style="background: linear-gradient(135deg, #8b5cf6, #06b6d4); color: #fff; border: none; padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: 700; cursor: pointer; transition: 0.2s;">
-                                            Send Reply & Email ✉️
+                                        <button type="button" class="adm-send-reply" style="background: linear-gradient(135deg, #8b5cf6, #06b6d4); color: #fff; border: none; padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: 700; cursor: pointer; transition: 0.2s;">
+                                            Send Reply &amp; Email ✉️
                                         </button>
-                                        <button onclick="document.getElementById('reply-box-${id}').style.display='none'" style="background: rgba(255,255,255,0.05); color: #94a3b8; border: 1px solid rgba(255,255,255,0.1); padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: 700; cursor: pointer;">
+                                        <button type="button" class="adm-cancel-reply" style="background: rgba(255,255,255,0.05); color: #94a3b8; border: 1px solid rgba(255,255,255,0.1); padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: 700; cursor: pointer;">
                                             Cancel
                                         </button>
                                     </div>
@@ -1045,28 +1073,33 @@
                         card.innerHTML = `
                             <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 8px;">
                                 <div>
-                                    <span style="font-weight: 800; color: #fff; font-size: 14px;">${m.name}</span>
-                                    <span style="color: #cbd5e1; font-size: 12px; margin-left: 8px;"><a href="mailto:${m.email}" style="color: #3b82f6; text-decoration: none;">${m.email}</a></span>
+                                    <span style="font-weight: 800; color: #fff; font-size: 14px;">${safeName}</span>
+                                    <span style="color: #cbd5e1; font-size: 12px; margin-left: 8px;"><a href="mailto:${encodeURIComponent(m.email || '')}" style="color: #3b82f6; text-decoration: none;">${safeEmail}</a></span>
                                 </div>
-                                <span style="font-size: 11px; color: #64748b;">${dateStr}</span>
+                                <span style="font-size: 11px; color: #64748b;">${escapeHtml(dateStr)}</span>
                             </div>
-                            <div style="color: #e2e8f0; font-size: 13px; line-height: 1.5; white-space: pre-wrap; margin: 4px 0; background: rgba(0,0,0,0.15); padding: 8px 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.02); text-align: left;">${m.message}</div>
+                            <div style="color: #e2e8f0; font-size: 13px; line-height: 1.5; white-space: pre-wrap; margin: 4px 0; background: rgba(0,0,0,0.15); padding: 8px 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.02); text-align: left;">${safeMsg}</div>
                             <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 4px;">
                                 <div style="display: flex; gap: 8px; align-items: center;">
                                     ${replied ? 
                                         `<span style="background: rgba(16, 185, 129, 0.15); color: #34d399; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 12px;">Replied</span>` : 
                                         `<span style="background: rgba(239, 68, 68, 0.15); color: #f87171; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 12px;">No Reply</span>`
                                     }
-                                    ${!replied ? 
-                                        `<button onclick="document.getElementById('reply-box-${id}').style.display='flex'" style="background: rgba(59, 130, 246, 0.1); border: 1px solid rgba(59, 130, 246, 0.3); color: #60a5fa; padding: 4px 8px; border-radius: 6px; font-size: 11px; cursor: pointer; font-weight: 700;">Reply 💬</button>` : ''
-                                    }
+                                    ${!replied ? `<button type="button" class="adm-open-reply" style="background: rgba(59, 130, 246, 0.1); border: 1px solid rgba(59, 130, 246, 0.3); color: #60a5fa; padding: 4px 8px; border-radius: 6px; font-size: 11px; cursor: pointer; font-weight: 700;">Reply 💬</button>` : ''}
                                 </div>
-                                <button onclick="adminDeleteMessage('${id}')" style="background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3); color: #f87171; padding: 4px 8px; border-radius: 6px; font-size: 11px; cursor: pointer; font-weight: 700;">
+                                <button type="button" class="adm-del-msg" style="background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3); color: #f87171; padding: 4px 8px; border-radius: 6px; font-size: 11px; cursor: pointer; font-weight: 700;">
                                     Delete ✕
                                 </button>
                             </div>
                             ${replyHtml}
                         `;
+                        const sendBtn = card.querySelector('.adm-send-reply');
+                        if (sendBtn) sendBtn.addEventListener('click', () => adminSendReply(id, m.email || '', m.name || '', m.message || ''));
+                        const cancelBtn = card.querySelector('.adm-cancel-reply');
+                        if (cancelBtn) cancelBtn.addEventListener('click', () => { const rb = card.querySelector('[id^="reply-box-"]'); if (rb) rb.style.display = 'none'; });
+                        const openBtn = card.querySelector('.adm-open-reply');
+                        if (openBtn) openBtn.addEventListener('click', () => { const rb = card.querySelector('[id^="reply-box-"]'); if (rb) rb.style.display = 'flex'; });
+                        card.querySelector('.adm-del-msg').addEventListener('click', () => adminDeleteMessage(id));
                         container.appendChild(card);
                     });
                 } catch(e) {
@@ -1077,22 +1110,22 @@
                         container.innerHTML = `<div style="text-align:center; color:#64748b; padding:20px; font-style:italic;">No messages.</div>`;
                         return;
                     }
-                    localMsgs.sort((a,b) => b.date - a.date).forEach((m, idx) => {
+                    localMsgs.sort((a,b) => b.date - a.date).forEach((m) => {
                         const dateStr = new Date(m.date).toLocaleString();
                         const card = document.createElement('div');
                         card.style = 'background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 8px; text-align: left;';
                         card.innerHTML = `
                             <div style="display: flex; justify-content: space-between; align-items: flex-start;">
                                 <div>
-                                    <span style="font-weight: 800; color: #fff; font-size: 14px;">${m.name}</span>
-                                    <span style="color: #cbd5e1; font-size: 12px; margin-left: 8px;"><a href="mailto:${m.email}" style="color:#3b82f6; text-decoration:none;">${m.email}</a></span>
+                                    <span style="font-weight: 800; color: #fff; font-size: 14px;">${escapeHtml(m.name || 'Anonymous')}</span>
+                                    <span style="color: #cbd5e1; font-size: 12px; margin-left: 8px;"><a href="mailto:${encodeURIComponent(m.email || '')}" style="color:#3b82f6; text-decoration:none;">${escapeHtml(m.email || '')}</a></span>
                                 </div>
-                                <span style="font-size: 11px; color: #64748b;">${dateStr}</span>
+                                <span style="font-size: 11px; color: #64748b;">${escapeHtml(dateStr)}</span>
                             </div>
-                            <div style="color: #cbd5e1; font-size: 13px; line-height: 1.4; white-space: pre-wrap; background: rgba(0,0,0,0.15); padding: 8px 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.02); text-align: left;">${m.message}</div>
+                            <div style="color: #cbd5e1; font-size: 13px; line-height: 1.4; white-space: pre-wrap; background: rgba(0,0,0,0.15); padding: 8px 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.02); text-align: left;">${escapeHtml(m.message || '')}</div>
                             <div style="display: flex; justify-content: space-between; align-items: center;">
                                 <span style="background: rgba(148, 163, 184, 0.15); color: #94a3b8; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 12px;">Local Cache</span>
-                                <button onclick="window.location.href='mailto:${m.email}?subject=Re: IA Code Studio Contact Message'" style="background: rgba(59, 130, 246, 0.1); border: 1px solid rgba(59, 130, 246, 0.3); color: #60a5fa; padding: 4px 8px; border-radius: 6px; font-size: 11px; cursor: pointer; font-weight: 700;">Reply via Email ✉️</button>
+                                <a href="mailto:${encodeURIComponent(m.email || '')}?subject=Re%3A%20IA%20Code%20Studio%20Contact%20Message" style="background: rgba(59, 130, 246, 0.1); border: 1px solid rgba(59, 130, 246, 0.3); color: #60a5fa; padding: 4px 8px; border-radius: 6px; font-size: 11px; cursor: pointer; font-weight: 700; text-decoration:none;">Reply via Email ✉️</a>
                             </div>
                         `;
                         container.appendChild(card);
@@ -1266,11 +1299,11 @@
                             <div style="display:flex; align-items:center; gap:12px;">
                                 <span style="font-size:1.2rem;">${rankIcon}</span>
                                 <div>
-                                    <span style="font-weight:700; color:#fff;">@${post.user}</span>
-                                    <span style="color:#64748b; font-size:11px; margin-left:6px;">(${post.preset})</span>
+                                    <span style="font-weight:700; color:#fff;">@${escapeHtml(post.user)}</span>
+                                    <span style="color:#64748b; font-size:11px; margin-left:6px;">(${escapeHtml(post.preset)})</span>
                                 </div>
                             </div>
-                            <div style="color:#fbbf24; font-weight:700; font-size:12px;">❤️ ${post.likes || 0} Likes</div>
+                            <div style="color:#fbbf24; font-weight:700; font-size:12px;">❤️ ${Number(post.likes) || 0} Likes</div>
                         `;
                         listContainer.appendChild(card);
                         rank++;
@@ -1446,7 +1479,7 @@
                 const logEl = document.getElementById('copilot-log-container');
                 if (!logEl) return;
                 const entry = document.createElement('div');
-                entry.innerHTML = msg;
+                entry.textContent = String(msg || '').replace(/<[^>]+>/g, ' ');
                 if (color) entry.style.color = color;
                 logEl.appendChild(entry);
                 logEl.scrollTop = logEl.scrollHeight;
@@ -1682,9 +1715,9 @@
                 if (typeof firebase !== 'undefined' && firebase.auth) {
                     try {
                         firebase.auth().onAuthStateChanged(authUser => {
-                            if (authUser && !localStorage.getItem('genius_session')) {
+                            if (authUser) {
                                 const email = authUser.email ? authUser.email.toLowerCase() : '';
-                                const isAdmin = email === 'andart1174@gmail.com';
+                                const isAdmin = email === PORTAL_ADMIN_EMAIL;
                                 const displayName = authUser.displayName || email.split('@')[0] || 'User';
                                 const photoURL = authUser.photoURL || `https://ui-avatars.com/api/?name=${encodeURIComponent(displayName)}&background=7c3aed&color=fff&bold=true`;
                                 const sessionUser = {
@@ -1697,6 +1730,14 @@
                                 };
                                 localStorage.setItem('genius_session', JSON.stringify(sessionUser));
                                 authCheck();
+                                if (window.IAProGuard && typeof window.IAProGuard.syncFirebaseUser === 'function') {
+                                    window.IAProGuard.syncFirebaseUser().then(() => checkPremiumPortal()).catch(() => {});
+                                } else {
+                                    checkPremiumPortal();
+                                }
+                            } else {
+                                authCheck();
+                                checkPremiumPortal();
                             }
                         });
                     } catch(e) {

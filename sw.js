@@ -1,7 +1,7 @@
 // Service Worker for IA Code Studio (ia-codestudio.com)
 // PWA Offline Support & Asset Cache - Network-First Strategy
 
-const CACHE_NAME = 'iacodestudio-v2.26';
+const CACHE_NAME = 'iacodestudio-v2.27';
 const CORE_ASSETS = [
   '/',
   '/index.html',
@@ -10,10 +10,19 @@ const CORE_ASSETS = [
   '/style.css',
   '/css/hub-pages.css',
   '/css/smart-finder.css',
+  '/js/pro-guard.js',
+  '/js/admin-portal.js',
+  '/js/app-hub.js',
   '/js/i18n.js',
   '/js/smart-finder.js',
   '/js/portal-ai-guide.js',
   '/js/viral-reel-recorder.js',
+  '/restaurant-qr-menu-maker.html',
+  '/fake-imessage-ugc-ad-maker.html',
+  '/hormozi-captions-video-maker.html',
+  '/whatsapp-chat-widget-generator.html',
+  '/before-after-slider-widget.html',
+  '/online-beat-maker-vocal-studio.html',
   '/3d-marketing-lab/ide-bridge.js',
   '/ad-genius-ai/js/ad-studios-expansion.js',
   '/ad-genius-ai/js/ad-studios-v3-viral.js',
@@ -179,7 +188,13 @@ self.addEventListener('fetch', (event) => {
   if (!url.protocol.startsWith('http')) return;
 
   // Do not cache external tracking, Firebase auth, Stripe checkout, or Netlify serverless APIs
-  if (url.pathname.startsWith('/.netlify/functions/') || url.hostname.includes('firebase') || url.hostname.includes('stripe') || url.hostname.includes('analytics')) {
+  if (
+    url.pathname.startsWith('/.netlify/') ||
+    url.hostname.includes('firebase') ||
+    url.hostname.includes('stripe') ||
+    url.hostname.includes('analytics') ||
+    url.hostname.includes('googletagmanager')
+  ) {
     return;
   }
 

@@ -10,9 +10,10 @@
   [headers.values]
     Strict-Transport-Security = "max-age=31536000; includeSubDomains; preload"
     X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"
     Referrer-Policy = "strict-origin-when-cross-origin"
-    Permissions-Policy = "camera=*, microphone=*, geolocation=(), payment=()"
-    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://unpkg.com https://www.gstatic.com https://apis.google.com https://*.firebaseio.com https://*.googleapis.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://unpkg.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://unpkg.com; img-src 'self' data: blob: https:; connect-src 'self' https: wss:; worker-src 'self' blob:; media-src 'self' blob: data:; frame-src 'self' blob: https://*.firebaseapp.com https://apis.google.com https://www.youtube.com; child-src 'self' blob: https://*.firebaseapp.com https://apis.google.com;"
+    Permissions-Policy = "camera=(self), microphone=(self), geolocation=(), payment=(self)"
+    Content-Security-Policy = "default-src 'self'; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://unpkg.com https://www.gstatic.com https://apis.google.com https://*.firebaseio.com https://*.googleapis.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://unpkg.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://unpkg.com; img-src 'self' data: blob: https:; connect-src 'self' https: wss:; worker-src 'self' blob:; media-src 'self' blob: data:; frame-src 'self' blob: https://*.firebaseapp.com https://apis.google.com https://www.youtube.com; child-src 'self' blob: https://*.firebaseapp.com https://apis.google.com;"
 
 # 2. HTML Pages: Always check for updates on deploy, allow fast 304 ETag revalidation & browser back/forward cache
 [[headers]]
@@ -78,30 +79,35 @@
   [headers.values]
     Cache-Control = "public, max-age=2592000, immutable"
 
-# Redirect retired DevSocial URLs to active Community Hub
+# Redirect retired DevSocial URLs cleanly to active Homepage (prevents 301->404)
 [[redirects]]
   from = "/devsocial-ai-hub/*"
-  to = "/community/:splat"
+  to = "/"
   status = 301
 
 [[redirects]]
   from = "/devsocial%20ai%20hub/*"
-  to = "/community/:splat"
+  to = "/"
   status = 301
 
 [[redirects]]
   from = "/devsocial ai hub/*"
-  to = "/community/:splat"
+  to = "/"
   status = 301
 
 [[redirects]]
   from = "/DEVSOCIAL%20AI%20HUB/*"
-  to = "/community/:splat"
+  to = "/"
   status = 301
 
 [[redirects]]
   from = "/DEVSOCIAL AI HUB/*"
-  to = "/community/:splat"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/community/*"
+  to = "/"
   status = 301
 
 # Redirect old Studio 3D URL (with spaces, encoded, or uppercase) to lowercase hyphenated path
