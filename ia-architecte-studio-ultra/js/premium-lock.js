@@ -8,8 +8,23 @@
 
   // 1. Check if the active user has valid Premium status
   window.isUserPremium = function () {
-    // Check manual override / developer toggle
-    if (localStorage.getItem('ia_premium') === 'true') return true;
+    // Check URL unlock param (?pro_unlocked=true)
+    try {
+      var params = new URLSearchParams(window.location.search || '');
+      if (params.get('pro_unlocked') === 'true') {
+        try { localStorage.setItem('ia_pro_unlocked', 'true'); } catch (e) {}
+        return true;
+      }
+    } catch (e) {}
+
+    // Check unified Pro unlock flags across all portal studios
+    try {
+      if (
+        localStorage.getItem('ia_premium') === 'true' ||
+        localStorage.getItem('ia_pro_unlocked') === 'true' ||
+        localStorage.getItem('ia_pro_active') === 'true'
+      ) return true;
+    } catch (e) {}
 
     // Check current logged user session
     var session = localStorage.getItem('genius_session');

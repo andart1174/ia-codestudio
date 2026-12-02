@@ -727,6 +727,289 @@
   color: #fff;
   box-shadow: 0 0 10px rgba(56, 189, 248, 0.3);
 }
+/* ══════════════════════════════════════════════════════════════════════════════
+   STUDIO ULTRA v3.0 — Clean Topbar, Collapsible Drawers, Dark Find/Theme & Quick-Start
+══════════════════════════════════════════════════════════════════════════════ */
+
+/* Fix Find & Replace Bar (hidden by default, sleek dark theme when opened) */
+#find-replace-bar {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  background: #0b1121;
+  border-bottom: 1px solid rgba(139,92,246,0.35);
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+#find-replace-bar input {
+  flex: 1;
+  min-width: 110px;
+  background: rgba(2,6,23,0.85);
+  border: 1px solid rgba(139,92,246,0.35);
+  border-radius: 6px;
+  color: #f1f5f9;
+  padding: 4px 8px;
+  font-size: 0.76rem;
+  outline: none;
+}
+#find-replace-bar input:focus {
+  border-color: #8b5cf6;
+}
+#find-count {
+  font-size: 0.72rem;
+  color: #94a3b8;
+  font-weight: 700;
+  white-space: nowrap;
+}
+#find-replace-bar button {
+  background: rgba(139,92,246,0.18);
+  border: 1px solid rgba(139,92,246,0.4);
+  color: #e2e8f0;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+#find-replace-bar button:hover {
+  background: rgba(139,92,246,0.35);
+  color: #fff;
+}
+
+/* Fix Quick Theme Switcher / Visual CSS Panel (hidden by default, sleek dark theme) */
+#visual-css-panel {
+  display: none;
+  padding: 10px 12px;
+  background: #0b1121;
+  border-bottom: 1px solid rgba(139,92,246,0.35);
+  flex-shrink: 0;
+}
+#visual-css-panel h4 {
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: #c4b5fd;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  margin: 0 0 8px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.css-swatch-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.css-theme-swatch {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  cursor: pointer;
+  border: 2px solid rgba(255,255,255,0.2);
+  transition: transform .15s, border-color .15s;
+}
+.css-theme-swatch:hover {
+  transform: scale(1.12);
+  border-color: #fff;
+}
+#css-pickers {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.css-picker-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  color: #cbd5e1;
+  font-weight: 600;
+}
+
+/* Collapsible Editor Copilot & Snippets Drawer (gives +85px extra editor height by default!) */
+#editor-copilot-drawer {
+  display: none;
+  flex-direction: column;
+  flex-shrink: 0;
+  border-bottom: 1px solid rgba(56,189,248,0.22);
+}
+#editor-copilot-drawer.open {
+  display: flex;
+}
+
+/* Prompt section collapsible compact mode */
+.prompt-section.compact #prompt-input,
+.prompt-section.compact .prompt-actions,
+.prompt-section.compact .prompt-secondary-row {
+  display: none !important;
+}
+.prompt-section.compact {
+  padding-top: 7px !important;
+  padding-bottom: 7px !important;
+}
+.prompt-section.compact .prompt-header {
+  margin-bottom: 0 !important;
+}
+
+/* Clean v3.0 Fixed Topbar (Zero Horizontal Carousel Clutter!) */
+.topbar-v3-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.topbar-v3-nav::-webkit-scrollbar { display: none; }
+.topbar-v3-right {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+.tb-btn.hub-v3 {
+  background: linear-gradient(135deg, rgba(139,92,246,0.34), rgba(56,189,248,0.26));
+  border: 1px solid rgba(139,92,246,0.65);
+  color: #fff;
+  font-weight: 800;
+  box-shadow: 0 0 18px rgba(139,92,246,0.28);
+}
+.tb-btn.hub-v3:hover {
+  background: linear-gradient(135deg, #8b5cf6, #06b6d4);
+  box-shadow: 0 0 24px rgba(139,92,246,0.55);
+}
+.tb-btn.cmd-v3 {
+  background: rgba(15,23,42,0.85);
+  border: 1px solid rgba(148,163,184,0.28);
+  color: #cbd5e1;
+  font-size: 0.76rem;
+}
+.tb-kbd {
+  font-size: 0.66rem;
+  font-weight: 800;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.14);
+  padding: 1px 5px;
+  border-radius: 5px;
+  color: #a5b4fc;
+}
+.tb-icon-btn {
+  padding: 6px 9px !important;
+  font-size: 0.82rem !important;
+}
+
+/* Dark Quick-Start Empty Preview Stage (replaces harsh white blank rectangle!) */
+.iframe-container {
+  background: #060b18 !important;
+}
+.preview-empty {
+  background: radial-gradient(ellipse at 50% 0%, rgba(139,92,246,0.16) 0%, rgba(6,11,24,0.98) 70%);
+  color: #cbd5e1 !important;
+  padding: 24px 20px !important;
+  gap: 14px !important;
+  overflow-y: auto;
+}
+.qs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+  max-width: 520px;
+  margin-top: 4px;
+}
+@media (max-width: 600px) {
+  .qs-grid { grid-template-columns: 1fr; }
+}
+.qs-card {
+  background: rgba(15,23,42,0.86);
+  border: 1px solid rgba(139,92,246,0.28);
+  border-radius: 13px;
+  padding: 12px 14px;
+  text-align: left;
+  cursor: pointer;
+  transition: all .18s;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: #f1f5f9;
+}
+.qs-card:hover {
+  border-color: #8b5cf6;
+  background: rgba(139,92,246,0.16);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(0,0,0,0.45);
+}
+.qs-card-ic {
+  font-size: 1.35rem;
+  flex-shrink: 0;
+  line-height: 1.1;
+}
+.qs-card-t {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 2px;
+}
+.qs-card-d {
+  font-size: 0.7rem;
+  color: #94a3b8;
+  line-height: 1.35;
+}
+.qs-goal-btn {
+  background: rgba(16,185,129,0.14);
+  border: 1px solid rgba(16,185,129,0.42);
+  color: #6ee7b7;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all .18s;
+}
+.qs-goal-btn:hover {
+  background: rgba(16,185,129,0.26);
+  color: #fff;
+}
+
+/* Compact File Tabs bar so everything stays on 1 clean line */
+.file-tabs {
+  overflow-x: auto;
+  scrollbar-width: none;
+  gap: 2px;
+}
+.file-tabs::-webkit-scrollbar { display: none; }
+.file-tab {
+  white-space: nowrap;
+  flex-shrink: 0;
+  padding: 0 10px !important;
+  font-size: 0.76rem !important;
+}
+.tab-actions {
+  flex-shrink: 0;
+}
+.tab-action-btn {
+  white-space: nowrap;
+  padding: 4px 7px !important;
+  font-size: 0.72rem !important;
+}
+
+/* Keep Auto-Fix hidden until errors occur or hovered in More */
+#enhance-result-panel {
+  display: none;
+  margin-top: 8px;
+  background: rgba(99,102,241,0.1);
+  border: 1px solid rgba(99,102,241,0.35);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 0.78rem;
+  color: #e2e8f0;
+}
+
 .cosmic-act-btn.emp-btn:hover {
   transform: scale(1.03);
   box-shadow: 0 0 16px rgba(56, 189, 248, 0.5);

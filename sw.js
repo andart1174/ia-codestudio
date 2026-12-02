@@ -1,7 +1,7 @@
 // Service Worker for IA Code Studio (ia-codestudio.com)
 // PWA Offline Support & Asset Cache - Network-First Strategy
 
-const CACHE_NAME = 'iacodestudio-v2.24';
+const CACHE_NAME = 'iacodestudio-v2.25';
 const CORE_ASSETS = [
   '/',
   '/index.html',
@@ -16,6 +16,16 @@ const CORE_ASSETS = [
   '/ad-genius-ai/js/ad-studios-expansion.js',
   '/ad-genius-ai/js/ad-studios-v3-viral.js',
   '/ad-genius-ai/js/ad-studios-v3-pro.js',
+  '/ia-architecte-studio-ultra/index.html',
+  '/ia-architecte-studio-ultra/css/ultra-features.css',
+  '/ia-architecte-studio-ultra/js/ai-engine.js',
+  '/ia-architecte-studio-ultra/js/ultra-features.js',
+  '/ia-architecte-studio-ultra/js/ultra-nocode-suite.js',
+  '/ia-architecte-studio-ultra/js/premium-lock.js',
+  '/ia-architecte-studio-ultra/js/ultra-catalog.js',
+  '/ia-architecte-studio-ultra/js/ultra-studios-hub.js',
+  '/ia-architecte-studio-ultra/js/ultra-guide-bot.js',
+  '/ia-architecte-studio-ultra/js/ultra-command-palette.js',
   '/ia-architecte-app/index.html',
   '/ia-architecte-app/css/style.css',
   '/ia-architecte-app/js/studio-catalog.js',

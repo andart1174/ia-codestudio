@@ -1907,7 +1907,7 @@ setTimeout(renderChart, 150);
         <span>${sc}</span>
       </button>`;
     }).join('') + `
-      <button class="screen-btn-add" onclick="UltraScreenManager.promptNewScreen()">+ ${_t('screenAdd', 'Add Screen')}</button>
+      <button class="screen-btn-add" onclick="UltraScreenManager.promptNewScreen()">${_t('screenAdd', '+ Add Screen')}</button>
     `;
   },
 

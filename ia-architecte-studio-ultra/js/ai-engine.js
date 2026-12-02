@@ -2,7 +2,7 @@
 // Handles Gemini API calls + intelligent Demo Mode fallback
 
 const AIEngine = (() => {
-  const GEMINI_ENDPOINT = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent';
+  const GEMINI_ENDPOINT = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent';
 
   // ─── SYSTEM PROMPT ──────────────────────────────────────────────────────────
   const SYSTEM_PROMPT = `You are an expert senior web developer specializing in beautiful, functional web applications.
@@ -269,35 +269,163 @@ RULES:
     }
   }
 
+  // ─── REAL OFFLINE LOCAL CODE COPILOT (Works 100% without API Key!) ──────────
+  function applyLocalModification(rawRequest, codeObj) {
+    const req = String(rawRequest || '').trim();
+    const low = req.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    const isFr = (typeof window.currentLang === 'string' && window.currentLang.startsWith('fr')) ||
+      (localStorage.getItem('ultra_lang') || '').startsWith('fr');
+
+    let html = String(codeObj.html || '');
+    let css = String(codeObj.css || '');
+    let js = String(codeObj.js || '');
+    const changes = [];
+
+    // Ensure starter scaffold if editor is completely empty
+    if (!html.trim() && !css.trim() && !js.trim()) {
+      html = '<main class="ultra-app-shell" style="max-width:900px;margin:40px auto;padding:28px;font-family:Inter,system-ui,sans-serif;">\n  <h1>Studio ULTRA App</h1>\n  <p>Built live with IA Architecte Studio ULTRA v3.0.</p>\n</main>';
+      css = 'body { margin:0; background:#0b1121; color:#f1f5f9; font-family:Inter,system-ui,sans-serif; }';
+    }
+
+    // 1. Dark / Light Mode Toggle
+    if (/(dark\s*mode|light\s*mode|mode\s*sombre|mode\s*clair|theme\s*toggle|bouton\s*theme)/.test(low)) {
+      if (!html.includes('id="ultra-dm-toggle"')) {
+        html = '<button id="ultra-dm-toggle" type="button" aria-label="Toggle theme" style="position:fixed;top:14px;right:14px;z-index:9999;padding:8px 14px;border-radius:999px;border:1px solid rgba(139,92,246,0.45);background:rgba(15,23,42,0.9);color:#f8fafc;font-weight:700;font-size:12px;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,0.35);">🌓 Theme</button>\n' + html;
+      }
+      if (!css.includes('body.ultra-light-mode')) {
+        css += '\n/* Live Copilot: Dark / Light Theme Toggle */\nbody.ultra-light-mode { background:#f8fafc !important; color:#0f172a !important; }\nbody.ultra-light-mode .card, body.ultra-light-mode section, body.ultra-light-mode main { background:#ffffff !important; color:#0f172a !important; border-color:rgba(15,23,42,0.12) !important; }\nbody.ultra-light-mode #ultra-dm-toggle { background:#ffffff !important; color:#0f172a !important; }\n';
+      }
+      if (!js.includes('ultra-dm-toggle')) {
+        js += '\n// Live Copilot: Persistent Dark/Light Mode Toggle\n(function(){\n  var btn=document.getElementById("ultra-dm-toggle");\n  if(!btn) return;\n  if(localStorage.getItem("ultra_app_theme")==="light") document.body.classList.add("ultra-light-mode");\n  btn.addEventListener("click",function(){\n    var light=document.body.classList.toggle("ultra-light-mode");\n    localStorage.setItem("ultra_app_theme", light?"light":"dark");\n    btn.textContent = light ? "🌙 Dark" : "☀️ Light";\n  });\n})();\n';
+      }
+      changes.push(isFr ? 'Bouton Mode Sombre/Clair persistant ajouté' : 'Added persistent Dark/Light Mode toggle');
+    }
+
+    // 2. LocalStorage Auto-Save
+    if (/(local\s*storage|localstorage|sauvegarde|auto[\s-]*save|persist|save\s*state)/.test(low)) {
+      if (!js.includes('ultra_autosave_inputs_v1')) {
+        js += '\n// Live Copilot: Automatic localStorage Form & Input Persistence\n(function(){\n  var KEY="ultra_autosave_inputs_v1";\n  function saveAll(){\n    var data={};\n    document.querySelectorAll("input,textarea,select").forEach(function(el,i){\n      var k=el.id||el.name||("field_"+i);\n      data[k]=(el.type==="checkbox"||el.type==="radio")?el.checked:el.value;\n    });\n    try{ localStorage.setItem(KEY,JSON.stringify(data)); }catch(e){}\n  }\n  function restoreAll(){\n    try{\n      var data=JSON.parse(localStorage.getItem(KEY)||"{}");\n      document.querySelectorAll("input,textarea,select").forEach(function(el,i){\n        var k=el.id||el.name||("field_"+i);\n        if(!(k in data)) return;\n        if(el.type==="checkbox"||el.type==="radio") el.checked=!!data[k];\n        else el.value=data[k];\n      });\n    }catch(e){}\n  }\n  restoreAll();\n  document.addEventListener("input",saveAll);\n  document.addEventListener("change",saveAll);\n})();\n';
+      }
+      changes.push(isFr ? 'Sauvegarde automatique localStorage injectée' : 'Injected automatic localStorage persistence');
+    }
+
+    // 3. Responsive Mobile Layout
+    if (/(responsive|mobile|phone|tablet|smartphone|ecran)/.test(low)) {
+      if (!css.includes('/* Live Copilot: Responsive Mobile Rules */')) {
+        css += '\n/* Live Copilot: Responsive Mobile Rules */\n*, *::before, *::after { box-sizing: border-box; }\nimg, canvas, svg, video { max-width: 100%; height: auto; }\n@media (max-width: 768px) {\n  body { padding: 12px !important; }\n  .grid, [class*="grid"], [style*="grid-template-columns"] { grid-template-columns: 1fr !important; }\n  .row, [class*="flex"], nav, header { flex-wrap: wrap !important; }\n  button, input, select, textarea { min-height: 42px; font-size: 16px; }\n}\n';
+      }
+      changes.push(isFr ? 'Règles CSS Responsive Mobile ajoutées' : 'Added responsive mobile CSS media queries');
+    }
+
+    // 4. Live Search Filter
+    if (/(search\s*filter|search\s*bar|live\s*search|filtre|recherche)/.test(low)) {
+      if (!html.includes('id="ultra-live-search"')) {
+        html = '<div style="max-width:480px;margin:14px auto;padding:0 12px;"><input id="ultra-live-search" type="search" placeholder="' + (isFr ? '🔍 Filtrer les éléments...' : '🔍 Filter items live...') + '" style="width:100%;padding:10px 14px;border-radius:10px;border:1px solid rgba(139,92,246,0.4);background:rgba(15,23,42,0.85);color:#f8fafc;font-size:14px;outline:none;" /></div>\n' + html;
+      }
+      if (!js.includes('ultra-live-search')) {
+        js += '\n// Live Copilot: Instant DOM Search Filter\n(function(){\n  var inp=document.getElementById("ultra-live-search");\n  if(!inp) return;\n  inp.addEventListener("input",function(){\n    var q=this.value.toLowerCase().trim();\n    document.querySelectorAll(".card, li, tr, article, [data-item]").forEach(function(el){\n      if(el.querySelector("th")) return;\n      el.style.display = (!q || el.textContent.toLowerCase().includes(q)) ? "" : "none";\n    });\n  });\n})();\n';
+      }
+      changes.push(isFr ? 'Barre de recherche/filtre en direct ajoutée' : 'Added live instant search filter bar');
+    }
+
+    // 5. Smooth Animations & Glow Hover
+    if (/(animat|smooth|fade|glow|hover|transition|motion)/.test(low)) {
+      if (!css.includes('@keyframes ultraFadeInUp')) {
+        css += '\n/* Live Copilot: Smooth Entrance & Glow Hover Animations */\n@keyframes ultraFadeInUp { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:translateY(0); } }\nmain, section, .card, article { animation: ultraFadeInUp 0.45s cubic-bezier(0.16,1,0.3,1) both; }\nbutton, .btn, .card { transition: transform 0.2s ease, box-shadow 0.2s ease !important; }\nbutton:hover, .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(139,92,246,0.35); }\n';
+      }
+      changes.push(isFr ? 'Animations fluides & effets de survol ajoutés' : 'Added smooth entrance & glow hover animations');
+    }
+
+    // 6. Toast Notification Helper
+    if (/(toast|notification|notif|alert\s*box)/.test(low)) {
+      if (!js.includes('window.appToast')) {
+        js += '\n// Live Copilot: Toast Notification Helper\nwindow.appToast = function(msg){\n  var d=document.createElement("div");\n  d.textContent=msg;\n  d.style.cssText="position:fixed;bottom:20px;right:20px;z-index:99999;background:#0f172a;color:#6ee7b7;border:1px solid #10b981;padding:10px 16px;border-radius:10px;font-weight:700;font-size:13px;box-shadow:0 12px 30px rgba(0,0,0,0.45);";\n  document.body.appendChild(d);\n  setTimeout(function(){ d.remove(); }, 2800);\n};\nsetTimeout(function(){ window.appToast("🔔 Notifications ready!"); }, 300);\n';
+      }
+      changes.push(isFr ? 'Système de notifications Toast ajouté' : 'Added floating Toast notification system');
+    }
+
+    // 7. Color / Brand Theme Restyle
+    const colorThemes = [
+      { re: /\b(gold|or|luxe|luxury|amber)\b/, bg: '#0d0a04', accent: '#f59e0b', name: 'Luxury Gold' },
+      { re: /\b(ocean|blue|bleu|sky|aqua|cyan)\b/, bg: '#041224', accent: '#38bdf8', name: 'Ocean Blue' },
+      { re: /\b(matrix|emerald|green|vert|hacker)\b/, bg: '#031209', accent: '#10b981', name: 'Emerald Matrix' },
+      { re: /\b(cyberpunk|neon|purple|violet|pink|rose)\b/, bg: '#090418', accent: '#c084fc', name: 'Cyberpunk Neon' },
+      { re: /\b(red|rouge|crimson|fire)\b/, bg: '#180507', accent: '#ef4444', name: 'Crimson Pro' }
+    ];
+    for (const ct of colorThemes) {
+      if (ct.re.test(low)) {
+        css += `\n/* Live Copilot: ${ct.name} Palette */\n:root { --accent: ${ct.accent}; }\nbody { background: ${ct.bg} !important; }\nbutton, .btn { border-color: ${ct.accent}66; }\nh1, h2 { color: ${ct.accent}; }\n`;
+        changes.push((isFr ? 'Palette appliquée : ' : 'Applied color palette: ') + ct.name);
+        break;
+      }
+    }
+
+    // 8. Export CSV / Print Button
+    if (/(csv|export\s*data|print|imprim)/.test(low)) {
+      if (!html.includes('id="ultra-print-btn"')) {
+        html += '\n<button id="ultra-print-btn" type="button" onclick="window.print()" style="position:fixed;bottom:14px;left:14px;z-index:9999;padding:8px 14px;border-radius:10px;border:1px solid rgba(56,189,248,0.5);background:rgba(15,23,42,0.9);color:#7dd3fc;font-weight:700;font-size:12px;cursor:pointer;">🖨️ Export / Print</button>\n';
+      }
+      changes.push(isFr ? 'Bouton Export / Impression ajouté' : 'Added Export / Print action button');
+    }
+
+    if (changes.length > 0) {
+      return {
+        html, css, js,
+        applied: true,
+        summary: '✅ ' + changes.join(' · ')
+      };
+    }
+
+    return {
+      html: codeObj.html,
+      css: codeObj.css,
+      js: codeObj.js,
+      applied: false,
+      summary: isFr
+        ? 'ℹ️ En mode local (sans clé API), je peux appliquer directement : « mode sombre », « sauvegarde locale », « responsive mobile », « filtre recherche », « animations », « toast », « thème or/bleu/vert/néon » ou « imprimer ». Pour toute modification sur mesure, ajoutez une clé gratuite Gemini 2.5 Flash dans ⚙️ Paramètres.'
+        : 'ℹ️ In offline mode (no API key), I can apply live edits for: "dark mode toggle", "local storage saving", "responsive mobile", "search filter", "smooth animations", "toast notifications", "gold/blue/green/neon theme", or "print/export". For arbitrary custom edits, add a free Gemini 2.5 Flash key in ⚙️ Settings.'
+    };
+  }
+
   async function modify(chatRequest, existingCode, onProgress) {
+    const reqText = typeof chatRequest === 'string'
+      ? chatRequest
+      : (chatRequest && (chatRequest.request || chatRequest.prompt) ? String(chatRequest.request || chatRequest.prompt) : String(chatRequest || ''));
+
+    const codeObj = (existingCode && typeof existingCode === 'object')
+      ? { html: existingCode.html || '', css: existingCode.css || '', js: existingCode.js || '' }
+      : { html: String(existingCode || ''), css: '', js: '' };
+
     const apiKey = localStorage.getItem('ultra_api_key');
+    const prog = typeof onProgress === 'function' ? onProgress : function () {};
 
     if (apiKey && apiKey.trim()) {
-      onProgress(15, '🤖 AI is modifying your app...');
+      prog(15, '🤖 Gemini 2.5 Flash is modifying your app...');
 
       let fakeProgress = 15;
       const fakeInterval = setInterval(() => {
         if (fakeProgress < 80) {
           fakeProgress += 10;
-          onProgress(fakeProgress, '✦ Applying changes...');
+          prog(fakeProgress, '✦ Applying changes...');
         }
       }, 600);
 
       try {
-        const prompt = MODIFY_PROMPT(chatRequest, existingCode.html, existingCode.css, existingCode.js);
+        const prompt = MODIFY_PROMPT(reqText, codeObj.html, codeObj.css, codeObj.js);
         const result = await callGemini(apiKey.trim(), prompt);
         clearInterval(fakeInterval);
-        onProgress(100, '✅ Changes applied!');
-        return result;
+        prog(100, '✅ Changes applied via Gemini 2.5 Flash!');
+        return { html: result.html, css: result.css, js: result.js, applied: true, summary: '✅ Modifications applied via Gemini 2.5 Flash!' };
       } catch (err) {
         clearInterval(fakeInterval);
         throw err;
       }
     } else {
-      // Demo mode: cannot modify without API key
-      await new Promise(r => setTimeout(r, 1200));
-      onProgress(100, '⚠️ Connect Gemini API to enable AI modifications');
-      return existingCode; // Return unchanged
+      prog(40, '⚡ Applying local Live Copilot transform...');
+      await new Promise(r => setTimeout(r, 280));
+      const localRes = applyLocalModification(reqText, codeObj);
+      prog(100, localRes.summary);
+      return localRes;
     }
   }
 

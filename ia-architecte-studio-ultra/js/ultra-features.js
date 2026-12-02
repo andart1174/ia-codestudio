@@ -101,35 +101,147 @@ const UltraAutoFix = {
   },
 
   async fix() {
+    const isFr = (typeof currentLang !== 'undefined' && currentLang === 'fr');
     const code = getActiveCode();
     if (!code) {
-      if (typeof showToast === 'function') showToast('No code loaded to fix!', 'error');
+      if (typeof showToast === 'function') showToast(isFr ? 'Aucun code chargé à réparer !' : 'No code loaded to fix!', 'error');
       return;
     }
 
-    if (typeof showToast === 'function') showToast('🔧 Analyzing and fixing code...', 'info');
+    if (typeof showToast === 'function') showToast(isFr ? '🔧 Analyse et réparation du code...' : '🔧 Analyzing and fixing code...', 'info');
+
+    const curObj = {
+      html: (window.APP && window.APP.html) ? window.APP.html : (code.includes('<') ? code : ''),
+      css: (window.APP && window.APP.css) ? window.APP.css : '',
+      js: (window.APP && window.APP.js) ? window.APP.js : '',
+      full: (window.APP && window.APP.full) ? window.APP.full : ''
+    };
 
     if (window.AIEngine && localStorage.getItem('ultra_api_key')) {
       try {
-        const errorSummary = this._lastErrors.slice(0, 3).map(e => e.msg).join('\n') || 'Fix any runtime JavaScript syntax errors or unhandled exceptions.';
-        const result = await AIEngine.modify({
-          request: 'Fix any JavaScript runtime or syntax errors in this code:\n' + errorSummary,
-          context: 'Ensure the application runs smoothly without console errors.'
-        }, code, () => {});
-        if (result && (result.full || result.html)) {
+        const errorSummary = this._lastErrors.slice(0, 3).map(e => e.msg).join('\n') || 'Fix any runtime JavaScript syntax errors, broken HTML tags, or unhandled exceptions.';
+        const fixPrompt = 'Fix all JavaScript runtime/syntax errors and broken HTML/CSS in this code. Errors detected:\n' + errorSummary + '\nEnsure the application runs smoothly without console errors.';
+        const result = await AIEngine.modify(fixPrompt, curObj, () => {});
+        if (result && result.applied !== false && (result.full || result.html)) {
           if (typeof loadAppIntoStudio === 'function') {
-            loadAppIntoStudio({ id: 'fixed', name: (window.APP?.currentAppName || 'App') + ' (Fixed)', full: result.full || code, html: result.html || '', css: result.css || '', js: result.js || '' }, false);
+            loadAppIntoStudio({ id: 'fixed', name: (window.APP?.currentAppName || 'App') + ' (Fixed)', full: result.full || '', html: result.html || '', css: result.css || '', js: result.js || '' }, false);
           }
           this._clearButtons();
-          if (typeof showToast === 'function') showToast('✅ AI Auto-Fix applied successfully!', 'success');
-          return;
+          if (typeof showToast === 'function') showToast(isFr ? '✅ Auto-Fix IA appliqué avec succès !' : '✅ AI Auto-Fix applied successfully!', 'success');
+          return { mode: 'ai', fixes: ['AI code repair'] };
         }
       } catch(e) {}
     }
 
+    // Real Local Offline Auto-Fix Engine
+    const localRes = this._localAutoFix(curObj, isFr);
+    if (localRes.fixes.length > 0) {
+      if (window.APP) {
+        if (curObj.full && !curObj.html) {
+          window.APP.full = localRes.full;
+        } else {
+          window.APP.html = localRes.html;
+          window.APP.css = localRes.css;
+          window.APP.js = localRes.js;
+          if (localRes.full) window.APP.full = localRes.full;
+        }
+        if (window.APP.editor && typeof window.APP.editor.setValue === 'function') {
+          const tab = window.APP.activeTab || 'html';
+          const val = tab === 'full' ? (window.APP.full || localRes.full || localRes.html)
+            : tab === 'css' ? window.APP.css
+            : tab === 'js' ? window.APP.js
+            : window.APP.html;
+          if (typeof val === 'string') {
+            try { window.APP.editor.setValue(val); } catch(e) {}
+          }
+        }
+      }
+      if (typeof logConsole === 'function') {
+        logConsole('ok', (isFr ? '🔧 Auto-Fix local : ' : '🔧 Local Auto-Fix: ') + localRes.fixes.join(' • '));
+      }
+      this._clearButtons();
+      if (typeof refreshPreview === 'function') refreshPreview();
+      if (typeof showToast === 'function') {
+        showToast((isFr ? '✅ Auto-Fix : ' : '✅ Auto-Fix: ') + localRes.fixes.join(', '), 'success');
+      }
+      return { mode: 'local', fixes: localRes.fixes, result: localRes };
+    }
+
     this._clearButtons();
     if (typeof refreshPreview === 'function') refreshPreview();
-    if (typeof showToast === 'function') showToast('✅ Code checked & preview refreshed!', 'success');
+    if (typeof showToast === 'function') {
+      showToast(isFr ? '✅ Code vérifié — aucune erreur de structure détectée !' : '✅ Code checked — no structural errors detected!', 'success');
+    }
+    return { mode: 'clean', fixes: [] };
+  },
+
+  _localAutoFix(curObj, isFr) {
+    let html = String(curObj.html || '');
+    let css = String(curObj.css || '');
+    let js = String(curObj.js || '');
+    let full = String(curObj.full || '');
+    const fixes = [];
+
+    // 1. Strip stray markdown code fences
+    const fenceRe = /^\s*```[a-zA-Z]*\r?\n?|\r?\n?```\s*$/g;
+    if (/```/.test(html)) { html = html.replace(fenceRe, '').trim(); fixes.push(isFr ? 'Balises Markdown nettoyées (HTML)' : 'Stripped stray markdown fences (HTML)'); }
+    if (/```/.test(css))  { css  = css.replace(fenceRe, '').trim();  fixes.push(isFr ? 'Balises Markdown nettoyées (CSS)'  : 'Stripped stray markdown fences (CSS)'); }
+    if (/```/.test(js))   { js   = js.replace(fenceRe, '').trim();   fixes.push(isFr ? 'Balises Markdown nettoyées (JS)'   : 'Stripped stray markdown fences (JS)'); }
+    if (/```/.test(full)) { full = full.replace(fenceRe, '').trim(); fixes.push(isFr ? 'Balises Markdown nettoyées (Full)' : 'Stripped stray markdown fences (Full)'); }
+
+    // 2. Balance unclosed container tags (div, section, main)
+    const balanceTarget = (src) => {
+      let out = src;
+      let fixedAny = false;
+      ['div', 'section', 'main'].forEach(tag => {
+        const opens = (out.match(new RegExp('<' + tag + '(?:\\s|>)', 'gi')) || []).length;
+        const closes = (out.match(new RegExp('</' + tag + '\\s*>', 'gi')) || []).length;
+        if (opens > closes) {
+          const missing = Array(opens - closes).fill('</' + tag + '>').join('');
+          if (/<\/body>/i.test(out)) {
+            out = out.replace(/<\/body>/i, missing + '\n</body>');
+          } else {
+            out = out + '\n' + missing;
+          }
+          fixedAny = true;
+        }
+      });
+      return { out, fixedAny };
+    };
+
+    if (html) {
+      const b = balanceTarget(html);
+      if (b.fixedAny) { html = b.out; fixes.push(isFr ? 'Balises HTML non fermées équilibrées' : 'Closed unclosed HTML tags'); }
+    }
+    if (full) {
+      const bf = balanceTarget(full);
+      if (bf.fixedAny) { full = bf.out; fixes.push(isFr ? 'Balises Full HTML équilibrées' : 'Closed unclosed Full HTML tags'); }
+    }
+
+    // 3. Remove empty broken script/link tags
+    const emptyTagRe = /<script\s+src=["']\s*["']\s*><\/script>|<link\s+[^>]*href=["']\s*["'][^>]*>/gi;
+    if (emptyTagRe.test(html)) {
+      html = html.replace(emptyTagRe, '');
+      fixes.push(isFr ? 'Balises vides supprimées' : 'Removed empty script/link tags');
+    }
+    if (emptyTagRe.test(full)) {
+      full = full.replace(emptyTagRe, '');
+      fixes.push(isFr ? 'Balises vides supprimées (Full)' : 'Removed empty tags (Full)');
+    }
+
+    // 4. Add box-sizing safeguard in CSS if CSS exists and lacks it
+    if (css.trim().length > 0 && !/box-sizing\s*:/i.test(css)) {
+      css = '*, *::before, *::after { box-sizing: border-box; }\n' + css;
+      fixes.push(isFr ? 'box-sizing: border-box ajouté' : 'Added box-sizing: border-box safeguard');
+    }
+
+    // 5. Wrap runtime JS error guard when console errors were captured
+    if (this._lastErrors.length > 0 && js.trim().length > 0 && !js.includes('[Auto-Fix Guard]')) {
+      js = 'try {\n' + js + '\n} catch (__autoFixErr) {\n  console.warn("[Auto-Fix Guard]", __autoFixErr && __autoFixErr.message ? __autoFixErr.message : __autoFixErr);\n}';
+      fixes.push(isFr ? 'Protection try/catch JS ajoutée' : 'Added JS runtime try/catch guard');
+    }
+
+    return { html, css, js, full, fixes };
   },
 
   _clearButtons() {
@@ -140,6 +252,7 @@ const UltraAutoFix = {
     if (btnC) btnC.style.display = 'none';
   }
 };
+window.UltraAutoFix = UltraAutoFix;
 
 window.addEventListener('message', e => {
   if (e.data && e.data.type === 'con' && (e.data.level === 'error' || e.data.level === 'err')) {

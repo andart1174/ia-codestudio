@@ -93,13 +93,13 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 
   <!-- Premium Lock & Paywall System -->
-  <script src="js/premium-lock.js"></script>
+  <script src="js/premium-lock.js?v=3"></script>
 
   <!-- Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
 
   <!-- Ultra Features Styles -->
-  <link rel="stylesheet" href="css/ultra-features.css" />
+  <link rel="stylesheet" href="css/ultra-features.css?v=3" />
   <link rel="stylesheet" href="css/ultra-nocode.css" />
   <link rel="stylesheet" href="css/ultra-advanced.css" />
   <link rel="stylesheet" href="css/ultra-innovations.css" />
@@ -2248,7 +2248,7 @@
         <div style="display:flex;gap:8px">
           <button class="modal-close-btn" onclick="UltraAgency.close()">Close</button>
           <button class="btn-secondary" onclick="UltraAgency.openBlueprintPlanner()" style="display:flex;align-items:center;gap:6px;background:rgba(139,92,246,0.15);border:1px solid #8b5cf6;color:#c084fc;padding:7px 14px;border-radius:8px;font-weight:700;cursor:pointer">
-            <span>📋</span><span data-i18n="agencyBtnBlueprint">Architecture Blueprint</span>
+            <span data-i18n="agencyBtnBlueprint">📋 Architecture Blueprint</span>
           </button>
           <button class="btn-primary" id="btn-agency-run" onclick="UltraAgency.run()" data-i18n="agencyBtnRun">⚡ Launch Autonomous Agency</button>
         </div>
@@ -3835,393 +3835,59 @@
      TOP BAR
 ═══════════════════════════════════════════════════ -->
 <header class="topbar" id="app-topbar">
-  <a href="../index.html" class="tb-btn" id="btn-return-portal" style="text-decoration:none;border:1px solid rgba(239,68,68,0.4);color:#f87171;background:rgba(239,68,68,0.1);display:inline-flex;align-items:center;gap:6px;padding:6px 11px;font-size:11px;font-weight:700;margin-right:4px;cursor:pointer;flex-shrink:0;border-radius:8px;" title="Return to Portal / Retour au Portail">
+  <a href="../index.html" class="tb-btn" id="btn-return-portal" style="text-decoration:none;border:1px solid rgba(239,68,68,0.4);color:#f87171;background:rgba(239,68,68,0.1);display:inline-flex;align-items:center;gap:5px;padding:6px 10px;font-size:11px;font-weight:700;cursor:pointer;flex-shrink:0;border-radius:8px;" title="Return to Portal / Retour au Portail">
     <span>⬅</span>
     <span id="lbl-return-portal" data-i18n="lblReturnPortal">Portal</span>
   </a>
-  <div class="topbar-brand" onclick="openModal('hub')" title="IA Architecte Studio ULTRA - App Hub">
+  <div class="topbar-brand" onclick="window.UltraStudiosHub ? UltraStudiosHub.open('essential') : openModal('hub')" title="IA Architecte Studio ULTRA v3.0">
     <div class="brand-icon">⚡</div>
     <div>
-      <div class="brand-name">IA Architecte <span class="brand-ultra">Studio ULTRA</span> <span style="background:linear-gradient(135deg,#f59e0b,#d97706);color:#000;font-size:10px;font-weight:900;padding:2px 7px;border-radius:20px;letter-spacing:0.5px;vertical-align:middle;margin-left:4px">v2.0</span></div>
-      <span class="brand-sub" data-i18n="appSub">AI App Builder & Real App Hub</span>
+      <div class="brand-name">IA Architecte <span class="brand-ultra">Studio ULTRA</span> <span style="background:linear-gradient(135deg,#f59e0b,#d97706);color:#000;font-size:10px;font-weight:900;padding:2px 7px;border-radius:20px;letter-spacing:0.5px;vertical-align:middle;margin-left:4px">v3.0</span></div>
+      <span class="brand-sub" data-i18n="appSub">AI App Builder &amp; Real App Hub</span>
     </div>
   </div>
 
   <div class="topbar-sep"></div>
 
-  <!-- SLIDER WRAPPER & DRAGGABLE TRACK -->
-  <div class="topbar-scroll-wrapper">
-    <button id="tb-scroll-left" class="tb-nav-arrow left disabled" onclick="scrollTopbar(-260)" title="Scroll Left (or use Mouse Wheel / Drag)" aria-label="Scroll Left">‹</button>
-
-    <div id="topbar-scroll-track" class="topbar-scroll-track">
-      <button class="tb-btn hub" onclick="openModal('hub')">
-        <span>🚀</span><span data-i18n="btnAppHub">App Hub (27+ Apps)</span>
-      </button>
-
-      <button class="tb-btn cosmic-btn" onclick="CosmicOdyssey.open()" title="Astro-Odyssey: Deep Space Exploration Game">
-        <span>🛸</span><span style="background:linear-gradient(135deg,#38bdf8,#c084fc);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-weight:800">Cosmic Odyssey</span>
-      </button>
-
-      <button class="tb-btn tb-btn-wizard" onclick="UltraWizard.open()" title="Visual App Architect — Build without code">
-        <span style="font-size:1.05rem">🧙‍♂️</span><span data-i18n="btnAppWizard">App Wizard</span>
-      </button>
-
-      <!-- NO-CODE SUITE TOPBAR SHORTCUTS (100% VISIBLE) -->
-      <button class="tb-btn-nocode insp" id="tb-btn-visual-inspect" onclick="UltraVisualInspector.toggle()" title="2. WYSIWYG Click-to-Edit Mode">
-        <span>🖱️</span><span data-i18n="btnVisualEdit">Visual Edit</span>
-      </button>
-
-      <button class="tb-btn-nocode screens" id="tb-btn-screens" onclick="UltraScreenManager.toggleBar()" title="3. Multi-Screen & Pages">
-        <span>📱</span><span data-i18n="btnScreens">Screens</span>
-      </button>
-
-      <button class="tb-btn-nocode data" id="tb-btn-data" onclick="UltraDataEngine.open()" title="4. Visual Database & LocalStorage Engine">
-        <span>📊</span><span data-i18n="btnDataEngine">Data Engine</span>
-      </button>
-
-      <button class="tb-btn-nocode blocks" id="tb-btn-blocks" onclick="UltraBlockLibrary.open()" title="5. Lego UI Component Library">
-        <span>🧩</span><span data-i18n="btnBlockLibrary">Blocks</span>
-      </button>
-
-      <button class="tb-btn-nocode styler" id="tb-btn-magic-styler" onclick="UltraMagicStyler.open()" title="6. AI 1-Click Aesthetic Overhaul">
-        <span>🪄</span><span data-i18n="btnMagicStyler">Magic Styler</span>
-      </button>
-
-      <button class="tb-btn-nocode auto" id="tb-btn-automations" onclick="UltraAutomations.open()" title="7. No-Code Trigger-Action Automations">
-        <span>⚡</span><span data-i18n="btnAutomations">Automations</span>
-      </button>
-
-      <!-- 7 REVOLUTIONARY INNOVATIONS BUTTONS -->
-      <button class="tb-btn" onclick="UltraAgency.open()" title="AI Virtual Software Agency (4-Agent Team)" style="border-color:rgba(168,85,247,0.4)">
-        <span>🤖</span><span data-i18n="btnAgency">AI Agency</span>
-      </button>
-
-      <button class="tb-btn" onclick="UltraVision.open()" title="Multimodal Screenshot &amp; Sketch to Code" style="border-color:rgba(56,189,248,0.4)">
-        <span>📸</span><span data-i18n="btnVision">Vision to App</span>
-      </button>
-
-      <button class="tb-btn" onclick="UltraSurgicalAI.toggle()" title="Point &amp; Edit on Any Element with AI" style="border-color:rgba(168,85,247,0.4)">
-        <span>🎯</span><span data-i18n="btnSurgical">Surgical AI</span>
-      </button>
-
-      <button class="tb-btn" onclick="UltraMicroSaaS.open()" title="Zero-Backend Micro-SaaS Engine" style="border-color:rgba(16,185,129,0.4)">
-        <span>☁️</span><span data-i18n="btnMicroSaas">Cloud &amp; Backend</span>
-      </button>
-
-      <button class="tb-btn" onclick="UltraDeployer.open()" title="1-Click Deploy &amp; Store Packager" style="border-color:rgba(245,158,11,0.4)">
-        <span>🚀</span><span data-i18n="btnDeploy">1-Click Deploy</span>
-      </button>
-
-      <button class="tb-btn" onclick="UltraMultiplayer.open()" title="Serverless WebRTC P2P Collaboration" style="border-color:rgba(236,72,153,0.4)">
-        <span>👥</span><span data-i18n="btnMultiplayer">Multiplayer</span>
-      </button>
-
-      <button class="tb-btn" onclick="UltraAutonomousQA.runAudit()" title="Run Virtual QA Bot &amp; Self-Healing" style="border-color:rgba(16,185,129,0.4)">
-        <span>🧪</span><span data-i18n="btnQaBot">QA Bot</span>
-      </button>
-
-      <!-- 7 BREAKTHROUGH VIRAL INNOVATIONS BUTTONS -->
-      <button class="tb-btn" onclick="UltraWebCloner.open()" title="URL &amp; Web Ingestor — Clone any website to Studio" style="border-color:rgba(56,189,248,0.5);background:rgba(56,189,248,0.08)">
-        <span>🌐</span><span data-i18n="btnWebCloner">Web Cloner</span>
-      </button>
-
-      <button class="tb-btn" onclick="UltraVoiceDirector.toggle()" title="Voice Architect — Hands-Free AI Voice Co-Pilot" style="border-color:rgba(239,68,68,0.5);background:rgba(239,68,68,0.08)">
-        <span>🎙️</span><span data-i18n="btnVoiceArchitect">Voice Architect</span>
-      </button>
-
-      <button class="tb-btn" onclick="UltraDesignMorph.open()" title="Design Morph — 6 World-Class Design Systems" style="border-color:rgba(168,85,247,0.5);background:rgba(168,85,247,0.08)">
-        <span>🧬</span><span data-i18n="btnDesignMorph">Design Morph</span>
-      </button>
-
-      <button class="tb-btn" onclick="UltraTimeTravel.open()" title="Time-Travel Visual Matrix &amp; Diff Slider" style="border-color:rgba(56,189,248,0.5);background:rgba(56,189,248,0.08)">
-        <span>⏱️</span><span data-i18n="btnTimeTravel">Time-Travel</span>
-      </button>
-
-      <button class="tb-btn" onclick="UltraZeroBackend.open()" title="Mock Cloud &amp; Zero-Backend Persistent Engine" style="border-color:rgba(16,185,129,0.5);background:rgba(16,185,129,0.08)">
-        <span>🗄️</span><span data-i18n="btnZeroBackend">Mock Cloud</span>
-      </button>
-
-      <button class="tb-btn" onclick="UltraChaosMonkey.open()" title="Chaos Monkey &amp; Auto-Pilot Stress Tester" style="border-color:rgba(245,158,11,0.5);background:rgba(245,158,11,0.08)">
-        <span>🐒</span><span data-i18n="btnChaosMonkey">Chaos Monkey</span>
-      </button>
-
-      <button class="tb-btn" onclick="UltraNativeBundler.open()" title="1-Click Standalone HTML &amp; PWA ZIP Bundler" style="border-color:rgba(139,92,246,0.5);background:rgba(139,92,246,0.08)">
-        <span>📦</span><span data-i18n="btnNativeBundler">App Bundler</span>
-      </button>
-
-      <button class="tb-btn" onclick="UltraStartupPitch.open()" title="Startup Pitch &amp; 1-Click SaaS Landing Page" style="border-color:rgba(236,72,153,0.5);background:rgba(236,72,153,0.08)">
-        <span>🚀</span><span data-i18n="btnStartupPitch">Startup Pitch</span>
-      </button>
-
-      <!-- 7 GOD-TIER FUTURE INNOVATIONS BUTTONS -->
-      <button class="tb-btn" onclick="UltraSpatial3D.open()" title="WebGL &amp; Three.js 3D Spatial Canvas Scene Injector" style="border-color:rgba(139,92,246,0.5);background:rgba(139,92,246,0.08)">
-        <span>🌌</span><span data-i18n="btnSpatial3D">3D Spatial</span>
-      </button>
-
-      <button class="tb-btn" onclick="UltraPaywallSimulator.open()" title="Monetization &amp; Stripe Elements Checkout Simulator" style="border-color:rgba(16,185,129,0.5);background:rgba(16,185,129,0.08)">
-        <span>💳</span><span data-i18n="btnPaywallSim">Paywall Sim</span>
-      </button>
-
-      <button class="tb-btn" onclick="UltraUserHeatmap.open()" title="Live User Heatmap &amp; Click Analytics Simulator" style="border-color:rgba(239,68,68,0.5);background:rgba(239,68,68,0.08)">
-        <span>🔥</span><span data-i18n="btnUserHeatmap">Live Heatmap</span>
-      </button>
-
-      <button class="tb-btn" onclick="UltraWebhookDispatcher.open()" title="Real-World Webhook Dispatcher (Discord/Make/Zapier)" style="border-color:rgba(245,158,11,0.5);background:rgba(245,158,11,0.08)">
-        <span>⚡</span><span data-i18n="btnWebhookDispatcher">Webhooks</span>
-      </button>
-
-      <button class="tb-btn" onclick="UltraSplitTesting.open()" title="A/B Split-Testing Arena with 100-User Monte Carlo Sim" style="border-color:rgba(168,85,247,0.5);background:rgba(168,85,247,0.08)">
-        <span>⚔️</span><span data-i18n="btnSplitTesting">A/B Split Test</span>
-      </button>
-
-      <button class="tb-btn" onclick="UltraAgentSwarm.open()" title="Agent Swarm Code Reviewer &amp; Interactive Sticky Notes" style="border-color:rgba(236,72,153,0.5);background:rgba(236,72,153,0.08)">
-        <span>🕵️</span><span data-i18n="btnAgentSwarm">Agent Swarm</span>
-      </button>
-
-      <!-- 7 ELITE INNOVATIONS BUTTONS -->
-      <button class="tb-btn" onclick="UltraThemeMorpher.open()" title="Theme Morpher — 8 World-Class Design Systems" style="border-color:rgba(168,85,247,0.5);background:rgba(168,85,247,0.08)">
-        <span>🎨</span><span data-i18n="btnThemeMorpher">Theme Morpher</span>
-      </button>
-
-      <button class="tb-btn" onclick="UltraPageRouter.open()" title="Page Router — Multi-Page SPA &amp; Visual Sitemap" style="border-color:rgba(56,189,248,0.5);background:rgba(56,189,248,0.08)">
-        <span>🗺️</span><span data-i18n="btnPageRouter">Page Router</span>
-      </button>
-
-      <button class="tb-btn" onclick="UltraDataCapture.open()" title="Data Capture — Zero-Backend Form Interceptor" style="border-color:rgba(16,185,129,0.5);background:rgba(16,185,129,0.08)">
-        <span>📊</span><span data-i18n="btnDataCapture">Data Capture</span>
-      </button>
-
-      <button class="tb-btn" onclick="UltraLegoPalette.open()" title="Lego Palette — 20+ Production Micro-Components" style="border-color:rgba(245,158,11,0.5);background:rgba(245,158,11,0.08)">
-        <span>🧩</span><span data-i18n="btnLegoPalette">Lego Palette</span>
-      </button>
-
-      <button class="tb-btn" onclick="UltraSeoStudio.open()" title="SEO Studio — Google SERP &amp; Social Card Preview" style="border-color:rgba(59,130,246,0.5);background:rgba(59,130,246,0.08)">
-        <span>🔍</span><span data-i18n="btnSeoStudio">SEO Studio</span>
-      </button>
-
-      <button class="tb-btn" onclick="UltraLearningCompanion.open()" title="Code Explainer — AI Architecture &amp; Code Companion" style="border-color:rgba(236,72,153,0.5);background:rgba(236,72,153,0.08)">
-        <span>🧠</span><span data-i18n="btnLearningCompanion">Code Explainer</span>
-      </button>
-
-      <button class="tb-btn" onclick="UltraLighthouseAuditor.open()" title="Lighthouse Audit — In-Browser Performance &amp; A11y" style="border-color:rgba(16,185,129,0.5);background:rgba(16,185,129,0.08)">
-        <span>⚡</span><span data-i18n="btnLighthouseAuditor">Lighthouse Audit</span>
-      </button>
-
-      <button class="tb-btn" onclick="UltraPolyglotLocalizer.open()" title="Polyglot Localizer — 1-Click Multi-Language i18n" style="border-color:rgba(56,189,248,0.5);background:rgba(56,189,248,0.08)">
-        <span>🌍</span><span data-i18n="btnPolyglot">Polyglot i18n</span>
-      </button>
-
-      <!-- 7 ENTERPRISE SUITE INNOVATIONS BUTTONS -->
-      <button class="tb-btn" onclick="UltraSecurityShield.open()" title="Security Shield — OWASP Top 10 Audit &amp; Auto-Shield" style="border-color:rgba(14,165,233,0.5);background:rgba(14,165,233,0.08)">
-        <span>🛡️</span><span data-i18n="btnSecurityShield">Security Shield</span>
-      </button>
-
-      <button class="tb-btn" onclick="UltraScreenflow.open()" title="Screenflow — 60 FPS HD Video Recorder &amp; 3D Mockups" style="border-color:rgba(239,68,68,0.5);background:rgba(239,68,68,0.08)">
-        <span>🎬</span><span data-i18n="btnScreenflow">Screenflow</span>
-      </button>
-
-      <button class="tb-btn" onclick="UltraAccessibilityStudio.open()" title="Accessibility — WCAG 2.2 AAA Assistive Vision &amp; Voice" style="border-color:rgba(16,185,129,0.5);background:rgba(16,185,129,0.08)">
-        <span>♿</span><span data-i18n="btnAccessibilityStudio">Accessibility</span>
-      </button>
-
-      <button class="tb-btn" onclick="UltraTelemetryStreamer.open()" title="Telemetry — Real-Time WebSocket &amp; Sensor Streamer" style="border-color:rgba(99,102,241,0.5);background:rgba(99,102,241,0.08)">
-        <span>📡</span><span data-i18n="btnTelemetry">Telemetry Stream</span>
-      </button>
-
-      <button class="tb-btn" onclick="UltraPdfEngine.open()" title="Vector PDF — Enterprise Invoices &amp; Official Reports" style="border-color:rgba(2,132,199,0.5);background:rgba(2,132,199,0.08)">
-        <span>📄</span><span data-i18n="btnPdfEngine">Vector PDF</span>
-      </button>
-
-      <button class="tb-btn" onclick="UltraDevOpsPackager.open()" title="DevOps — Production Dockerfile, Nginx &amp; Edge Workers" style="border-color:rgba(5,150,105,0.5);background:rgba(5,150,105,0.08)">
-        <span>🐳</span><span data-i18n="btnDevOpsPackager">DevOps Packager</span>
-      </button>
-
-      <button class="tb-btn" onclick="UltraFlowNodes.open()" title="FlowNodes — Visual Node-Graph Logic &amp; Automation Canvas" style="border-color:rgba(139,92,246,0.5);background:rgba(139,92,246,0.08)">
-        <span>🧭</span><span data-i18n="btnFlowNodes">FlowNodes</span>
-      </button>
-
-      <button class="tb-btn" onclick="UltraWelcomeStudio.open()" title="Welcome FX — Animated Welcomes &amp; Interactive Micro-Animations" style="border-color:rgba(245,158,11,0.5);background:rgba(245,158,11,0.08)">
-        <span>🌟</span><span data-i18n="btnWelcomeStudio">Welcome FX</span>
-      </button>
-
-      <button class="tb-btn" onclick="UltraLiveChatStudio.open()" title="Live Concierge — AI Chatbot &amp; FAQ Support Widget" style="border-color:rgba(16,185,129,0.5);background:rgba(16,185,129,0.08)">
-        <span>💬</span><span data-i18n="btnLiveChatStudio">Live Chat AI</span>
-      </button>
-
-      <button class="tb-btn" onclick="UltraPwaStudio.open()" title="PWA Launcher — Offline Mobile App &amp; Add to Home Screen" style="border-color:rgba(168,85,247,0.5);background:rgba(168,85,247,0.08)">
-        <span>📱</span><span data-i18n="btnPwaStudio">PWA Launcher</span>
-      </button>
-
-      <!-- 6 REVOLUTIONARY VIRAL STUDIOS BUTTONS -->
-      <button class="tb-btn" onclick="UltraGamificationStudio.open()" title="Gamification — Leveling 1-100, XP, Streaks &amp; Mystery Box" style="border-color:rgba(234,179,8,0.5);background:rgba(234,179,8,0.08)">
-        <span>🎮</span><span data-i18n="btnGamification">Level &amp; XP Engine</span>
-      </button>
-
-      <button class="tb-btn" onclick="UltraSonicLab.open()" title="Sonic Lab — Procedural Web Audio Synthesizer &amp; AI Voice" style="border-color:rgba(236,72,153,0.5);background:rgba(236,72,153,0.08)">
-        <span>🎙️</span><span data-i18n="btnSonicLab">Sonic Branding Lab</span>
-      </button>
-
-      <button class="tb-btn" onclick="UltraSecurityVault.open()" title="Security Vault — WebAuthn Biometrics, PIN Pad &amp; Stealth Mode" style="border-color:rgba(239,68,68,0.5);background:rgba(239,68,68,0.08)">
-        <span>🔒</span><span data-i18n="btnSecurityVault">Biometric Vault</span>
-      </button>
-
-      <button class="tb-btn" onclick="UltraCommandBarStudio.open()" title="Omni-Search — Spotlight Command Palette (Cmd+K)" style="border-color:rgba(99,102,241,0.5);background:rgba(99,102,241,0.08)">
-        <span>🧠</span><span data-i18n="btnCommandBar">Omni-Search (Cmd+K)</span>
-      </button>
-
-      <button class="tb-btn" onclick="UltraCanvasShaderStudio.open()" title="Dynamic Shaders — 6 GPU-Accelerated 60FPS Canvases" style="border-color:rgba(6,182,212,0.5);background:rgba(6,182,212,0.08)">
-        <span>🎨</span><span data-i18n="btnCanvasShader">60FPS Dynamic Shaders</span>
-      </button>
-
-      <button class="tb-btn" onclick="UltraFunnelAnalyticsStudio.open()" title="Funnel &amp; Rage Clicks — Zero-Backend User Journey Audit" style="border-color:rgba(16,185,129,0.5);background:rgba(16,185,129,0.08)">
-        <span>📊</span><span data-i18n="btnFunnelAnalytics">Rage Clicks &amp; Funnel</span>
-      </button>
-
-      <button class="tb-btn" onclick="UltraHtmlAssistant.openStudio()" title="HTML Copilot — Smart Autocomplete & Component Studio" style="border-color:rgba(56,189,248,0.5);background:rgba(56,189,248,0.08)">
-        <span>✨</span><span data-i18n="btnHtmlCopilot">HTML Copilot</span>
-      </button>
-
-      <button class="tb-btn" onclick="UltraSocialProof.open()" title="Social Proof &amp; Live FOMO Activity Engine" style="border-color:rgba(244,63,94,0.5);background:rgba(244,63,94,0.08)">
-        <span>🔔</span><span data-i18n="btnSocialProof">Social Proof &amp; FOMO</span>
-      </button>
-
-      <button class="tb-btn" onclick="UltraMicroInteractions.open()" title="Micro-Interactions &amp; Cursor FX Lab" style="border-color:rgba(168,85,247,0.5);background:rgba(168,85,247,0.08)">
-        <span>🧲</span><span data-i18n="btnMicroInteractions">Micro-Interactions &amp; FX</span>
-      </button>
-
-      <button class="tb-btn" onclick="UltraCookieConsent.open()" title="GDPR &amp; Cookie Consent Shield" style="border-color:rgba(234,179,8,0.5);background:rgba(234,179,8,0.08)">
-        <span>🍪</span><span data-i18n="btnCookieConsent">GDPR Consent Shield</span>
-      </button>
-
-      <button class="tb-btn" onclick="UltraProductTour.open()" title="Guided Product Tour &amp; Spotlight Engine" style="border-color:rgba(56,189,248,0.5);background:rgba(56,189,248,0.08)">
-        <span>🧭</span><span data-i18n="btnProductTour">Guided Product Tour</span>
-      </button>
-
-      <button class="tb-btn" onclick="UltraCatalogFilter.open()" title="Dynamic Catalog Search, Filter &amp; Sorter Engine" style="border-color:rgba(34,197,94,0.5);background:rgba(34,197,94,0.08)">
-        <span>🔀</span><span data-i18n="btnCatalogFilter">Dynamic Catalog &amp; Filter</span>
-      </button>
-
-      <button class="tb-btn" onclick="UltraOfflineGuardian.open()" title="Smart Offline Guardian &amp; Network Status Ribbon" style="border-color:rgba(239,68,68,0.5);background:rgba(239,68,68,0.08)">
-        <span>📴</span><span data-i18n="btnOfflineGuardian">Offline Guardian</span>
-      </button>
-
-      <button class="tb-btn" onclick="UltraBeforeAfter.open()" title="Interactive Before/After Comparison Slider" style="border-color:rgba(14,165,233,0.5);background:rgba(14,165,233,0.08)">
-        <span>🪟</span><span data-i18n="btnBeforeAfter">Before/After Lens</span>
-      </button>
-
-      <button class="tb-btn" onclick="UltraFintechCheckout.open()" title="3D Card &amp; Micro-Fintech Checkout Simulator" style="border-color:rgba(99,102,241,0.5);background:rgba(99,102,241,0.08)">
-        <span>💳</span><span data-i18n="btnFintechCheckout">3D Card &amp; Checkout</span>
-      </button>
-
-      <button class="tb-btn" onclick="UltraScarcityCountdown.open()" title="Dynamic Scarcity &amp; 3D Flip-Clock Urgency Ticker" style="border-color:rgba(239,68,68,0.5);background:rgba(239,68,68,0.08)">
-        <span>⏳</span><span data-i18n="btnScarcityCountdown">Scarcity &amp; Flip-Clock</span>
-      </button>
-
-      <button class="tb-btn" onclick="UltraVoiceAssistant.open()" title="In-App AI Voice Navigation &amp; Assistant" style="border-color:rgba(168,85,247,0.5);background:rgba(168,85,247,0.08)">
-        <span>🎙️</span><span data-i18n="btnVoiceAssistant">In-App Voice AI</span>
-      </button>
-
-      <button class="tb-btn" onclick="UltraRoiCalculator.open()" title="Interactive ROI &amp; Dynamic Pricing Tier Calculator" style="border-color:rgba(16,185,129,0.5);background:rgba(16,185,129,0.08)">
-        <span>📊</span><span data-i18n="btnRoiCalculator">ROI &amp; Dynamic Pricing</span>
-      </button>
-
-      <button class="tb-btn" onclick="UltraContextAdapter.open()" title="Dynamic Adaptive Experience &amp; Context Engine" style="border-color:rgba(245,158,11,0.5);background:rgba(245,158,11,0.08)">
-        <span>🎭</span><span data-i18n="btnContextAdapter">Adaptive Context</span>
-      </button>
-
-      <button class="tb-btn" onclick="UltraHyper3DStudio.open()" title="3D/4D Hyper-Model Sculptor &amp; Code Engine" style="border-color:rgba(56,189,248,0.55);background:linear-gradient(135deg,rgba(56,189,248,0.12),rgba(168,85,247,0.12))">
-        <span>🌌</span><span data-i18n="btnHyper3DStudio">3D/4D Hyper-Sculptor</span>
-      </button>
-
-      <button class="tb-btn" onclick="UltraShaderStudio.open()" title="Raymarching &amp; Procedural Shader FX Studio" style="border-color:rgba(236,72,153,0.55);background:linear-gradient(135deg,rgba(236,72,153,0.12),rgba(56,189,248,0.12))">
-        <span>🌈</span><span data-i18n="btnShaderStudio">Shader FX Studio</span>
-      </button>
-
-      <button class="tb-btn" onclick="UltraKineticStudio.open()" title="Kinetic Typography &amp; Motion FX Studio" style="border-color:rgba(168,85,247,0.55);background:linear-gradient(135deg,rgba(168,85,247,0.12),rgba(245,158,11,0.12))">
-        <span>✨</span><span data-i18n="btnKineticStudio">Kinetic Typography</span>
-      </button>
-
-      <button class="tb-btn" onclick="UltraGameEngineStudio.open()" title="Micro-Playground &amp; Web Game Engine" style="border-color:rgba(16,185,129,0.55);background:linear-gradient(135deg,rgba(16,185,129,0.12),rgba(56,189,248,0.12))">
-        <span>🎮</span><span data-i18n="btnGameStudio">Web Game Engine</span>
-      </button>
-
-      <button class="tb-btn" onclick="UltraAudioLab.open()" title="Procedural Sound FX &amp; Audio Synthesizer Lab" style="border-color:rgba(245,158,11,0.55);background:linear-gradient(135deg,rgba(245,158,11,0.12),rgba(239,68,68,0.12))">
-        <span>🎛️</span><span data-i18n="btnAudioLab">Procedural Audio Lab</span>
-      </button>
-
-      <button class="tb-btn" onclick="UltraMultiverseStudio.open()" title="Quantum Multiverse &amp; Synthetic User Simulator" style="border-color:rgba(139,92,246,0.55);background:linear-gradient(135deg,rgba(139,92,246,0.12),rgba(236,72,153,0.12))">
-        <span>🔮</span><span data-i18n="btnMultiverseStudio">Quantum Multiverse</span>
-      </button>
-
-      <button class="tb-btn" onclick="UltraARStudio.open()" title="AR Device Hologram &amp; In-Room Spatial Showcase" style="border-color:rgba(6,182,212,0.55);background:linear-gradient(135deg,rgba(6,182,212,0.12),rgba(16,185,129,0.12))">
-        <span>🪞</span><span data-i18n="btnARStudio">Spatial AR Showcase</span>
-      </button>
-
-      <button class="tb-btn" onclick="UltraSpatialScreenStudio.open()" title="Spatial Screen &amp; Holographic App Studio" style="border-color:rgba(59,130,246,0.55);background:linear-gradient(135deg,rgba(59,130,246,0.12),rgba(147,51,234,0.12))">
-        <span>🛸</span><span data-i18n="btnSpatialScreenStudio">Spatial Screen Lab</span>
-      </button>
-
-      <button class="tb-btn" onclick="UltraHoloAvatarStudio.open()" title="Holographic 3D AI Avatar &amp; Voice Co-Pilot" style="border-color:rgba(168,85,247,0.55);background:linear-gradient(135deg,rgba(168,85,247,0.15),rgba(59,130,246,0.15))">
-        <span>🤖</span><span data-i18n="btnHoloAvatarStudio">Holo Avatar 3D</span>
-      </button>
-
-      <button class="tb-btn" onclick="UltraNeuralGraphStudio.open()" title="3D Neural Architecture Mind-Graph" style="border-color:rgba(236,72,153,0.55);background:linear-gradient(135deg,rgba(236,72,153,0.15),rgba(139,92,246,0.15))">
-        <span>🧠</span><span data-i18n="btnNeuralGraphStudio">Neural Mind Graph</span>
-      </button>
-
-      <button class="tb-btn" onclick="UltraSpatialXRStudio.open()" title="Spatial WebXR &amp; Touchless Webcam Gesture Deck" style="border-color:rgba(16,185,129,0.55);background:linear-gradient(135deg,rgba(16,185,129,0.15),rgba(6,182,212,0.15))">
-        <span>✋</span><span data-i18n="btnSpatialXRStudio">Spatial XR &amp; Gestures</span>
-      </button>
-
-      <button class="tb-btn" onclick="UltraCodeEvolutionLab.open()" title="UI Code &amp; Design Genetic Evolution Lab" style="border-color:rgba(245,158,11,0.55);background:linear-gradient(135deg,rgba(245,158,11,0.15),rgba(239,68,68,0.15))">
-        <span>🧬</span><span data-i18n="btnCodeEvolutionLab">Design Evolution Lab</span>
-      </button>
-
-      <button class="tb-btn" onclick="UltraGlobalSatelliteDeck.open()" title="3D Global Satellite &amp; Planetary Telemetry Deck" style="border-color:rgba(14,165,233,0.55);background:linear-gradient(135deg,rgba(14,165,233,0.15),rgba(99,102,241,0.15))">
-        <span>🛰️</span><span data-i18n="btnGlobalSatelliteDeck">Global Satellite 3D</span>
-      </button>
-
-      <button class="btn-sound-toggle" id="tb-sound-toggle" onclick="UltraSoundFX.toggleMute()" title="Toggle UI Sound Effects">
-        <span>🔊</span><span data-i18n="btnSoundToggle" class="hide-sm">Audio</span>
-      </button>
-
-      <div class="topbar-sep"></div>
-
-      <span id="active-app-badge" style="display:none;font-size:0.74rem;font-weight:700;padding:5px 11px;border-radius:20px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.3);color:#38bdf8;max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></span>
-
-      <div class="topbar-sep"></div>
-
-      <span id="mode-badge">🎭 Demo Mode</span>
-
-      <div class="topbar-sep"></div>
-
-      <button class="tb-btn" onclick="openModal('export')">
-        <span>💾</span><span data-i18n="btnExport">Export</span>
-      </button>
-
-      <button class="tb-btn" onclick="openModal('themes')">
-        <span>🎨</span><span>Themes</span>
-      </button>
-
-      <button class="tb-btn" onclick="openModal('settings')">
-        <span>⚙️</span><span data-i18n="btnSettings">Settings</span>
-      </button>
-
-      <!-- VIEW MODE BUTTONS — always visible in topbar -->
-      <div class="topbar-sep"></div>
-      <div id="topbar-view-btns" style="display:flex;gap:2px;background:rgba(255,255,255,0.05);border:1px solid var(--border2);border-radius:9px;padding:3px;flex-shrink:0">
-        <button class="tb-view-btn active" data-view="split"   onclick="setViewMode('split',this)"   title="Split: Code + Preview (S)" style="background:rgba(139,92,246,0.25);border:1px solid rgba(139,92,246,0.5);color:#fff;padding:4px 10px;border-radius:6px;font-size:0.75rem;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:4px;transition:all .15s;white-space:nowrap">⬚ Split</button>
-        <button class="tb-view-btn"        data-view="code"    onclick="setViewMode('code',this)"    title="Code Only (C)"          style="background:none;border:1px solid transparent;color:#94a3b8;padding:4px 10px;border-radius:6px;font-size:0.75rem;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:4px;transition:all .15s;white-space:nowrap">≡ Code</button>
-        <button class="tb-view-btn"        data-view="preview" onclick="setViewMode('preview',this)" title="Preview Only (P)"        style="background:none;border:1px solid transparent;color:#94a3b8;padding:4px 10px;border-radius:6px;font-size:0.75rem;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:4px;transition:all .15s;white-space:nowrap">▶ Preview</button>
-      </div>
-
-      <div class="topbar-sep"></div>
-      <button class="tb-btn projects" onclick="openProjectsModal()" title="My saved projects &amp; version history">📁 Projects</button>
-
-      <button class="tb-btn" id="btn-lang" onclick="toggleLangUI()">🌐 FR</button>
+  <!-- CLEAN FIXED v3.0 NAVIGATION (ZERO HORIZONTAL CAROUSEL CLUTTER!) -->
+  <div class="topbar-v3-nav" id="topbar-scroll-track">
+    <button class="tb-btn hub-v3" id="tb-studios-hub" onclick="window.UltraStudiosHub && UltraStudiosHub.open()" title="All 84 Studio Tools organized in 8 Compartments">
+      <span>🗂️</span><span id="tb-studios-hub-lbl">Studios (84)</span>
+    </button>
+
+    <button class="tb-btn hub" id="tb-app-hub" onclick="openModal('hub')" title="28+ Ready-to-Use Functional Apps">
+      <span>🚀</span><span id="tb-app-hub-lbl">App Hub (28+)</span>
+    </button>
+
+    <button class="tb-btn" id="tb-ai-agency" onclick="UltraAgency.open()" title="AI Virtual Software Agency (50 Production Apps)" style="border-color:rgba(168,85,247,0.45);background:rgba(168,85,247,0.1)">
+      <span>🤖</span><span id="tb-agency-lbl">AI Agency (50)</span>
+    </button>
+
+    <button class="tb-btn tb-btn-wizard" id="tb-wizard" onclick="UltraWizard.open()" title="4-Step Visual No-Code App Wizard">
+      <span>🧙‍♂️</span><span id="tb-wizard-lbl">Wizard</span>
+    </button>
+
+    <button class="tb-btn cmd-v3" id="tb-cmd-palette" onclick="window.UltraCommandPalette && UltraCommandPalette.open()" title="Search all 84 tools &amp; 78 apps (Ctrl+K)">
+      <span>🔍</span><span class="tb-kbd">Ctrl+K</span>
+    </button>
+  </div>
+
+  <!-- ALWAYS-VISIBLE RIGHT CONTROLS (NEVER CLIPPED ON ANY LAPTOP!) -->
+  <div class="topbar-v3-right">
+    <span id="active-app-badge" style="display:none;font-size:0.72rem;font-weight:700;padding:4px 9px;border-radius:20px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.3);color:#38bdf8;max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></span>
+    <span id="mode-badge" title="AI Mode (Click Settings to configure Gemini 2.5 Flash)" onclick="openModal('settings')" style="cursor:pointer">🎭 Demo</span>
+
+    <div id="topbar-view-btns" style="display:flex;gap:2px;background:rgba(255,255,255,0.05);border:1px solid var(--border2);border-radius:9px;padding:2px;flex-shrink:0">
+      <button class="tb-view-btn active" data-view="split"   onclick="setViewMode('split',this)"   title="Split: Code + Preview" style="background:rgba(139,92,246,0.25);border:1px solid rgba(139,92,246,0.5);color:#fff;padding:4px 8px;border-radius:6px;font-size:0.73rem;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:3px;transition:all .15s;white-space:nowrap">⬚ Split</button>
+      <button class="tb-view-btn"        data-view="code"    onclick="setViewMode('code',this)"    title="Code Only"             style="background:none;border:1px solid transparent;color:#94a3b8;padding:4px 8px;border-radius:6px;font-size:0.73rem;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:3px;transition:all .15s;white-space:nowrap">≡ Code</button>
+      <button class="tb-view-btn"        data-view="preview" onclick="setViewMode('preview',this)" title="Preview Only"          style="background:none;border:1px solid transparent;color:#94a3b8;padding:4px 8px;border-radius:6px;font-size:0.73rem;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:3px;transition:all .15s;white-space:nowrap">▶ Preview</button>
     </div>
 
-    <button id="tb-scroll-right" class="tb-nav-arrow right" onclick="scrollTopbar(260)" title="Scroll Right (or use Mouse Wheel / Drag)" aria-label="Scroll Right">›</button>
+    <button class="tb-btn tb-icon-btn projects" id="tb-projects-btn" onclick="openProjectsModal()" title="My Projects &amp; History">📁</button>
+    <button class="tb-btn tb-icon-btn" id="tb-export-btn" onclick="openModal('export')" title="Export (HTML / ZIP / PWA / React)" style="border-color:rgba(139,92,246,0.4);background:rgba(139,92,246,0.12)">💾</button>
+    <button class="tb-btn tb-icon-btn" id="tb-sound-toggle" onclick="UltraSoundFX.toggleMute()" title="Toggle UI Sound Effects">🔊</button>
+    <button class="tb-btn tb-icon-btn" id="tb-settings-btn" onclick="openModal('settings')" title="Settings &amp; Gemini API Key">⚙️</button>
+    <button class="tb-btn" id="btn-lang" onclick="toggleLangUI()" style="padding:5px 9px;font-size:0.76rem;font-weight:800;border-color:rgba(56,189,248,0.4);background:rgba(56,189,248,0.1);color:#7dd3fc">🌐 FR</button>
   </div>
 </header>
 
@@ -4234,30 +3900,32 @@
   <div class="panel-left" id="panel-left">
 
     <!-- PROMPT -->
-    <div class="prompt-section">
+    <div class="prompt-section" id="prompt-section">
       <div class="prompt-header" style="position:relative">
         <div class="prompt-label" data-i18n="promptLabel">🤖 Describe your app</div>
-        <button id="btn-spark" onclick="toggleSparkMenu()" style="background:rgba(251,191,36,0.15);border:1px solid rgba(251,191,36,0.35);color:#fbbf24;padding:3px 10px;border-radius:12px;font-size:0.75rem;font-weight:700;cursor:pointer">💡 Spark Ideas ▾</button>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <button id="btn-spark" onclick="toggleSparkMenu()" style="background:rgba(251,191,36,0.15);border:1px solid rgba(251,191,36,0.35);color:#fbbf24;padding:3px 10px;border-radius:12px;font-size:0.75rem;font-weight:700;cursor:pointer">💡 Spark Ideas ▾</button>
+          <button id="btn-collapse-prompt" onclick="(function(b){var s=document.getElementById('prompt-section');if(!s)return;var c=s.classList.toggle('compact');b.textContent=c?'▾':'▴';if(window.APP&&APP.editor)setTimeout(function(){APP.editor.refresh();},60);})(this)" title="Collapse / Expand Prompt Panel" style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.12);color:#94a3b8;width:24px;height:22px;border-radius:6px;font-size:0.72rem;cursor:pointer;display:flex;align-items:center;justify-content:center;">▴</button>
+        </div>
         <div id="spark-menu" style="display:none;position:absolute;top:32px;right:0;width:360px;background:#0d1326;border:1px solid rgba(99,102,241,0.3);border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,0.85);z-index:300;padding:8px;max-height:420px;overflow-y:auto"></div>
       </div>
       <textarea id="prompt-input" data-i18n-ph="promptPlaceholder"></textarea>
       <div class="prompt-actions">
         <button id="btn-generate" onclick="generateApp()">
-          <span>✦</span><span id="btn-gen-text" data-i18n="btnGenerate">Generate App</span>
+          <span id="btn-gen-text" data-i18n="btnGenerate">✦ Generate App</span>
         </button>
         <button id="btn-quick-run" onclick="refreshPreview()" title="Run Code (Ctrl+Enter)">
           <span data-i18n="btnRunPreview">▶ Run Code</span>
         </button>
       </div>
-      <div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">
-        <button id="btn-voice" class="btn-voice" onclick="UltraVoice.toggle()" title="Voice Dictation (EN / FR)"><span>🎙️</span><span data-i18n="btnVoicePrompt">Voice</span></button>
-        <button class="btn-enhance" onclick="UltraVision.open()" title="Multimodal Screenshot &amp; Sketch to Code" style="background:rgba(56,189,248,0.15);border:1px solid rgba(56,189,248,0.4);color:#38bdf8"><span>📸</span> <span data-i18n="btnVision">Vision</span></button>
-        <button class="btn-enhance" onclick="UltraAgency.open()" title="AI Virtual Software Agency" style="background:rgba(168,85,247,0.15);border:1px solid rgba(168,85,247,0.4);color:#c084fc"><span>🤖</span> <span data-i18n="btnAgency">Agency</span></button>
-        <button class="btn-enhance" onclick="UltraEnhancer.enhance()" title="AI rewrites your prompt to be more detailed">✨ Enhance Prompt</button>
+      <div class="prompt-secondary-row" style="display:flex;gap:5px;margin-top:6px;flex-wrap:wrap">
+        <button id="btn-voice" class="btn-voice" onclick="UltraVoice.toggle()" title="Voice Dictation (EN / FR)"><span data-i18n="btnVoicePrompt">🎙️ Voice</span></button>
+        <button class="btn-enhance" onclick="UltraVision.open()" title="Multimodal Screenshot &amp; Sketch to Code" style="background:rgba(56,189,248,0.14);border:1px solid rgba(56,189,248,0.38);color:#38bdf8"><span data-i18n="btnVision">📸 Vision to App</span></button>
+        <button class="btn-enhance" onclick="UltraEnhancer.enhance()" title="AI rewrites your prompt to be more detailed">✨ Enhance</button>
         <button class="btn-variants" onclick="UltraVariants.show()" title="Show 3 matching app variants">⟳ 3 Variants</button>
         <button class="btn-explain" onclick="UltraExplain.explain()" title="Explain what this code does">💡 Explain</button>
-        <button onclick="UltraProjects.saveCurrentWithPrompt()" style="background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.3);color:#34d399;padding:5px 12px;border-radius:8px;font-size:0.78rem;font-weight:700;cursor:pointer" title="Save to My Projects">💾 Save</button>
-        <button id="btn-autofix" class="btn-autofix" onclick="UltraAutoFix.fix()" title="Auto-fix console errors with AI">🔧 Auto-Fix</button>
+        <button onclick="UltraProjects.saveCurrentWithPrompt()" style="background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.3);color:#34d399;padding:5px 10px;border-radius:8px;font-size:0.75rem;font-weight:700;cursor:pointer" title="Save to My Projects">💾 Save</button>
+        <button id="btn-autofix" class="btn-autofix" onclick="UltraAutoFix.fix()" title="Auto-fix code &amp; console errors">🔧 Auto-Fix</button>
       </div>
       <!-- Enhance Result Panel -->
       <div id="enhance-result-panel">
@@ -4274,43 +3942,38 @@
       <div id="progress-msg"></div>
     </div>
 
-    <!-- SNIPPETS BAR -->
-    <div class="snippets-bar">
-      <span style="font-size:0.7rem;color:#64748b;font-weight:700;display:flex;align-items:center">SNIPPETS:</span>
-      <button class="snippet-btn" onclick="insertSnippet('button')">+ 🔘 Neon Button</button>
-      <button class="snippet-btn" onclick="insertSnippet('card')">+ 🎴 Glass Card</button>
-      <button class="snippet-btn" onclick="insertSnippet('chart')">+ 📊 Chart.js Canvas</button>
-      <button class="snippet-btn" onclick="insertSnippet('darkmode')">+ 🌙 Dark Mode</button>
-      <button class="snippet-btn" onclick="insertSnippet('toast')">+ 🔔 Toast Alert</button>
-      <button class="snippet-btn" onclick="insertSnippet('tailwind')">+ 📦 Tailwind CDN</button>
-    </div>
-
-    <!-- HTML ASSISTANT QUICK BAR -->
-    <div class="html-copilot-bar" style="display:flex;align-items:center;gap:6px;padding:6px 14px;background:rgba(15,23,42,0.85);border-bottom:1px solid rgba(56,189,248,0.2);overflow-x:auto;white-space:nowrap">
-      <button onclick="UltraHtmlAssistant.toggleEnabled()" class="tb-btn" style="padding:3px 8px;font-size:0.68rem;border-color:rgba(56,189,248,0.4);display:flex;align-items:center;gap:4px">
-        <span>✨</span><span style="font-weight:800;color:#38bdf8">Copilot:</span>
-        <span id="copilot-status-indicator" style="color:#34d399;font-weight:900">ON</span>
-      </button>
-      <div style="height:14px;width:1px;background:rgba(255,255,255,0.1);margin:0 2px"></div>
-      <button id="copilot-autorename-btn" onclick="UltraHtmlAssistant.toggleAutoRename()" class="tb-btn" style="padding:3px 8px;font-size:0.68rem;border-color:rgba(56,189,248,0.3);color:#38bdf8" title="Auto-Rename Tag Pair (Sync opening & closing tags)">🔄 Auto-Rename</button>
-      <button id="copilot-inspect-btn" onclick="UltraHtmlAssistant.toggleInspectMode()" class="tb-btn" style="padding:3px 8px;font-size:0.68rem;border-color:rgba(14,165,233,0.4);color:#38bdf8;font-weight:700" title="Inspect element in preview (or Alt + Click in preview)">🎯 Inspect</button>
-      <button onclick="UltraHtmlAssistant.beautifyHTML()" class="tb-btn" style="padding:3px 8px;font-size:0.68rem;border-color:rgba(52,211,153,0.4);color:#34d399;font-weight:700" title="Format & indent HTML">🪄 Beautify</button>
-      <button onclick="UltraHtmlAssistant.openDoctorModal()" class="tb-btn" style="padding:3px 8px;font-size:0.68rem;border-color:rgba(245,158,11,0.4);color:#fbbf24;font-weight:700" title="Audit HTML accessibility & WCAG rules">🩺 Doctor</button>
-      <button onclick="UltraHtmlAssistant.openInlinePrompt(APP.editor)" class="tb-btn" style="padding:3px 8px;font-size:0.68rem;border-color:rgba(168,85,247,0.5);color:#c084fc;font-weight:800" title="Generate HTML component at cursor (Ctrl+K)">🤖 Prompt (Ctrl+K)</button>
-      <div style="height:14px;width:1px;background:rgba(255,255,255,0.1);margin:0 2px"></div>
-      <button class="snippet-btn" onclick="UltraHtmlAssistant.insertSnippetDirectly('div')">+ Div</button>
-      <button class="snippet-btn" onclick="UltraHtmlAssistant.insertSnippetDirectly('btn')">+ Button</button>
-      <button class="snippet-btn" onclick="UltraHtmlAssistant.insertSnippetDirectly('card')">+ Card</button>
-      <button class="snippet-btn" onclick="UltraHtmlAssistant.insertSnippetDirectly('grid-3')">+ Grid</button>
-      <button class="snippet-btn" onclick="UltraHtmlAssistant.insertSnippetDirectly('hero')">+ Hero</button>
-      <button class="snippet-btn" onclick="UltraHtmlAssistant.insertSnippetDirectly('navbar')">+ Nav</button>
-      <button class="snippet-btn" onclick="UltraHtmlAssistant.insertSnippetDirectly('login-form')">+ Form</button>
-      <button class="snippet-btn" onclick="UltraHtmlAssistant.insertSnippetDirectly('kpi-stat')">+ KPI</button>
-      <button class="snippet-btn" onclick="UltraHtmlAssistant.insertSnippetDirectly('html5')">+ Shell</button>
-      <div style="height:14px;width:1px;background:rgba(255,255,255,0.1);margin:0 2px"></div>
-      <button onclick="UltraHtmlAssistant.openStudio()" class="tb-btn" style="padding:3px 10px;font-size:0.68rem;border-color:#a855f7;color:#c084fc;font-weight:800">
-        📚 Library (50+)
-      </button>
+    <!-- COLLAPSIBLE SNIPPETS & HTML COPILOT DRAWER (Hidden by default -> 2x taller Code Editor!) -->
+    <div id="editor-copilot-drawer">
+      <div class="snippets-bar">
+        <span style="font-size:0.7rem;color:#64748b;font-weight:700;display:flex;align-items:center">SNIPPETS:</span>
+        <button class="snippet-btn" onclick="insertSnippet('button')">+ 🔘 Neon Button</button>
+        <button class="snippet-btn" onclick="insertSnippet('card')">+ 🎴 Glass Card</button>
+        <button class="snippet-btn" onclick="insertSnippet('chart')">+ 📊 Chart.js Canvas</button>
+        <button class="snippet-btn" onclick="insertSnippet('darkmode')">+ 🌙 Dark Mode</button>
+        <button class="snippet-btn" onclick="insertSnippet('toast')">+ 🔔 Toast Alert</button>
+        <button class="snippet-btn" onclick="insertSnippet('tailwind')">+ 📦 Tailwind CDN</button>
+      </div>
+      <div class="html-copilot-bar" style="display:flex;align-items:center;gap:6px;padding:6px 12px;background:rgba(15,23,42,0.88);overflow-x:auto;white-space:nowrap">
+        <button onclick="UltraHtmlAssistant.toggleEnabled()" class="tb-btn" style="padding:3px 8px;font-size:0.68rem;border-color:rgba(56,189,248,0.4);display:flex;align-items:center;gap:4px">
+          <span>✨</span><span style="font-weight:800;color:#38bdf8">Copilot:</span>
+          <span id="copilot-status-indicator" style="color:#34d399;font-weight:900">ON</span>
+        </button>
+        <button id="copilot-autorename-btn" onclick="UltraHtmlAssistant.toggleAutoRename()" class="tb-btn" style="padding:3px 8px;font-size:0.68rem;border-color:rgba(56,189,248,0.3);color:#38bdf8" title="Auto-Rename Tag Pair">🔄 Auto-Rename</button>
+        <button id="copilot-inspect-btn" onclick="UltraHtmlAssistant.toggleInspectMode()" class="tb-btn" style="padding:3px 8px;font-size:0.68rem;border-color:rgba(14,165,233,0.4);color:#38bdf8;font-weight:700" title="Inspect element in preview">🎯 Inspect</button>
+        <button onclick="UltraHtmlAssistant.beautifyHTML()" class="tb-btn" style="padding:3px 8px;font-size:0.68rem;border-color:rgba(52,211,153,0.4);color:#34d399;font-weight:700" title="Format &amp; indent HTML">🪄 Beautify</button>
+        <button onclick="UltraHtmlAssistant.openDoctorModal()" class="tb-btn" style="padding:3px 8px;font-size:0.68rem;border-color:rgba(245,158,11,0.4);color:#fbbf24;font-weight:700" title="Audit HTML accessibility &amp; WCAG rules">🩺 Doctor</button>
+        <button onclick="UltraHtmlAssistant.openInlinePrompt(APP.editor)" class="tb-btn" style="padding:3px 8px;font-size:0.68rem;border-color:rgba(168,85,247,0.5);color:#c084fc;font-weight:800" title="Generate HTML component at cursor">🤖 Inline Prompt</button>
+        <button class="snippet-btn" onclick="UltraHtmlAssistant.insertSnippetDirectly('div')">+ Div</button>
+        <button class="snippet-btn" onclick="UltraHtmlAssistant.insertSnippetDirectly('btn')">+ Button</button>
+        <button class="snippet-btn" onclick="UltraHtmlAssistant.insertSnippetDirectly('card')">+ Card</button>
+        <button class="snippet-btn" onclick="UltraHtmlAssistant.insertSnippetDirectly('grid-3')">+ Grid</button>
+        <button class="snippet-btn" onclick="UltraHtmlAssistant.insertSnippetDirectly('hero')">+ Hero</button>
+        <button class="snippet-btn" onclick="UltraHtmlAssistant.insertSnippetDirectly('navbar')">+ Nav</button>
+        <button class="snippet-btn" onclick="UltraHtmlAssistant.insertSnippetDirectly('login-form')">+ Form</button>
+        <button class="snippet-btn" onclick="UltraHtmlAssistant.insertSnippetDirectly('kpi-stat')">+ KPI</button>
+        <button class="snippet-btn" onclick="UltraHtmlAssistant.insertSnippetDirectly('html5')">+ Shell</button>
+        <button onclick="UltraHtmlAssistant.openStudio()" class="tb-btn" style="padding:3px 10px;font-size:0.68rem;border-color:#a855f7;color:#c084fc;font-weight:800">📚 Library (50+)</button>
+      </div>
     </div>
 
     <!-- FILE TABS -->
@@ -4333,25 +3996,27 @@
       </button>
 
       <div class="tab-actions">
+        <button class="tab-action-btn" id="btn-toggle-copilot-bar" onclick="(function(b){var d=document.getElementById('editor-copilot-drawer');if(!d)return;var on=d.classList.toggle('open');b.style.borderColor=on?'#38bdf8':'';b.style.color=on?'#38bdf8':'';if(window.APP&&APP.editor)setTimeout(function(){APP.editor.refresh();},60);})(this)" title="Toggle Snippets &amp; HTML Copilot Bar">✨ <span id="btn-toggle-copilot-lbl">Copilot</span></button>
         <button class="tab-action-btn" onclick="copyCode()" title="Copy Code">📋 Copy</button>
         <button class="tab-action-btn" onclick="smartSplitFullHTML()" title="Extract full HTML into HTML/CSS/JS tabs">⚡ Split</button>
-        <button class="tab-action-btn" onclick="UltraFindReplace.open()" title="Find &amp; Replace (Ctrl+F)">🔍 Find</button>
+        <button class="tab-action-btn" id="btn-find-toggle" onclick="UltraFindReplace.open()" title="Find &amp; Replace (Ctrl+F)">🔍 Find</button>
         <button class="tab-action-btn" onclick="UltraDataFaker.toggle()" title="Inject fake data into editor">📊 Data</button>
-        <button class="tab-action-btn" onclick="UltraVisualCSS.toggle()" title="Visual CSS theme editor">🎨 Style</button>
+        <button class="tab-action-btn" id="btn-style-toggle" onclick="UltraVisualCSS.toggle()" title="Quick Theme Switcher">🎨 Style</button>
       </div>
     </div>
 
-        <!-- FIND AND REPLACE BAR -->
+    <!-- FIND AND REPLACE BAR (Hidden by default until 🔍 Find clicked) -->
     <div id="find-replace-bar">
       <input id="find-inp" placeholder="Search..." oninput="UltraFindReplace.find()" />
       <input id="replace-inp" placeholder="Replace with..." />
       <span id="find-count">0 matches</span>
-      <button onclick="UltraFindReplace.find()">Find All</button>
+      <button onclick="UltraFindReplace.find()">Find</button>
       <button onclick="UltraFindReplace.replaceAll()">Replace All</button>
-      <button onclick="UltraFindReplace.close()">X Close</button>
+      <button onclick="UltraFindReplace.close()">✕</button>
     </div>
+    <!-- QUICK THEME SWITCHER (Hidden by default until 🎨 Style clicked) -->
     <div id="visual-css-panel">
-      <h4>Quick Theme Switcher</h4>
+      <h4><span>🎨 Quick Theme Switcher</span><button onclick="UltraVisualCSS.toggle()" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:13px;">✕</button></h4>
       <div class="css-swatch-row" id="css-swatches"></div>
       <div id="css-pickers"></div>
     </div>
@@ -4414,12 +4079,18 @@
         
         <div class="toolbar-sep"></div>
 
-        <!-- 7 INNOVATIONS PROMINENT BUTTONS -->
+        <!-- AI & VISUAL EDITING ON PREVIEW -->
         <button class="device-btn" id="btn-surgical-ai" onclick="UltraSurgicalAI.toggle()" title="Point &amp; Edit on Any Element with AI" style="background:rgba(168,85,247,0.2);border:1px solid #8b5cf6;color:#c084fc;font-weight:700">
-          <span>🎯</span><span data-i18n="btnSurgical">Surgical AI</span>
+          <span data-i18n="btnSurgical">🎯 Surgical AI</span>
         </button>
         <button class="device-btn" id="btn-qa-bot" onclick="UltraAutonomousQA.runAudit()" title="Run Virtual QA Bot &amp; Self-Healing" style="background:rgba(16,185,129,0.2);border:1px solid #10b981;color:#34d399;font-weight:700">
-          <span>🧪</span><span data-i18n="btnQaBot">QA Bot</span>
+          <span data-i18n="btnQaBot">🧪 QA Bot</span>
+        </button>
+        <button class="device-btn" id="btn-visual-inspect" onclick="UltraVisualInspector.toggle()" title="WYSIWYG Click-to-Edit Mode">
+          <span>🖱️</span><span data-i18n="btnVisualEdit">Visual Edit</span>
+        </button>
+        <button class="device-btn" id="btn-screens" onclick="UltraScreenManager.toggleBar()" title="Multi-Screen &amp; Pages Bar">
+          <span>📱</span><span data-i18n="btnScreens">Screens</span>
         </button>
         <button class="device-btn" id="immune-health-badge" onclick="UltraImmuneSystem.showReport()" title="Studio Immune System: Runtime Self-Healing Active" style="display:none;background:rgba(139,92,246,0.15);border:1px solid #8b5cf6;color:#c084fc;font-size:0.75rem;padding:3px 8px;border-radius:6px;cursor:pointer">
           🛡️ Immune: <b>0 healed</b>
@@ -4427,34 +4098,13 @@
 
         <div class="toolbar-sep"></div>
 
-        <button class="device-btn" onclick="refreshPreview()" title="Refresh preview (Ctrl+Enter)">↺ Refresh</button>
-        <button class="device-btn" id="btn-arcade-mode" onclick="toggleArcadeMode()" title="Arcade Cabinet Full View">🕹️ Arcade</button>
-        <button class="device-btn" onclick="openModal('qr')" title="Instant Mobile Phone QR Test">📱 QR Test</button>
-        <button class="device-btn" onclick="shareURL()" title="Share Link">🔗 Share</button>
-
-        <div class="toolbar-sep"></div>
-
-        <button class="device-btn" id="btn-theme-toggle" onclick="UltraPreviewTheme.toggle()" title="Toggle preview dark/light theme">🌗 Theme</button>
+        <button class="device-btn" onclick="refreshPreview()" title="Refresh preview (Ctrl+Enter)">↺</button>
         <button class="device-btn" id="btn-dual-preview" onclick="UltraDualPreview.toggle()" title="Dual Preview: Mobile (375px) + Desktop">⊞ Dual</button>
-        <button class="device-btn" onclick="UltraScreenshot.take()" title="Take Screenshot (PNG)">📸 Capture</button>
-        <button class="device-btn" onclick="UltraPWA.export()" title="Export as PWA (Progressive Web App)">📱 PWA</button>
-        <button class="device-btn" onclick="UltraReactExport.convert()" title="Convert to React Component">⚛️ React</button>
+        <button class="device-btn" id="btn-theme-toggle" onclick="UltraPreviewTheme.toggle()" title="Toggle preview dark/light theme">🌗</button>
+        <button class="device-btn" id="btn-arcade-mode" onclick="toggleArcadeMode()" title="Arcade Cabinet View">🕹️</button>
+        <button class="device-btn" onclick="openModal('qr')" title="Instant Mobile Phone QR Test">📱 QR</button>
+        <button class="device-btn" onclick="UltraScreenshot.take()" title="Take Screenshot (PNG)">📸</button>
         <button class="device-btn" onclick="toggleFullscreen()" title="Fullscreen Preview">⛶</button>
-
-        <div class="toolbar-sep"></div>
-
-        <button class="device-btn" id="btn-visual-inspect" onclick="UltraVisualInspector.toggle()" title="WYSIWYG Click-to-Edit Mode">
-          <span>🖱️</span><span data-i18n="btnVisualEdit">Visual Edit</span>
-        </button>
-        <button class="device-btn" id="btn-screens" onclick="UltraScreenManager.toggleBar()" title="Multi-Screen &amp; Pages Bar">
-          <span>📱</span><span data-i18n="btnScreens">Screens</span>
-        </button>
-        <button class="device-btn" onclick="UltraDataEngine.open()" title="Visual Database &amp; LocalStorage Engine">
-          <span>📊</span><span data-i18n="btnDataEngine">Data Engine</span>
-        </button>
-        <button class="device-btn" onclick="UltraBlockLibrary.open()" title="Lego UI Component Library">
-          <span>🧩</span><span data-i18n="btnBlockLibrary">Blocks</span>
-        </button>
 
         <!-- Quality Score Ring -->
         <div class="quality-wrap" title="Code Quality Score">
@@ -4552,9 +4202,40 @@
           </div>
 
           <div class="preview-empty" id="preview-empty">
-            <div class="empty-icon">🚀</div>
-            <h3 style="color:#fff;font-size:1.1rem;margin-bottom:4px">Ready to Build & Inspect!</h3>
-            <p style="font-size:0.85rem;line-height:1.6">Describe an app or click <strong>🚀 App Hub</strong> to load ready-to-use functional apps.</p>
+            <div class="empty-icon" style="font-size:2.6rem;">⚡</div>
+            <h3 id="qs-empty-title" style="color:#fff;font-size:1.12rem;margin-bottom:2px;font-weight:900;">Ready to Build with Studio ULTRA v3.0</h3>
+            <p id="qs-empty-sub" style="font-size:0.8rem;color:#94a3b8;max-width:440px;line-height:1.5;">Describe your idea on the left or jump straight in with 1 click below:</p>
+            <div class="qs-grid">
+              <button type="button" class="qs-card" onclick="openModal('hub')">
+                <span class="qs-card-ic">🚀</span>
+                <div>
+                  <div class="qs-card-t">App Hub (28+ Apps)</div>
+                  <div class="qs-card-d">Run &amp; customize real games, dashboards, shops &amp; tools</div>
+                </div>
+              </button>
+              <button type="button" class="qs-card" onclick="UltraAgency.open()">
+                <span class="qs-card-ic">🤖</span>
+                <div>
+                  <div class="qs-card-t">AI Agency (50 Apps)</div>
+                  <div class="qs-card-d">4-agent software team &amp; architecture blueprints</div>
+                </div>
+              </button>
+              <button type="button" class="qs-card" onclick="UltraWizard.open()">
+                <span class="qs-card-ic">🧙‍♂️</span>
+                <div>
+                  <div class="qs-card-t">4-Step Visual Wizard</div>
+                  <div class="qs-card-d">Build CRM, E-Commerce, SaaS or Kanban without code</div>
+                </div>
+              </button>
+              <button type="button" class="qs-card" onclick="window.UltraStudiosHub && UltraStudiosHub.open('essential')">
+                <span class="qs-card-ic">🗂️</span>
+                <div>
+                  <div class="qs-card-t">Studios Hub (84 Tools)</div>
+                  <div class="qs-card-d">8 organized compartments: 3D, AI, Marketing, Security &amp; Export</div>
+                </div>
+              </button>
+            </div>
+            <button type="button" class="qs-goal-btn" onclick="window.UltraStudiosHub && UltraStudiosHub.openRecipes()">🎯 Build by Goal — 6 Guided Recipes →</button>
           </div>
           <iframe id="preview-frame" style="display:none"></iframe>
           <canvas id="heatmap-overlay-canvas" style="display:none;position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9998;border-radius:12px;"></canvas>
@@ -4604,9 +4285,9 @@
 <!-- ═══════════════════════════════════════════════════
      SCRIPTS
 ═══════════════════════════════════════════════════ -->
-<script src="js/i18n.js"></script>
+<script src="js/i18n.js?v=3"></script>
 <script src="js/templates.js"></script>
-<script src="js/ai-engine.js"></script>
+<script src="js/ai-engine.js?v=3"></script>
 
 <script>
 // ══════════════════════════════════════════════════════════════════════════════
@@ -5180,14 +4861,16 @@ async function sendChat() {
     });
 
     thinking.className = 'chat-msg ai';
-    thinking.textContent = '✅ Modifications applied live!';
-
-    if (result.html !== undefined) APP.html = result.html;
-    if (result.css  !== undefined) APP.css  = result.css;
-    if (result.js   !== undefined) APP.js   = result.js;
-
-    loadAppIntoStudio({ html: APP.html, css: APP.css, js: APP.js, name: 'Modified App' }, false);
-    consoleLog('AI modification applied to editor', 'ok');
+    if (result && result.applied === false) {
+      thinking.textContent = result.summary || (currentLang === 'fr' ? 'ℹ️ Connectez Gemini 2.5 Flash dans Paramètres pour cette modification.' : 'ℹ️ Connect Gemini 2.5 Flash in Settings for this custom request.');
+    } else {
+      thinking.textContent = (result && result.summary) || (currentLang === 'fr' ? '✅ Modifications appliquées en direct !' : '✅ Modifications applied live!');
+      if (result.html !== undefined) APP.html = result.html;
+      if (result.css  !== undefined) APP.css  = result.css;
+      if (result.js   !== undefined) APP.js   = result.js;
+      loadAppIntoStudio({ html: APP.html, css: APP.css, js: APP.js, name: APP.currentAppName || 'Modified App' }, false);
+      consoleLog(thinking.textContent, 'ok');
+    }
 
   } catch (err) {
     thinking.className = 'chat-msg ai';
@@ -5702,11 +5385,10 @@ document.addEventListener('keydown', e => {
     refreshPreview();
   }
   if (e.key === 'Escape') {
-    document.querySelectorAll('.modal-overlay.show').forEach(m => m.classList.remove('show'));
-  }
-  if ((e.ctrlKey || e.metaKey) && e.key === 't') {
-    e.preventDefault();
-    openModal('hub');
+    document.querySelectorAll('.modal-overlay.show, .modal-overlay.active').forEach(m => {
+      m.classList.remove('show');
+      m.classList.remove('active');
+    });
   }
 });
 
@@ -8535,10 +8217,10 @@ window.addEventListener('load', () => {
 
 <!-- Ultra Feature Scripts -->
 <script src="js/ultra-projects.js"></script>
-<script src="js/ultra-features.js"></script>
+<script src="js/ultra-features.js?v=3"></script>
 <script src="js/three.min.js"></script>
 <script src="js/cosmic-odyssey.js"></script>
-<script src="js/ultra-nocode-suite.js"></script>
+<script src="js/ultra-nocode-suite.js?v=3"></script>
 <script src="js/ultra-advanced-suite.js"></script>
 <script src="js/ultra-agency-apps.js"></script>
 <script src="js/ultra-agency-innovations.js"></script>
@@ -8567,6 +8249,11 @@ window.addEventListener('load', () => {
 <script src="js/ultra-spatial-xr.js"></script>
 <script src="js/ultra-code-evolution.js"></script>
 <script src="js/ultra-global-satellite.js"></script>
+<!-- ⚡ STUDIO ULTRA v3.0 — Unified 84-Tool Catalog, 8-Compartment Hub, Omniscient AI Guide & Ctrl+K Palette -->
+<script src="js/ultra-catalog.js?v=3"></script>
+<script src="js/ultra-studios-hub.js?v=3"></script>
+<script src="js/ultra-guide-bot.js?v=3"></script>
+<script src="js/ultra-command-palette.js?v=3"></script>
 
 <script>
 // ══════════════════════════════════════════════════════════════════════════════
