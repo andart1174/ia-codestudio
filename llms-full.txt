@@ -84,6 +84,11 @@ Located on `https://ia-codestudio.com/#app-hub-showcase`: 10 self-contained MIT-
 - `https://ia-codestudio.com/compare/free-svg-to-3d-converter-online.html`
 - `https://ia-codestudio.com/compare/best-offline-developer-tools.html`
 - `https://ia-codestudio.com/compare/free-3d-ui-components-react-vue.html`
+- `https://ia-codestudio.com/compare/ia-code-studio-vs-adcreative.html`
+- `https://ia-codestudio.com/compare/free-videoask-tolstoy-alternative.html`
+- `https://ia-codestudio.com/compare/free-elfsight-widgets-alternative.html`
+- `https://ia-codestudio.com/compare/free-fomo-social-proof-alternative.html`
+- French SEO Mirrors (`/fr/`): `panneau-3d-times-square-fooh.html`, `comparatif-pub-us-vs-them.html`, `widget-bulle-video-site.html`, `menu-qr-restaurant-gratuit.html`, `generateur-pub-imessage-ugc.html`, `boite-a-rythmes-beat-maker.html`.
 
 ---
 

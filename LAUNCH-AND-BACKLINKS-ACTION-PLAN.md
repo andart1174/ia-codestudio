@@ -71,8 +71,8 @@ Intră pe **Stripe Dashboard → Developers → Webhooks → Add endpoint**:
 
 * **Product Name:** `IA Code Studio`
 * **Website URL:** `https://ia-codestudio.com`
-* **Tagline (sub 60 caractere):** `AI Web IDE, 34 Ad Studios, 3D WebGL & Browser Beat Maker`
-* **One-Sentence Description:** `All-in-one browser creative & coding suite: IA Architecte Studio Pro v4.0 (323 modules), Studio ULTRA v3.0 (78+ live apps), 34 Commercial Ad & UGC Video Studios, 6 Three.js 3D Studios, and an online Beat & Vocal Studio.`
+* **Tagline (sub 60 caractere):** `AI Web IDE, 44 Ad Studios, 3D WebGL & Browser Beat Maker`
+* **One-Sentence Description:** `All-in-one browser creative & coding suite: IA Architecte Studio Pro v4.0 (323 modules), Studio ULTRA v3.0 (78+ live apps), 44 Commercial Ad & UGC Video Studios, 6 Three.js 3D Studios, and an online Beat & Vocal Studio.`
 * **Pricing:** `Freemium ($0 Free Starter + $10/mo Pro Creator — White-Label unlimited exports)`
 * **Tags / Categories:** `AI Code Generator`, `Web IDE`, `Three.js`, `WebGL`, `Marketing Tools`, `UGC Video Ad Maker`, `Developer Tools`, `Online Beat Maker`
 * **Alternative la (pentru AlternativeTo & SaaSHub):** `Bolt.new`, `Lovable`, `Spline 3D`, `CodePen`, `Canva Ads`, `Elfsight Widgets`
@@ -104,7 +104,7 @@ Over the last months I built **IA Code Studio** (https://ia-codestudio.com) — 
 - **IA Architecte Studio Pro v4.0**: Monaco AI Web IDE with 323 modules organized in 10 compartments + Essential Mode
 - **IA Architecte Studio ULTRA v3.0**: Multi-screen visual builder with 78+ live working app templates
 - **6 Three.js / WebGL 3D Studios**: Liquid Chrome 4D shaders, SVG/DXF-to-3D extruder, 72+ React/Vue 3D UI components, Hologram HUDs & Clock Ultra 3D
-- **34 Commercial Ad & Widget Studios**: QR Menus, Fake iMessage UGC 9:16 video ads, Hormozi captions, WhatsApp lead bubbles, Before/After sliders
+- **44 Commercial Ad & Widget Studios**: 3D FOOH Times Square Billboards, Us vs. Them Battle Ads, 1-Star Review Podcast UGC, 3D Page-Peel, Video Bubble (VideoAsk alt), Tiered Bundles, QR Menus, Fake iMessage UGC 9:16 video ads, Hormozi captions, WhatsApp lead bubbles, Before/After sliders
 - **100% Client-Side Free Dev Tools**: OmniConvert, SVG optimizer, Regex/JWT Swiss Kit (zero uploads)
 
 Try live without signup (and 1 free starter ZIP/day): https://ia-codestudio.com

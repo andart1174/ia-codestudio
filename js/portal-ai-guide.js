@@ -162,8 +162,8 @@
         topic: 'pricing',
         titleEn: '💎 Free Starter vs Pro Creator ($10/month)',
         titleFr: '💎 Gratuit vs Créateur Pro (10 $/mois)',
-        textEn: '**Free Starter ($0):** Full Studio Pro & ULTRA live previews, Free Edit Code in IDE, all 10+ Offline Dev Tools & OmniConvert, 1 Starter App ZIP/day, and all 21 Arcade games.\n\n**Pro Creator ($10/mo via Stripe, cancel anytime):** Unlimited HTML/CSS/JS/ZIP, React/Vue/GLB/3MF exports, and all 34 Ad-Genius commercial studios + 6-Format Campaign ZIPs.',
-        textFr: '**Gratuit (0 $) :** Aperçus live complets dans Studio Pro & ULTRA, Édition Code IDE gratuite, tous les 10+ Outils Dev & OmniConvert, 1 App ZIP/jour et les 21 jeux Arcade.\n\n**Créateur Pro (10 $/mois via Stripe, sans engagement) :** Exports HTML/CSS/JS/ZIP, React/Vue/GLB/3MF illimités et les 34 studios commerciaux Ad-Genius.',
+        textEn: '**Free Starter ($0):** Full Studio Pro & ULTRA live previews, Free Edit Code in IDE, all 10+ Offline Dev Tools & OmniConvert, 1 Starter App ZIP/day, and all 21 Arcade games.\n\n**Pro Creator ($10/mo via Stripe, cancel anytime):** Unlimited HTML/CSS/JS/ZIP, React/Vue/GLB/3MF exports, and all 44 Ad-Genius commercial studios + 6-Format Campaign ZIPs.',
+        textFr: '**Gratuit (0 $) :** Aperçus live complets dans Studio Pro & ULTRA, Édition Code IDE gratuite, tous les 10+ Outils Dev & OmniConvert, 1 App ZIP/jour et les 21 jeux Arcade.\n\n**Créateur Pro (10 $/mois via Stripe, sans engagement) :** Exports HTML/CSS/JS/ZIP, React/Vue/GLB/3MF illimités et les 44 studios commerciaux Ad-Genius.',
         spotlight: '#pricing',
         spotlightLabelEn: '📍 Show Pricing Section',
         spotlightLabelFr: '📍 Voir la Section Tarifs',
@@ -577,7 +577,7 @@
         text: fr
           ? '🤔 Je n’ai pas trouvé de correspondance exacte pour **« ' + q + ' »**, mais laissez-moi vous recommander le studio idéal en **2 clics** :'
           : '🤔 I didn’t spot an exact preset for **“' + q + '”** — let me recommend your ideal studio in **2 clicks**:',
-        quick: fr ? ['🧭 Aider à choisir (10s)', '⚖️ Pro vs ULTRA ?', '📣 Studios Pub (34)', '🛠️ Outils Gratuits'] : ['🧭 Help me choose (10s)', '⚖️ Pro vs ULTRA?', '📣 Ad Studios (34)', '🛠️ Free Tools']
+        quick: fr ? ['🧭 Aider à choisir (10s)', '⚖️ Pro vs ULTRA ?', '📣 Studios Pub (44)', '🛠️ Outils Gratuits'] : ['🧭 Help me choose (10s)', '⚖️ Pro vs ULTRA?', '📣 Ad Studios (44)', '🛠️ Free Tools']
       });
     }
 

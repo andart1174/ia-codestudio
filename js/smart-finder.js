@@ -4,7 +4,7 @@
  * Indexes 150+ REAL verified destinations across the entire IA Code Studio ecosystem:
  *  - Studio Pro v4.0 (Flagship Monaco AI IDE + 10 compartments)
  *  - Studio ULTRA v3.0 (Visual App Builder + 8 compartments + 28 Ready-to-Edit Apps)
- *  - All 34 Ad-Genius AI Pro Commercial Ad Studios + Clock Ultra 3D + Widget Studio
+ *  - All 44 Ad-Genius AI Pro Commercial Ad Studios + Clock Ultra 3D + Widget Studio
  *  - All 6 3D & WebGL Visual Studios (incl. Cyber Creative Studio: 3D Video, AI Robots & Music Beat Maker)
  *  - All 9 3D Marketing Lab Generators + 3 Live 60FPS WebGL Demos
  *  - All 10+ Free Offline Developer Tools & OmniConvert Pro + 10 Starter App Hub ZIPs
@@ -203,15 +203,15 @@
     },
 
     // =========================================================================
-    // 2. ALL 34 AD-GENIUS AI PRO COMMERCIAL AD STUDIOS + CLOCK ULTRA + WIDGETS (36 items)
+    // 2. ALL 44 AD-GENIUS AI PRO COMMERCIAL AD STUDIOS + CLOCK ULTRA + WIDGETS (46 items)
     // =========================================================================
     {
       id: 'ad-hub-main', cat: 'ads', featured: true, isNew: true, icon: '📣',
-      en: 'Ad-Genius AI Pro — All 34 Commercial Ad Studios',
-      fr: 'Ad-Genius AI Pro — Les 34 Studios Pub Commerciaux',
-      descEn: 'Complete interactive ad suite with 34 commercial builders, Free Edit Code in IDE & 1-Click 6-Format Campaign Kit ZIP.',
-      descFr: 'Suite publicitaire complète avec 34 studios commerciaux, édition IDE gratuite et Kit Campagne 6 Formats ZIP.',
-      tags: 'ad genius ai pro 34 studios advertising marketing pub publicite commercial banner reels ugc',
+      en: 'Ad-Genius AI Pro — All 44 Commercial Ad Studios',
+      fr: 'Ad-Genius AI Pro — Les 44 Studios Pub Commerciaux',
+      descEn: 'Complete interactive ad suite with 44 commercial builders, Free Edit Code in IDE & 1-Click 6-Format Campaign Kit ZIP.',
+      descFr: 'Suite publicitaire complète avec 44 studios commerciaux, édition IDE gratuite et Kit Campagne 6 Formats ZIP.',
+      tags: 'ad genius ai pro 44 studios advertising marketing pub publicite commercial banner reels ugc fooh',
       url: '/ad-genius-ai/index.html',
       ideUrl: '/ad-genius-ai/index.html'
     },
@@ -1433,8 +1433,8 @@
       id: 'hub-marketing', cat: 'ads', icon: '💼',
       en: 'Marketing & Interactive 3D Widgets Suite Hub',
       fr: 'Hub Suite Marketing & Widgets 3D',
-      descEn: 'Explore Ad-Genius AI Pro (34), 3D Marketing Lab (9) & AI Widget Studio in one organized page.',
-      descFr: 'Explorez Ad-Genius AI Pro (34), 3D Marketing Lab (9) et Widget Studio sur une page.',
+      descEn: 'Explore Ad-Genius AI Pro (44), 3D Marketing Lab (9) & AI Widget Studio in one organized page.',
+      descFr: 'Explorez Ad-Genius AI Pro (44), 3D Marketing Lab (9) et Widget Studio sur une page.',
       tags: 'marketing widgets hub suite ad genius lab embed shopify wordpress',
       url: '/marketing-widgets/index.html'
     },
@@ -1516,7 +1516,7 @@
   const TRACKABLE_ROUTES = [
     { match: 'ia-architecte-app', id: 'ide-studio-pro', icon: '🏛️', en: 'Studio Pro v4.0', fr: 'Studio Pro v4.0', url: '/ia-architecte-app/index.html' },
     { match: 'ia-architecte-studio-ultra', id: 'ide-studio-ultra', icon: '⚡', en: 'Studio ULTRA v3.0', fr: 'Studio ULTRA v3.0', url: '/ia-architecte-studio-ultra/index.html' },
-    { match: 'ad-genius-ai', id: 'ad-hub-main', icon: '📣', en: 'Ad-Genius AI (34)', fr: 'Ad-Genius AI (34)', url: '/ad-genius-ai/index.html' },
+    { match: 'ad-genius-ai', id: 'ad-hub-main', icon: '📣', en: 'Ad-Genius AI (44)', fr: 'Ad-Genius AI (44)', url: '/ad-genius-ai/index.html' },
     { match: 'cyber-creative-studio', id: 'media-cyber-music', icon: '🎵', en: 'Music & 3D Video', fr: 'Musique & Vidéo 3D', url: '/cyber-creative-studio/index.html' },
     { match: '3d-creative-studio', id: 'studio-3d-creative', icon: '✨', en: '3D Creative UI', fr: '3D Creative UI', url: '/3d-creative-studio/index.html' },
     { match: '3d-liquid-chrome-studio', id: 'studio-liquid-chrome', icon: '🪩', en: 'Liquid Chrome 4D', fr: 'Chrome Liquide 4D', url: '/3d-liquid-chrome-studio/index.html' },
@@ -1723,7 +1723,11 @@
     strip.innerHTML = `
       <span class="resume-label">🕒 ${fr ? 'Reprendre :' : 'Continue:'}</span>
       <div class="resume-pills">
-        ${recents.map(r => `<a href="${r.url}" class="resume-pill"><span>${r.icon}</span> <span>${fr ? r.fr : r.en}</span></a>`).join('')}
+        ${recents.map(r => {
+          const rawLabel = fr ? r.fr : r.en;
+          const label = String(rawLabel || '').replace('Ad-Genius AI (34)', 'Ad-Genius AI (44)');
+          return `<a href="${r.url}" class="resume-pill"><span>${r.icon}</span> <span>${label}</span></a>`;
+        }).join('')}
       </div>
       <button type="button" class="resume-clear-btn" id="resume-clear-btn" title="${fr ? 'Effacer' : 'Clear'}" aria-label="${fr ? 'Effacer' : 'Clear'}">✕</button>`;
     strip.style.display = 'inline-flex';

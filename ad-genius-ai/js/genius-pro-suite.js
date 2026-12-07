@@ -656,7 +656,7 @@
     }
 
     /* ================================================================
-       5. UNIVERSAL REAL HTML CAPTURE (ALL 34 STUDIOS) + BUNDLE ZIP
+       5. UNIVERSAL REAL HTML CAPTURE (ALL 44 STUDIOS) + BUNDLE ZIP
        ================================================================ */
     var STUDIO_HTML_BTN_MAP = {
         'showroom-3d': 'sr-btn-html',

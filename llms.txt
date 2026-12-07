@@ -17,7 +17,8 @@
 - [Online Beat Maker, Vocal FX Studio & 3D Audio Visualizer](https://ia-codestudio.com/online-beat-maker-vocal-studio.html): Browser Web Audio beat sequencer, local microphone vocal FX recorder, and 3D WebGL audio-reactive music video creator.
 - [3D FOOH Times Square & Anamorphic Billboard Ad Maker](https://ia-codestudio.com/times-square-3d-billboard-maker.html): Real-time Three.js Fake Out-Of-Home 3D billboards (Times Square, Cyber Tokyo, Metro, Sky Orb) with handheld camera shake & 9:16 WebM export.
 - [Us vs. Them Animated Battle Comparison Ad Maker](https://ia-codestudio.com/us-vs-them-ad-maker.html): High-ROAS e-commerce & SaaS comparison creatives in 9:16/4:5 WebM video + standalone HTML5 table.
-- [Floating Video Bubble Widget Generator (VideoAsk Alternative)](https://ia-codestudio.com/video-bubble-widget-generator.html): Corner interactive founder video greeting with local 5s webcam capture & clickable offer/WhatsApp/VIP coupon branches.
+- [Floating Video Bubble Widget Generator (VideoAsk Alternative)](https://ia-codestudio.com/video-bubble-widget-generator.html) | [Français](https://ia-codestudio.com/fr/widget-bulle-video-site.html): Corner interactive founder video greeting with local 5s webcam capture & clickable offer/WhatsApp/VIP coupon branches.
+- French Dedicated Guides: [Panneau 3D Times Square FOOH](https://ia-codestudio.com/fr/panneau-3d-times-square-fooh.html), [Pub Comparatif Us vs. Them](https://ia-codestudio.com/fr/comparatif-pub-us-vs-them.html), [Menu QR Restaurant Gratuit](https://ia-codestudio.com/fr/menu-qr-restaurant-gratuit.html), [Pub Fake Chat iMessage UGC](https://ia-codestudio.com/fr/generateur-pub-imessage-ugc.html), [Beat Maker & Studio Vocal](https://ia-codestudio.com/fr/boite-a-rythmes-beat-maker.html).
 
 ## 3D & WebGL Visual Studios Hub
 - [All 3D & WebGL Visual Studios](https://ia-codestudio.com/3d-studios/) | [Français](https://ia-codestudio.com/fr/3d-studios/):
@@ -57,6 +58,10 @@
   - [Free Online SVG to 3D Converter Guide](https://ia-codestudio.com/compare/free-svg-to-3d-converter-online.html)
   - [Best Free Offline Developer Tools](https://ia-codestudio.com/compare/best-offline-developer-tools.html)
   - [Free 3D UI Components for React & Vue](https://ia-codestudio.com/compare/free-3d-ui-components-react-vue.html)
+  - [IA Code Studio vs AdCreative.ai](https://ia-codestudio.com/compare/ia-code-studio-vs-adcreative.html)
+  - [Free VideoAsk & Tolstoy Alternative](https://ia-codestudio.com/compare/free-videoask-tolstoy-alternative.html)
+  - [Free Elfsight Widgets Alternative](https://ia-codestudio.com/compare/free-elfsight-widgets-alternative.html)
+  - [Free Fomo.com Social Proof Alternative](https://ia-codestudio.com/compare/free-fomo-social-proof-alternative.html)
 
 ## Showcase — Built with Our Engine
 - [Arcade Showcase (21 Playable Games & 3D Demos)](https://ia-codestudio.com/arcade/) | [Français](https://ia-codestudio.com/fr/arcade/): [Cyber Arcade 3D Arena (9 Games)](https://ia-codestudio.com/cyber-arcade/), [Retro 80s Arcade (12 Classics)](https://ia-codestudio.com/retro-arcade/), plus live Three.js simulations.

@@ -95,7 +95,7 @@ const COMPARISONS = [
       ['Procedural 4D Liquid Chrome & Mecha Shaders', '✓ 18 ready-to-customize 4D compartments', '✕ Must build manually'],
       ['3D UI Components Library (Buttons, Cards, Globes)', '✓ 72+ ready components (3D Creative Studio)', '✕ General modeling canvas'],
       ['3MF Multicolor 3D Print + GLB Export', '✓ Built-in in Liquid Chrome Studio', '✓ GLB/STL on paid tiers'],
-      ['All-Access Pro Pricing', '✓ $10/month (includes AI Web IDE & 23 Ad Studios)', '$20–$32+/month per seat']
+      ['All-Access Pro Pricing', '✓ $10/month (includes AI Web IDE & 44 Ad Studios)', '$20–$32+/month per seat']
     ],
     whenIa: [
       'You want clean, lightweight Three.js, React, or Vue code that you own 100% without loading heavy proprietary runtimes.',
@@ -967,7 +967,7 @@ const frHomeHtml = `<!DOCTYPE html>
           <h3>Marketing &amp; Widgets 3D</h3>
           <p>Créez des showrooms produits 3D, cartes à gratter, roues de la fortune, vCards numériques et bannières HTML5 intégrables sur Shopify et WordPress.</p>
           <ul class="bento-list">
-            <li><a href="/ad-genius-ai/index.html">Ad-Genius AI Pro (23 Studios Pub)</a></li>
+            <li><a href="/ad-genius-ai/index.html">Ad-Genius AI Pro (44 Studios Pub)</a></li>
             <li><a href="/3d-marketing-lab/index.html">3D Marketing Lab (9 Outils Viraux)</a></li>
             <li><a href="/widget-studio/index.html">AI Ad &amp; Widget Studio</a></li>
           </ul>
@@ -1020,7 +1020,7 @@ const frHomeHtml = `<!DOCTYPE html>
             <li>✓ Tout ce qui est inclus dans Gratuit</li>
             <li>✓ Exports HTML, CSS, JS &amp; ZIP illimités</li>
             <li>✓ Exports React, Vue, 3MF &amp; GLB dans les Studios 3D</li>
-            <li>✓ Accès aux 23 studios commerciaux Ad-Genius AI Pro</li>
+            <li>✓ Accès aux 44 studios commerciaux Ad-Genius AI Pro</li>
             <li>✓ Annulable à tout moment · Paiement sécurisé Stripe</li>
           </ul>
           <a href="https://buy.stripe.com/bJecN61Fk3staax7mGbfO03" target="_blank" rel="noopener" class="pricing-btn-secondary" style="background:linear-gradient(135deg,#f59e0b,#ec4899); border:none;">💎 Passer à Pro ($10/mois)</a>
@@ -1054,7 +1054,7 @@ const frHomeHtml = `<!DOCTYPE html>
           <li><a href="/free-tools/index.html">Hub Outils Développeurs Gratuits</a></li>
           <li><a href="/free-tools/omni-convert/index.html">OmniConvert Pro 2.0</a></li>
           <li><a href="/fr/marketing-widgets/index.html">Suite Marketing &amp; Widgets</a></li>
-          <li><a href="/ad-genius-ai/index.html">Ad-Genius AI Pro (23 Studios)</a></li>
+          <li><a href="/ad-genius-ai/index.html">Ad-Genius AI Pro (44 Studios)</a></li>
           <li><a href="/3d-marketing-lab/index.html">3D Marketing Lab</a></li>
         </ul>
       </div>

@@ -1,7 +1,7 @@
 // Service Worker for IA Code Studio (ia-codestudio.com)
 // PWA Offline Support & Asset Cache - Network-First Strategy
 
-const CACHE_NAME = 'iacodestudio-v2.28';
+const CACHE_NAME = 'iacodestudio-v2.30';
 const CORE_ASSETS = [
   '/',
   '/index.html',
@@ -26,6 +26,16 @@ const CORE_ASSETS = [
   '/times-square-3d-billboard-maker.html',
   '/us-vs-them-ad-maker.html',
   '/video-bubble-widget-generator.html',
+  '/fr/panneau-3d-times-square-fooh.html',
+  '/fr/comparatif-pub-us-vs-them.html',
+  '/fr/widget-bulle-video-site.html',
+  '/fr/menu-qr-restaurant-gratuit.html',
+  '/fr/generateur-pub-imessage-ugc.html',
+  '/fr/boite-a-rythmes-beat-maker.html',
+  '/compare/ia-code-studio-vs-adcreative.html',
+  '/compare/free-videoask-tolstoy-alternative.html',
+  '/compare/free-elfsight-widgets-alternative.html',
+  '/compare/free-fomo-social-proof-alternative.html',
   '/3d-marketing-lab/ide-bridge.js',
   '/ad-genius-ai/js/ad-studios-expansion.js',
   '/ad-genius-ai/js/ad-studios-v3-viral.js',
