@@ -1,6 +1,6 @@
 # IA Code Studio (https://ia-codestudio.com)
 
-> IA Code Studio is a free-to-start bilingual (English & French) browser-based AI Web App Builder, Code IDE, 34-Studio Commercial Ad Suite, 3D WebGL Visual Studios, Online Beat Maker & Vocal Studio, and offline Developer Tools platform. Powered by **IA Architecte Studio Pro v4.0** (323 modules across 10 compartments) and **IA Architecte Studio ULTRA v3.0** (84 tools across 8 compartments & 78+ live apps), it lets developers, designers, and businesses generate clean HTML, CSS, JavaScript, React, Vue, and Three.js code directly in the browser with zero setup.
+> IA Code Studio is a free-to-start bilingual (English & French) browser-based AI Web App Builder, Code IDE, 44-Studio Commercial Ad Suite, 3D WebGL Visual Studios, Online Beat Maker & Vocal Studio, and offline Developer Tools platform. Powered by **IA Architecte Studio Pro v4.0** (323 modules across 10 compartments) and **IA Architecte Studio ULTRA v3.0** (84 tools across 8 compartments & 78+ live apps), it lets developers, designers, and businesses generate clean HTML, CSS, JavaScript, React, Vue, and Three.js code directly in the browser with zero setup.
 
 ## Flagship AI Coding Workspaces
 - [IA Code Studio Home (EN)](https://ia-codestudio.com/) | [Version Française](https://ia-codestudio.com/fr/): 3-second clarity portal with 6 goal doors, 153-item Smart Finder (`Ctrl+K`), built-in IA Portal Concierge, 10 ready-to-export starter apps (1 free ZIP/day), and transparent pricing ($0 Free / $10/mo Pro).
@@ -15,6 +15,9 @@
 - [Free WhatsApp Chat & Booking Lead Widget Generator](https://ia-codestudio.com/whatsapp-chat-widget-generator.html): Floating WhatsApp lead bubble with pre-filled quick-reply booking prompts for WordPress, Shopify & HTML sites.
 - [Before & After Image Comparison Slider Widget Generator](https://ia-codestudio.com/before-after-slider-widget.html): 60 FPS touch-ready drag comparison slider for dental clinics, salons, detailing & real estate.
 - [Online Beat Maker, Vocal FX Studio & 3D Audio Visualizer](https://ia-codestudio.com/online-beat-maker-vocal-studio.html): Browser Web Audio beat sequencer, local microphone vocal FX recorder, and 3D WebGL audio-reactive music video creator.
+- [3D FOOH Times Square & Anamorphic Billboard Ad Maker](https://ia-codestudio.com/times-square-3d-billboard-maker.html): Real-time Three.js Fake Out-Of-Home 3D billboards (Times Square, Cyber Tokyo, Metro, Sky Orb) with handheld camera shake & 9:16 WebM export.
+- [Us vs. Them Animated Battle Comparison Ad Maker](https://ia-codestudio.com/us-vs-them-ad-maker.html): High-ROAS e-commerce & SaaS comparison creatives in 9:16/4:5 WebM video + standalone HTML5 table.
+- [Floating Video Bubble Widget Generator (VideoAsk Alternative)](https://ia-codestudio.com/video-bubble-widget-generator.html): Corner interactive founder video greeting with local 5s webcam capture & clickable offer/WhatsApp/VIP coupon branches.
 
 ## 3D & WebGL Visual Studios Hub
 - [All 3D & WebGL Visual Studios](https://ia-codestudio.com/3d-studios/) | [Français](https://ia-codestudio.com/fr/3d-studios/):
@@ -41,7 +44,7 @@
 
 ## Interactive Marketing & 3D Widgets Suite
 - [Marketing & Widgets Hub](https://ia-codestudio.com/marketing-widgets/) | [Français](https://ia-codestudio.com/fr/marketing-widgets/):
-  - [Ad-Genius AI Pro (34 Commercial Studios)](https://ia-codestudio.com/ad-genius-ai/)
+  - [Ad-Genius AI Pro (44 Commercial Studios)](https://ia-codestudio.com/ad-genius-ai/)
   - [3D Marketing Lab (9 Free Viral Tools)](https://ia-codestudio.com/3d-marketing-lab/)
   - [AI Ad & Widget Studio](https://ia-codestudio.com/widget-studio/)
   - Standalone Generators: [3D Product Showroom](https://ia-codestudio.com/3d-product-showroom-ai.html), [3D Scratch Card](https://ia-codestudio.com/ai-scratch-card-generator.html), [Spin Wheel Maker](https://ia-codestudio.com/spin-wheel-ad-maker.html), [Digital Business Card](https://ia-codestudio.com/digital-business-card-generator.html), [Certificate Generator](https://ia-codestudio.com/certificate-generator-online.html).

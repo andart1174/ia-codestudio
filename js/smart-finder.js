@@ -289,6 +289,96 @@
       url: '/ad-genius-ai/index.html?studio=realty-auto-card', ideUrl: '/ad-genius-ai/index.html?studio=realty-auto-card&edit=1'
     },
     {
+      id: 'ad-fooh-billboard', cat: 'ads', alsoCat: '3d', featured: true, isNew: true, icon: '🏙️',
+      en: '3D FOOH Times Square & Anamorphic Billboard Studio',
+      fr: 'Billboard 3D FOOH Times Square & Cyber Tokyo',
+      descEn: 'Real-time Three.js Fake Out-Of-Home 3D city billboards with handheld camera shake & 9:16 WebM export.',
+      descFr: 'Panneaux géants 3D WebGL FOOH Times Square, Cyber Tokyo & Sky Orb avec caméra réaliste et WebM 9:16.',
+      tags: 'fooh 3d billboard times square tokyo anamorphic cgi viral tiktok reels webm threejs pub ad',
+      url: '/ad-genius-ai/index.html?studio=fooh-3d-billboard', ideUrl: '/ad-genius-ai/index.html?studio=fooh-3d-billboard&edit=1'
+    },
+    {
+      id: 'ad-us-vs-them', cat: 'ads', featured: true, isNew: true, icon: '⚔️',
+      en: 'Us vs. Them Animated Comparison Battle Ad',
+      fr: 'Pub Comparatif Animé "Us vs. Them"',
+      descEn: 'Animated checkmarks vs crosses DTC & SaaS comparison ad — 9:16/4:5 WebM video + embeddable HTML5.',
+      descFr: 'Tableau comparatif animé Nous vs Concurrents en vidéo 9:16/4:5 WebM et widget HTML5.',
+      tags: 'us vs them comparison battle ad meta tiktok ecommerce dtc saas checkmark table webm html pub',
+      url: '/ad-genius-ai/index.html?studio=us-vs-them-ad', ideUrl: '/ad-genius-ai/index.html?studio=us-vs-them-ad&edit=1'
+    },
+    {
+      id: 'ad-podcast-reaction', cat: 'ads', alsoCat: 'media', isNew: true, icon: '🎙️',
+      en: '1-Star Review Challenger & Viral Podcast Wave UGC',
+      fr: 'Avis 1★ Challenger & Podcast Audio Wave UGC',
+      descEn: 'Skeptical 1-star comment reply sticker & live mic audio-wave podcast clips with bold captions & WebM.',
+      descFr: 'Sticker réponse avis 1★ et onde audio podcast (micro local) avec sous-titres animés et WebM 9:16.',
+      tags: '1 star review reaction podcast waveform ugc viral tiktok comment sticker audio mic webm pub ad',
+      url: '/ad-genius-ai/index.html?studio=podcast-reaction-ad', ideUrl: '/ad-genius-ai/index.html?studio=podcast-reaction-ad&edit=1'
+    },
+    {
+      id: 'ad-peel-reveal', cat: 'ads', alsoCat: '3d', isNew: true, icon: '📄',
+      en: '3D Interactive Page-Peel Sticker & Coupon Reveal Ad',
+      fr: 'Sticker 3D "Page-Peel" à Décoller (Coupon Secret)',
+      descEn: 'Drag-to-peel 3D curled corner sticker revealing secret promo codes — interactive HTML5 + auto-peel WebM.',
+      descFr: 'Coin 3D à décoller au doigt ou à la souris pour révéler un code promo secret — HTML5 + WebM.',
+      tags: 'page peel corner sticker reveal 3d coupon promo interactive gamification pub ad webm',
+      url: '/ad-genius-ai/index.html?studio=peel-reveal-ad', ideUrl: '/ad-genius-ai/index.html?studio=peel-reveal-ad&edit=1'
+    },
+    {
+      id: 'ad-swipe-stories', cat: 'ads', isNew: true, icon: '📱',
+      en: 'Shoppable Instagram Stories Bar & Tinder Swipe Deck',
+      fr: 'Barre Stories Shoppable & Swipe-to-Shop Tinder',
+      descEn: 'Clickable Instagram Story circles bar + Tinder-style swipe card deck unlocking a VIP promo code.',
+      descFr: 'Barre de Stories façon Instagram + deck de cartes produits à swiper façon Tinder avec code VIP.',
+      tags: 'shoppable stories instagram bar tinder swipe deck shopify ecommerce widget pub ad',
+      url: '/ad-genius-ai/index.html?studio=swipe-stories-ad', ideUrl: '/ad-genius-ai/index.html?studio=swipe-stories-ad&edit=1'
+    },
+    {
+      id: 'ad-video-bubble', cat: 'ads', featured: true, isNew: true, icon: '🎥',
+      en: 'Floating Video Bubble Widget (VideoAsk Alternative)',
+      fr: 'Bulle Vidéo Flottante (Alternative VideoAsk)',
+      descEn: 'Corner interactive founder video greeting with local 5s webcam capture & clickable offer/WhatsApp paths.',
+      descFr: 'Bulle vidéo fondateur flottante avec webcam locale 5s et boutons interactifs offre / WhatsApp.',
+      tags: 'video bubble videoask tolstoy floating video widget webcam greeting whatsapp lead html pub',
+      url: '/ad-genius-ai/index.html?studio=video-bubble-widget', ideUrl: '/ad-genius-ai/index.html?studio=video-bubble-widget&edit=1'
+    },
+    {
+      id: 'ad-bundle-upsell', cat: 'ads', isNew: true, icon: '📦',
+      en: 'Tiered Bundle & Free-Shipping Progress Upsell Bar',
+      fr: 'Sélecteur Pack Bundle & Barre Livraison Gratuite',
+      descEn: 'Buy 1 / Buy 2 (-20%) / Buy 3 (-35% + Gift) selector with live Free Shipping bar & WhatsApp cart.',
+      descFr: 'Sélecteur 1× / 2× (-20%) / 3× (-35% + Cadeau) avec barre livraison gratuite et commande WhatsApp.',
+      tags: 'bundle upsell kaching free shipping progress bar aov cart ecommerce shopify pub widget',
+      url: '/ad-genius-ai/index.html?studio=bundle-upsell-ad', ideUrl: '/ad-genius-ai/index.html?studio=bundle-upsell-ad&edit=1'
+    },
+    {
+      id: 'ad-live-sales-toast', cat: 'ads', isNew: true, icon: '🔔',
+      en: 'Live Sales & Geo Social Proof Toast Engine (Fomo)',
+      fr: 'Notifications Ventes Live & Visiteurs (Fomo)',
+      descEn: '5 luxury recent-order popup themes & live viewer pill packaged in a tiny zero-fee <script> tag.',
+      descFr: '5 thèmes premium de notifications d’achats récents et compteur visiteurs en 1 script ultra-léger.',
+      tags: 'fomo live sales toast social proof notification recent order popup script ecommerce widget',
+      url: '/ad-genius-ai/index.html?studio=live-sales-toast', ideUrl: '/ad-genius-ai/index.html?studio=live-sales-toast&edit=1'
+    },
+    {
+      id: 'ad-email-promo', cat: 'ads', isNew: true, icon: '📧',
+      en: 'Email-Safe Promo Banner & Executive Signature Studio',
+      fr: 'Bannière Email-Safe & Signature Pro (Gmail / Outlook)',
+      descEn: 'Inline-CSS table HTML coupon banners & interactive email signatures compatible with Gmail, Outlook & Klaviyo.',
+      descFr: 'Bannières promo avec coupon et signatures email 100% compatibles Gmail, Outlook, Apple Mail et Klaviyo.',
+      tags: 'email newsletter banner promo coupon signature gmail outlook klaviyo mailchimp html table',
+      url: '/ad-genius-ai/index.html?studio=email-promo-studio', ideUrl: '/ad-genius-ai/index.html?studio=email-promo-studio&edit=1'
+    },
+    {
+      id: 'ad-social-carousel', cat: 'ads', isNew: true, icon: '🎠',
+      en: 'LinkedIn & Instagram 6-Slide Carousel Ad Studio',
+      fr: 'Studio Carrousel 6 Slides LinkedIn & Instagram',
+      descEn: 'Auto-generate 6-slide viral carousels — export 1080×1350 HD PNG ZIP or Print-to-PDF deck.',
+      descFr: 'Générez des carrousels viraux 6 slides — export ZIP PNG HD 1080×1350 et PDF LinkedIn.',
+      tags: 'linkedin carousel instagram slides deck pdf png zip swipe social media ad pub generator',
+      url: '/ad-genius-ai/index.html?studio=social-carousel-ad', ideUrl: '/ad-genius-ai/index.html?studio=social-carousel-ad&edit=1'
+    },
+    {
       id: 'ad-flash-sale', cat: 'ads', icon: '⏳',
       en: 'Flash Sale & FOMO Banner Studio',
       fr: 'Studio Promo Flash & FOMO',

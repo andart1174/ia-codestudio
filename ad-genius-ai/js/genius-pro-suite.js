@@ -69,6 +69,9 @@
             });
         }
 
+        var VIDEO_STUDIOS = ['fooh-3d-billboard', 'us-vs-them-ad', 'podcast-reaction-ad', 'peel-reveal-ad', 'chat-ugc-ad', 'hormozi-video-ad', 'reels-animator', 'mystery-box-3d', 'kinetic-typography', 'brand-ad'];
+        var ECOM_STUDIOS = ['us-vs-them-ad', 'swipe-stories-ad', 'video-bubble-widget', 'bundle-upsell-ad', 'live-sales-toast', 'email-promo-studio', 'peel-reveal-ad', 'flash-sale', 'before-after', 'shoppable-hotspot', 'review-proof-wall', 'quiz-funnel-ad', 'spin-wheel', 'scratch-card', 'pricing-table', 'showroom-3d'];
+
         function applyFilter() {
             var cards = grid.querySelectorAll('.dash-card-item');
             var favs = loadJSON(STORAGE_FAVS, []);
@@ -84,6 +87,8 @@
                 var matchCat = true;
                 if (dashState.cat === 'favorites') matchCat = favs.indexOf(id) !== -1;
                 else if (dashState.cat === 'recent') matchCat = recent.indexOf(id) !== -1;
+                else if (dashState.cat === 'video') matchCat = VIDEO_STUDIOS.indexOf(id) !== -1;
+                else if (dashState.cat === 'ecom') matchCat = ECOM_STUDIOS.indexOf(id) !== -1;
                 else if (dashState.cat !== 'all') matchCat = cat === dashState.cat;
 
                 var visible = matchQ && matchCat;
@@ -424,6 +429,18 @@
         var fr = isFr();
         var kit = getBrandKit();
         var html =
+            '<div style="background:linear-gradient(135deg,rgba(16,185,129,0.12),rgba(56,189,248,0.1));border:1px solid rgba(56,189,248,0.36);border-radius:14px;padding:14px;margin-bottom:14px;">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">' +
+            '<strong style="font-size:13px;color:#38bdf8;">🎯 ' + (fr ? 'Recommandation IA par Activité (Top 3 / 44 Studios)' : 'Smart Studio Picker by Business Niche (Top 3 / 44)') + '</strong>' +
+            '</div>' +
+            '<div id="aid-niche-pills" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;">' +
+            '<button type="button" class="gs-btn-mini" data-niche="ecom">🛒 ' + (fr ? 'E-Commerce' : 'E-Commerce') + '</button>' +
+            '<button type="button" class="gs-btn-mini" data-niche="restaurant">🍽️ ' + (fr ? 'Restaurant / Café' : 'Restaurant / Café') + '</button>' +
+            '<button type="button" class="gs-btn-mini" data-niche="clinic">✨ ' + (fr ? 'Clinique / Salon' : 'Clinic / Salon') + '</button>' +
+            '<button type="button" class="gs-btn-mini" data-niche="realty">🏠 ' + (fr ? 'Immobilier / Auto' : 'Real Estate / Auto') + '</button>' +
+            '<button type="button" class="gs-btn-mini" data-niche="saas">💻 ' + (fr ? 'SaaS / Agence' : 'SaaS / Agency') + '</button>' +
+            '<button type="button" class="gs-btn-mini" data-niche="creator">🎬 ' + (fr ? 'Créateur / Coach' : 'Creator / Coach') + '</button>' +
+            '</div><div id="aid-niche-out" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;"></div></div>' +
             '<div style="background:linear-gradient(135deg,rgba(245,158,11,0.14),rgba(236,72,153,0.12));border:1px solid rgba(245,158,11,0.38);border-radius:14px;padding:14px;margin-bottom:16px;">' +
             '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">' +
             '<strong style="font-size:13.5px;color:#fde047;">🚀 ' + (fr ? '1-Click Kit Campagne Complet (6 Formats ZIP)' : '1-Click Full 6-Format Campaign Kit (ZIP)') + '</strong>' +
@@ -471,6 +488,60 @@
         modal.querySelector('#aid-dl-6kit').onclick = function () {
             downloadSixFormatKitZip(readKitBase(), fr);
         };
+
+        // Smart Niche Studio Recommender (Top 3 tailored from all 44 studios)
+        var NICHE_RECS = {
+            ecom: [
+                { id: 'us-vs-them-ad', icon: '⚔️', en: 'Us vs. Them Battle Ad', fr: 'Comparatif Us vs. Them' },
+                { id: 'bundle-upsell-ad', icon: '📦', en: 'Tiered Bundle Upsell', fr: 'Pack Bundle + Livraison' },
+                { id: 'swipe-stories-ad', icon: '📱', en: 'Shoppable Stories Bar', fr: 'Barre Stories Shoppable' }
+            ],
+            restaurant: [
+                { id: 'digital-menu', icon: '🍽️', en: 'QR Digital Menu Pro', fr: 'Menu Digital QR Pro' },
+                { id: 'fooh-3d-billboard', icon: '🏙️', en: '3D FOOH Street Billboard', fr: 'Billboard 3D FOOH Rue' },
+                { id: 'whatsapp-lead', icon: '💬', en: 'WhatsApp Table Booking', fr: 'Réservation WhatsApp' }
+            ],
+            clinic: [
+                { id: 'before-after', icon: '⚖️', en: 'Before / After Slider', fr: 'Curseur Avant / Après' },
+                { id: 'video-bubble-widget', icon: '🎥', en: 'Floating Video Greeting', fr: 'Bulle Vidéo Fondateur' },
+                { id: 'review-proof-wall', icon: '⭐', en: '5-Star Review Proof Wall', fr: 'Mur d\'Avis 5★ SEO' }
+            ],
+            realty: [
+                { id: 'realty-auto-card', icon: '🏠', en: 'Realty & Auto Payment Card', fr: 'Fiche Immo / Auto + Crédit' },
+                { id: 'video-bubble-widget', icon: '🎥', en: 'Agent Video Bubble', fr: 'Bulle Vidéo Agent' },
+                { id: 'quote-calc', icon: '🧾', en: 'Interactive Quote Calc', fr: 'Calculateur Devis Live' }
+            ],
+            saas: [
+                { id: 'us-vs-them-ad', icon: '⚔️', en: 'Us vs. Competitors Table', fr: 'Tableau Us vs. Concurrents' },
+                { id: 'social-carousel-ad', icon: '🎠', en: 'LinkedIn 6-Slide Carousel', fr: 'Carrousel LinkedIn 6 Slides' },
+                { id: 'live-sales-toast', icon: '🔔', en: 'Live Signup Proof Toasts', fr: 'Notifications Inscriptions Live' }
+            ],
+            creator: [
+                { id: 'fooh-3d-billboard', icon: '🏙️', en: '3D Times Square FOOH', fr: '3D Times Square FOOH' },
+                { id: 'podcast-reaction-ad', icon: '🎙️', en: '1★ Review & Podcast Wave', fr: 'Avis 1★ & Podcast Wave' },
+                { id: 'email-promo-studio', icon: '📧', en: 'Email Promo & Signature', fr: 'Promo Email & Signature' }
+            ]
+        };
+        function renderNicheRecs(nicheKey) {
+            var list = NICHE_RECS[nicheKey] || NICHE_RECS.ecom;
+            var out = modal.querySelector('#aid-niche-out');
+            if (!out) return;
+            out.innerHTML = list.map(function (r) {
+                return '<button type="button" class="gs-btn-sec" data-launch-rec="' + r.id + '" style="text-align:left;padding:9px 11px;font-size:12px;display:flex;align-items:center;gap:7px;">' +
+                    '<span style="font-size:16px;">' + r.icon + '</span><span><strong>' + esc(fr ? r.fr : r.en) + '</strong></span></button>';
+            }).join('');
+            out.querySelectorAll('[data-launch-rec]').forEach(function (b) {
+                b.onclick = function () {
+                    var sid = b.getAttribute('data-launch-rec');
+                    modal.remove();
+                    if (typeof window.activateWorkspace === 'function') window.activateWorkspace(sid);
+                };
+            });
+        }
+        modal.querySelectorAll('#aid-niche-pills [data-niche]').forEach(function (p) {
+            p.onclick = function () { renderNicheRecs(p.getAttribute('data-niche')); };
+        });
+        renderNicheRecs('ecom');
 
         function renderVariants() {
             var prod = modal.querySelector('#aid-prod').value.trim();
